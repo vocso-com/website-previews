@@ -29,9 +29,7 @@
   :focus-visible { outline: 3px solid #2576BC; outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
   .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-  .logos { animation: slide 45s linear infinite; } .logos:hover { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .logos { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; }
 </style>
 <script type="importmap">
@@ -41,7 +39,8 @@
   "react-dom": "https://esm.sh/react-dom@18.3.1",
   "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
   "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
-  "htm": "https://esm.sh/htm@3.1.1"
+  "htm": "https://esm.sh/htm@3.1.1",
+  "three": "https://esm.sh/three@0.169.0"
 } }
 </script>
 </head>
@@ -81,11 +80,24 @@ const CMS = {
   },
   page: { sections: [
     {
-      __component: 'sections.hero',
-      title: ['We don’t just build structures.', 'We build a better tomorrow.'],
+      __component: 'sections.ride',
+      title: ['We don’t just build', 'structures. We build', 'a better tomorrow.'],
       body: 'Engineers and consultants for project consultancy, construction management and structural design across India.',
-      video: A('hero.mp4'), poster: A('img/hero.webp'),
-      primary: { label: 'Discuss your project', href: '#contact' }, secondary: { label: 'See key projects', href: '#projects' },
+      stops: [
+        { name: 'Expressway', text: 'Expert expressway services ensuring efficiency, durability and safety.', image: A('img/expressway.webp') },
+        { name: 'Bridges', text: 'Strong, durable bridges that connect communities and drive progress.', image: A('img/bridge2.webp') },
+        { name: 'Tunnels', text: 'Tunnelling with a focus on safety, precision and durability.', image: A('img/tunnel1.webp') },
+        { name: 'Railway', text: 'Railway infrastructure, from track alignment to stations.', image: A('img/rail.webp') },
+        { name: 'Urban', text: 'Innovative urban infrastructure solutions to transform cities.', image: A('img/urban2.webp') },
+      ],
+    },
+    {
+      __component: 'sections.more',
+      items: [
+        { name: 'Waterways', text: 'Turning waterways into efficient transport and trade routes.', image: A('img/water.webp') },
+        { name: 'Buildings', text: 'Safe, functional and sustainable buildings across every sector.', image: A('img/building.webp') },
+        { name: 'Ropeways', text: 'Connecting difficult terrain with safe, sustainable ropeways.', image: A('img/ropeway.webp') },
+      ],
     },
     {
       __component: 'sections.about', id: 'about',
@@ -95,22 +107,8 @@ const CMS = {
       stats: [{ value: 3000, label: 'Projects' }, { value: 500, label: 'Team members' }, { value: 350, label: 'Happy clients' }, { value: 9, label: 'Successful years' }],
     },
     {
-      __component: 'sections.sectors', id: 'sectors',
-      title: 'Eight sectors. The ground, and everything over or under it.',
-      items: [
-        { name: 'Expressway', text: 'Expert expressway services ensuring efficiency, durability and safety.', image: A('img/expressway.webp'), span: 'sm:col-span-2 lg:row-span-2', big: true },
-        { name: 'Tunnels', text: 'Tunnelling with a focus on safety, precision and durability.', image: A('img/tunnel3.webp'), pos: 'object-[50%_35%]', span: 'sm:col-span-2' },
-        { name: 'Bridges', text: 'Strong, durable bridges that connect communities and drive progress.', image: A('img/bridge2.webp') },
-        { name: 'Railway', text: 'Railway infrastructure, from track alignment to stations.', image: A('img/rail.webp') },
-        { name: 'Urban Infrastructure', text: 'Innovative urban infrastructure solutions to transform cities.', image: A('img/urban2.webp') },
-        { name: 'Waterways', text: 'Turning waterways into efficient transport and trade routes.', image: A('img/water.webp') },
-        { name: 'Buildings', text: 'Safe, functional and sustainable buildings across every sector.', image: A('img/building.webp') },
-        { name: 'Ropeways', text: 'Connecting difficult terrain with safe, sustainable ropeways.', image: A('img/ropeway.webp') },
-      ],
-    },
-    {
       __component: 'sections.projects', id: 'projects',
-      title: 'Key projects, measured in kilometres.',
+      title: 'Key projects, drawn to scale',
       items: [
         { name: 'Mumbai–Nagpur Expressway', length: '701', client: 'MSRDC', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-nagpur.webp'), text: 'Links Mumbai and Nagpur, with India’s widest tunnel at 17.5 metres and Maharashtra’s longest at 8 kilometres.' },
         { name: 'Delhi–Dehradun Expressway', length: '210', client: 'NHAI', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-dehradun.webp'), text: 'Connects Delhi, Uttar Pradesh and Uttarakhand.' },
@@ -145,7 +143,7 @@ const CMS = {
     },
     {
       __component: 'sections.journey', id: 'journey',
-      title: 'Ten years of widening the road',
+      title: 'Ten years on the road',
       items: [
         ['2016', 'Founded', 'Started as a pre-bid and detailed design company.'],
         ['2019', 'Underground', 'Expanded into underground engineering and large-scale infrastructure, including the Nagpur–Mumbai Expressway.'],
@@ -170,14 +168,14 @@ const CMS = {
 };
 
 /* ============================== Primitives ============================== */
-const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7', pause: 'M9 6v12M15 6v12', play: 'M8 5.5v13l11-6.5z', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z', chat: 'M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z' };
+const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7', plus: 'M12 5v14M5 12h14', chat: 'M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z' };
 const Icon = ({ n, c = 'w-5 h-5' }) => html`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`;
 const ease = [0.22, 1, 0.36, 1];
-const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1400px] ${c}`}>${children}</div>`;
-const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display font-semibold tracking-[-0.035em] leading-[0.98] text-[2.5rem] sm:text-[3.4rem] lg:text-[4.2rem] ${c}`}>${children}</h2>`;
+const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1560px] ${c}`}>${children}</div>`;
+const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display font-semibold tracking-[-0.045em] leading-[0.92] text-[2.9rem] sm:text-[4.2rem] lg:text-[5.6rem] ${c}`}>${children}</h2>`;
 const Btn = ({ href, v = 'blue', children }) => {
-  const st = { blue: 'bg-blue text-white hover:bg-blue-dark', white: 'bg-white text-ink hover:bg-blue-wash', line: 'border border-white/50 text-white hover:bg-white hover:text-ink' }[v];
-  return html`<a href=${href} className=${`group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[16px] font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
+  const st = { blue: 'bg-blue text-white hover:bg-blue-dark', ink: 'bg-ink text-white hover:bg-blue', line: 'bg-white text-ink hover:bg-ink hover:text-white' }[v];
+  return html`<a href=${href} className=${`group inline-flex min-h-[54px] items-center gap-3 rounded-md px-7 text-[16px] font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
 };
 const Counter = ({ value }) => {
   const ref = useRef(null); const seen = useInView(ref, { once: true }); const still = useReducedMotion(); const [v, setV] = useState(0);
@@ -187,212 +185,291 @@ const Counter = ({ value }) => {
 
 /* ================================ Header ================================ */
 const Header = ({ g }) => {
-  const [open, setOpen] = useState(false); const [bar, setBar] = useState(true);
-  const { scrollYProgress } = useScroll();
+  const [open, setOpen] = useState(false);
   return html`
-  ${bar && html`<div className="on-dark bg-red text-white text-[14px]"><${Wrap} c="flex items-center justify-between gap-4 py-2.5">
-    <p>${g.announcement.text} <a href=${g.announcement.href} className="ml-1 whitespace-nowrap font-semibold underline underline-offset-4 hover:no-underline">${g.announcement.link}</a></p>
-    <button onClick=${() => setBar(false)} aria-label="Dismiss announcement" className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/15"><${Icon} n="x" c="w-4 h-4" /></button>
-  </${Wrap}></div>`}
-  <header className="sticky top-0 z-50 bg-white">
+  <header className="fixed inset-x-0 top-0 z-50 bg-white">
     <${Wrap} c="flex h-[76px] items-center justify-between gap-6">
       <a href="#top" className="shrink-0"><img src=${g.logo.src} alt=${g.logo.alt} width="640" height="447" className="h-[60px] w-auto" /></a>
-      <nav aria-label="Main" className="hidden lg:flex items-center gap-7">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-[15.5px] font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
-      <div className="flex items-center gap-4">
-        <a href=${g.phone.href} className="hidden xl:block whitespace-nowrap text-[15.5px] font-semibold hover:text-blue">${g.phone.label}</a>
-        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-blue px-6 text-[15px] font-semibold text-white hover:bg-blue-dark transition-colors">${g.cta.label}</a>
-        <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="lg:hidden grid h-11 w-11 place-items-center rounded-full bg-steel"><${Icon} n=${open ? 'x' : 'menu'} /></button>
+      <nav aria-label="Main" className="hidden lg:flex items-center gap-8">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-[15.5px] font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
+      <div className="flex items-center gap-3">
+        <a href=${g.announcement.href} className="hidden md:inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-md px-4 text-[15px] font-semibold text-red hover:bg-red hover:text-white transition-colors">Consult-AI, new</a>
+        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-md bg-ink px-6 text-[15px] font-semibold text-white hover:bg-blue transition-colors">${g.cta.label}</a>
+        <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="lg:hidden grid h-11 w-11 place-items-center rounded-md bg-steel"><${Icon} n=${open ? 'x' : 'menu'} /></button>
       </div>
     </${Wrap}>
-    <div className="h-[3px] bg-steel" aria-hidden="true"><${motion.div} style=${{ scaleX: scrollYProgress }} className="h-full origin-left bg-blue" /></div>
-    <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="absolute inset-x-0 top-full overflow-hidden bg-white shadow-xl lg:hidden"><${Wrap} c="flex flex-col py-4">
-      ${[...g.nav, [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3.5 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">${l}</a>`)}
-      <a href=${g.phone.href} className="mt-2 py-3 font-semibold text-blue">${g.phone.label}</a>
+    <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="overflow-hidden bg-white shadow-xl lg:hidden"><${Wrap} c="flex flex-col py-4">
+      ${[...g.nav, ['Consult-AI', g.announcement.href], [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">${l}</a>`)}
     </${Wrap}></${motion.nav}>`}</${AnimatePresence}>
   </header>`;
 };
 
-/* ================================= Hero ================================= */
-const Hero = ({ d }) => {
-  const vid = useRef(null); const still = useReducedMotion(); const [on, setOn] = useState(true);
-  useEffect(() => { const v = vid.current; if (!v) return; v.muted = true; if (still) { v.pause(); setOn(false); } else v.play().catch(() => setOn(false)); }, [still]);
-  const toggle = () => { const v = vid.current; if (v.paused) { v.play(); setOn(true); } else { v.pause(); setOn(false); } };
-  return html`
-  <section id="top" className="on-dark relative isolate overflow-hidden bg-ink text-white">
-    <video ref=${vid} src=${d.video} poster=${d.poster} muted loop playsInline autoPlay aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover"></video>
-    <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(15,29,43,.92)_0%,rgba(15,29,43,.62)_45%,rgba(15,29,43,.12)_85%)]"></div>
-    <${Wrap} c="flex min-h-[calc(100svh-122px)] flex-col justify-end pb-12 pt-40 lg:pb-16">
-      <h1 className="max-w-[15ch] sm:max-w-none font-display font-semibold tracking-[-0.045em] leading-[0.92] text-[3.1rem] sm:text-[4.6rem] lg:text-[5.6rem] xl:text-[6.6rem]">
-        ${d.title.map((t, k) => html`<span key=${k} className="block overflow-hidden pb-[0.12em]"><${motion.span} className="block" initial=${{ y: '105%' }} animate=${{ y: 0 }} transition=${{ duration: 1, delay: 0.1 + k * 0.14, ease }}>${t}</${motion.span}></span>`)}
-      </h1>
-      <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-[52ch] text-[18px] leading-relaxed text-white/90">${d.body}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <${Btn} href=${d.primary.href}>${d.primary.label}</${Btn}><${Btn} href=${d.secondary.href} v="line">${d.secondary.label}</${Btn}>
-          <button onClick=${toggle} aria-label=${on ? 'Pause video' : 'Play video'} className="grid h-[52px] w-[52px] place-items-center rounded-full border border-white/50 hover:bg-white hover:text-ink transition-colors"><${Icon} n=${on ? 'pause' : 'play'} /></button>
-        </div>
-      </div>
-    </${Wrap}>
-  </section>`;
+/* ============================ The alignment =============================
+   A survey map in 3D. Scrolling drives the camera along one road through an
+   expressway, a cable-stayed bridge, a tunnel, a metro line and a city.
+   Terrain and buildings share one contour-line shader.                      */
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
+const fbm = (x, y) => noise(x, y) * 0.55 + noise(x * 2.1, y * 2.1) * 0.28 + noise(x * 4.3, y * 4.3) * 0.17;
+const roadX = (s) => 24 * Math.sin(s * 0.011) + 9 * Math.sin(s * 0.021);
+const ground = (off, s) => {
+  const x = roadX(s) + off, d = Math.abs(off), n = fbm(x * 0.021 + 40, s * 0.021 + 90);
+  const v = Math.exp(-(((s - 300) / 40) ** 2)), m = Math.exp(-(((s - 520) / 46) ** 4)), city = smooth(610, 700, s);
+  return smooth(8, 70, d) * (3 + 46 * n * n * 1.5) * (1 - 0.6 * v) * (1 - 0.94 * city) - 25 * v - 0.5 + m * (34 + 26 * n) * Math.exp(-((d / 105) ** 2));
+};
+/* p, camera s, y, side offset, look-at s, look-at y */
+const SHOTS = [[0, -45, 50, -34, 120, 2], [0.17, 70, 8, -2, 150, 5], [0.33, 205, 20, -34, 306, 4], [0.47, 372, 8, 0, 450, 9], [0.56, 505, 4.2, 0, 550, 4], [0.65, 588, 5, 0, 650, 7], [0.77, 655, 15, -17, 735, 9], [1, 800, 46, -10, 935, 12]];
+const shot = (p) => { let i = 0; while (i < SHOTS.length - 2 && p > SHOTS[i + 1][0]) i++; const a = SHOTS[i], b = SHOTS[i + 1], t = smooth(a[0], b[0], p); return a.map((v, k) => v + (b[k] - v) * t); };
+
+const buildScene = (T, canvas, small) => {
+  const SKY = '#DFE9F1', INK = '#0F1D2B', BLUE = '#2576BC', RED = '#A3130F';
+  const R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75)); R.outputColorSpace = T.LinearSRGBColorSpace;
+  T.ColorManagement.enabled = false;
+  const scene = new T.Scene(); scene.background = new T.Color(SKY); scene.fog = new T.Fog(SKY, 110, 400);
+  const cam = new T.PerspectiveCamera(small ? 62 : 48, 1, 0.5, 700);
+  scene.add(new T.HemisphereLight('#ffffff', '#9FB4C6', 2.1)); const sun = new T.DirectionalLight('#ffffff', 1.6); sun.position.set(-60, 90, 40); scene.add(sun);
+  const bin = []; const keep = (o) => { bin.push(o); return o; };
+  const fogGLSL = `vec3 fogged(vec3 c, float d){ return mix(c, vec3(.875,.914,.945), smoothstep(110., 400., d)); }`;
+
+  const contour = (step, lowHex, highHex, top, lineA) => keep(new T.ShaderMaterial({
+    side: T.DoubleSide, uniforms: { uStep: { value: step }, uLow: { value: new T.Color(lowHex) }, uHigh: { value: new T.Color(highHex) }, uTop: { value: top }, uA: { value: lineA } },
+    vertexShader: `attribute float aOff; attribute float aS; varying vec3 vP; varying vec3 vN; varying float vD; varying float vOff; varying float vS;
+      void main(){ vec4 w = vec4(position,1.); vec3 n = normal;
+      #ifdef USE_INSTANCING
+        w = instanceMatrix*w;
+      #endif
+      w = modelMatrix*w; vP = w.xyz; vN = n; vOff = aOff; vS = aS; vec4 mv = viewMatrix*w; vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float uStep, uTop, uA; uniform vec3 uLow, uHigh; varying vec3 vP; varying vec3 vN; varying float vD; varying float vOff; varying float vS; ${fogGLSL}
+      float ln(float v, float w){ float f = fwidth(v); float g = abs(fract(v-.5)-.5)/max(f,1e-5); return (1.-smoothstep(w-.5,w+.5,g)) * (1.-smoothstep(.25,.6,f)); }
+      void main(){
+        if(vS>440. && vS<600. && vP.y>-.2 && (vOff*vOff)/52. + (vP.y*vP.y)/68. < 1.) discard;
+        vec3 n = normalize(vN); float l = clamp(.42 + .62*dot(n, normalize(vec3(-.5,.75,.35))), 0., 1.);
+        vec3 c = mix(uLow, uHigh, smoothstep(-8., uTop, vP.y)); c = mix(c*vec3(.70,.81,.92), c, l);
+        float a = ln(vP.y/uStep, .55)*.55 + ln(vP.y/(uStep*5.), 1.1)*.5; c = mix(c, vec3(.145,.463,.737), clamp(a,0.,1.)*uA);
+        gl_FragColor = vec4(fogged(c, vD), 1.); }`,
+  }));
+
+  /* terrain follows the road so detail stays where the camera is */
+  const nx = small ? 90 : 150, nz = small ? 330 : 520, S0 = -110, S1 = 1180, pos = [], off = [], ss = [], idx = [];
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const u = (i / nx) * 2 - 1, o = Math.sign(u) * Math.pow(Math.abs(u), 1.7) * 230, s = S0 + (S1 - S0) * (j / nz); pos.push(roadX(s) + o, ground(o, s), -s); off.push(o); ss.push(s); if (i < nx && j < nz) { const k = j * (nx + 1) + i; idx.push(k, k + 1, k + nx + 1, k + 1, k + nx + 2, k + nx + 1); } }
+  const tg = keep(new T.BufferGeometry()); tg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); tg.setAttribute('aOff', new T.Float32BufferAttribute(off, 1)); tg.setAttribute('aS', new T.Float32BufferAttribute(ss, 1)); tg.setIndex(idx); tg.computeVertexNormals();
+  scene.add(new T.Mesh(tg, contour(1.6, '#D5E4EF', '#FFFFFF', 34, 0.8)));
+
+  const std = (c, o = {}) => keep(new T.MeshLambertMaterial({ color: c, ...o }));
+  const sweep = (s0, s1, n, prof, mat, y = 0, o = 0) => { const p = [], uv = [], ix = [], m = prof.length; for (let j = 0; j <= n; j++) { const s = s0 + (s1 - s0) * j / n; prof.forEach(([a, b]) => { p.push(roadX(s) + a + o, b + y, -s); uv.push(a, s); }); if (j < n) for (let i = 0; i < m - 1; i++) { const k = j * m + i; ix.push(k, k + 1, k + m, k + 1, k + m + 1, k + m); } } const g = keep(new T.BufferGeometry()); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const mesh = new T.Mesh(g, mat); scene.add(mesh); return mesh; };
+  const box = keep(new T.BoxGeometry(1, 1, 1));
+  const put = (mat, x, y, s, w, h, d, rz = 0) => { const b = new T.Mesh(box, mat); b.position.set(x, y, -s); b.scale.set(w, h, d); b.rotation.z = rz; scene.add(b); return b; };
+
+  /* road */
+  const road = keep(new T.ShaderMaterial({ side: T.DoubleSide,
+    vertexShader: `varying vec2 vU; varying float vD; void main(){ vU = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `varying vec2 vU; varying float vD; ${fogGLSL} float b(float v,float c,float w){ float f=fwidth(v); return 1.-smoothstep(w,w+f*1.2,abs(v-c)); }
+      void main(){ float x=vU.x; vec3 c=vec3(.13,.19,.25); float e=max(b(abs(x),5.5,.1),b(abs(x),.35,.09)); float d=b(abs(x),2.95,.08)*step(.5,fract(vU.y/9.)); c=mix(c,vec3(1.),max(e,d)*.95); gl_FragColor=vec4(fogged(c,vD),1.); }` }));
+  sweep(S0, S1, 640, [[-6.2, 0], [6.2, 0]], road, 0.06);
+  sweep(236, 364, 60, [[-6.6, 0], [-6.6, -1.5], [6.6, -1.5], [6.6, 0]], std('#F6F9FB', { side: T.DoubleSide }), 0);
+  /* river */
+  const water = put(keep(new T.MeshBasicMaterial({ color: '#8FC4EE' })), roadX(300), -21, 300, 560, 0.1, 46);
+  /* cable-stayed bridge */
+  const red = std(RED), pale = std('#F6F9FB'); const cx = roadX(300);
+  [-1, 1].forEach((k) => put(red, cx + k * 7.6, 4, 300, 1.5, 62, 2.6)); put(red, cx, 26, 300, 15, 1.6, 2); put(red, cx, -2.6, 300, 15, 1.6, 2.4);
+  [258, 342].forEach((s) => put(pale, roadX(s), (ground(0, s) - 1.5) / 2, s, 7, Math.abs(ground(0, s) - 1.5), 2));
+  const cb = []; for (let k = 1; k <= 11; k++) for (const e of [-1, 1]) for (const q of [-1, 1]) { const s = 300 + q * k * 5; cb.push(cx + e * 7.6, 35 - k * -0.0 - (11 - k) * 1.1, -300, roadX(s) + e * 6.4, 0.2, -s); }
+  const cg = keep(new T.BufferGeometry()); cg.setAttribute('position', new T.Float32BufferAttribute(cb, 3)); scene.add(new T.LineSegments(cg, keep(new T.LineBasicMaterial({ color: RED }))));
+  /* tunnel */
+  const arch = Array.from({ length: 19 }, (_, i) => { const a = Math.PI * i / 18; return [Math.cos(a) * 7.2, Math.sin(a) * 8.2]; });
+  const lining = keep(new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: `varying vec2 vU; varying vec3 vP; varying float vD; void main(){ vU=uv; vP=position; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `varying vec2 vU; varying vec3 vP; varying float vD; void main(){ float r=abs(fract(vU.y/6.)-.5); float f=fwidth(vU.y/6.); vec3 c=mix(vec3(.10,.20,.31),vec3(.05,.10,.16),smoothstep(0.,90.,vD)); c=mix(c,vec3(.56,.77,.93),(1.-smoothstep(.02,.02+f,r))*(1.-smoothstep(40.,130.,vD)*.6)); float lamp=(1.-smoothstep(.25,.35,abs(abs(vU.x)-3.4)))*step(6.,vP.y)*step(.35,fract(vU.y/12.)); c=mix(c,vec3(1.),lamp); if(!gl_FrontFacing) c=c; gl_FragColor=vec4(c,1.); }` }));
+  sweep(456, 584, 90, arch, lining); sweep(456, 584, 90, [[-7.3, 0], [7.3, 0]], std('#16232F', { side: T.DoubleSide }), 0.02);
+  [456, 584].forEach((s) => { const ring = (a, b) => Array.from({ length: 33 }, (_, i) => new T.Vector2(Math.cos(Math.PI * i / 32) * a, Math.sin(Math.PI * i / 32) * b)); const sh = new T.Shape([...ring(8.8, 9.9), ...ring(7.2, 8.2).reverse()]); const g = keep(new T.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false, curveSegments: 28 })); const m = new T.Mesh(g, pale); m.position.set(roadX(s), 0, -s - 0.8); scene.add(m); });
+  /* metro viaduct, 21 m right of the road */
+  sweep(566, S1, 260, [[-2.6, 0], [-2.6, -1.2], [2.6, -1.2], [2.6, 0], [-2.6, 0]], std('#F6F9FB', { side: T.DoubleSide }), 8, 21);
+  for (let s = 612; s < 1150; s += 22) put(pale, roadX(s) + 21, 3, s, 1.7, 8, 1.7);
+  const train = Array.from({ length: 5 }, () => { const g = new T.Group(); const a = new T.Mesh(box, pale); a.scale.set(3.6, 3.6, 12.4); a.position.y = 2; const w = new T.Mesh(box, std(INK)); w.scale.set(3.7, 1.1, 11.6); w.position.y = 2.7; const st = new T.Mesh(box, std(BLUE)); st.scale.set(3.7, 0.7, 12.42); st.position.y = 1.1; g.add(a, w, st); scene.add(g); return g; });
+  /* city: storeys come from the contour shader */
+  const bn = small ? 220 : 380, bg = keep(new T.BoxGeometry(1, 1, 1)); bg.translate(0, 0.5, 0); bg.setAttribute('aOff', new T.Float32BufferAttribute(new Array(24).fill(0), 1)); bg.setAttribute('aS', new T.Float32BufferAttribute(new Array(24).fill(0), 1));
+  const city = new T.InstancedMesh(bg, contour(2.4, '#DCE8F1', '#FFFFFF', 60, 0.62), bn); const M = new T.Matrix4(); city.frustumCulled = false; keep(city);
+  for (let i = 0; i < bn; i++) { const s = 775 + hash(i, 1) * 380, side = hash(i, 2) > 0.5 ? 1 : -1, d = (side > 0 ? 34 : 17) + Math.pow(hash(i, 3), 1.3) * 130, w = 8 + hash(i, 4) * 9, h = 7 + Math.pow(hash(i, 5), 2.4) * 62 * smooth(760, 860, s); M.makeScale(w, h, w * (0.8 + hash(i, 6) * 0.5)); M.setPosition(roadX(s) + side * d, -1, -s); city.setMatrixAt(i, M); } scene.add(city);
+  /* traffic */
+  const cn = 64, cars = new T.InstancedMesh(box, std('#ffffff'), cn); keep(cars); cars.frustumCulled = false; for (let i = 0; i < cn; i++) cars.setColorAt(i, new T.Color(['#FFFFFF', '#FFFFFF', RED, BLUE, '#C9D6E0'][i % 5])); scene.add(cars);
+  const cabs = new T.InstancedMesh(box, std(INK), cn); keep(cabs); cabs.frustumCulled = false; scene.add(cabs);
+  const Q = new T.Quaternion(), V = new T.Vector3(), Z = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
+
+  const look = new T.Vector3();
+  return {
+    size(w, h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
+    draw(p, t) {
+      const [, s, y, o, ls, ly] = shot(p); cam.position.set(roadX(s) + o, y, -s); look.set(roadX(ls), ly, -ls); cam.lookAt(look);
+      for (let i = 0; i < cn; i++) { const dir = i % 2 ? 1 : -1, lane = (hash(i, 8) > 0.5 ? 4.2 : 1.7) * dir, span = S1 - S0, k = ((hash(i, 9) * span + dir * t * (13 + hash(i, 7) * 8)) % span + span) % span + S0, tr = hash(i, 11) > 0.8; const a = Math.atan2(roadX(k + 1) - roadX(k - 1), 2); Q.setFromAxisAngle(UP, -a); V.set(roadX(k) + lane, tr ? 1.4 : 0.65, -k); Z.set(tr ? 1.9 : 1.6, tr ? 2.3 : 0.85, tr ? 6.4 : 3.8); M.compose(V, Q, Z); cars.setMatrixAt(i, M); const f = tr ? 4.1 * dir : -0.25 * dir; V.set(roadX(k + f) + lane, tr ? 1.05 : 1.35, -(k + f)); Z.set(tr ? 1.8 : 1.35, tr ? 1.8 : 0.6, tr ? 1.5 : 2.1); M.compose(V, Q, Z); cabs.setMatrixAt(i, M); } cars.instanceMatrix.needsUpdate = cabs.instanceMatrix.needsUpdate = true;
+      const head = 640 + ((t * 20) % 420); train.forEach((g, i) => { const k = head - i * 12.8; g.position.set(roadX(k) + 21, 8, -k); g.rotation.y = -Math.atan2(roadX(k + 1) - roadX(k - 1), 2); });
+      R.render(scene, cam);
+    },
+    dispose() { bin.forEach((o) => o.dispose?.()); R.dispose(); },
+  };
 };
 
-/* ================================ About ================================= */
-const About = ({ d }) => {
-  const ref = useRef(null); const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
+const STOPS = [[0.13, 0.27], [0.3, 0.44], [0.5, 0.63], [0.7, 0.83], [0.88, 1.01]];
+const Ride = ({ d }) => {
+  const sec = useRef(null), cv = useRef(null), km = useRef(null); const still = useReducedMotion(); const [ok, setOk] = useState(true); const [at, setAt] = useState(-1); const [ready, setReady] = useState(false);
+  const live = ok && !still;
+  useEffect(() => {
+    if (!live) return; let raf, scene, dead = false, vis = true, cur = null, last = performance.now(), idx = -1; const box = cv.current.parentElement;
+    const target = () => { const r = sec.current.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+    const size = () => scene && scene.size(box.clientWidth, box.clientHeight); const ro = new ResizeObserver(size); const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; });
+    const loop = (now) => {
+      raf = requestAnimationFrame(loop); const dt = Math.min(1, (now - last) / 1000); last = now; if (!vis) return;
+      const p = target(); cur = cur === null ? p : cur + (p - cur) * (1 - Math.exp(-dt * 6)); scene.draw(cur, now / 1000);
+      const k = STOPS.findIndex(([a, b]) => cur >= a && cur < b), z = k < 0 && cur > 0.1 ? -2 : k; if (z !== idx) { idx = z; setAt(z); }
+      if (km.current) { const m = Math.max(0, Math.round(shot(cur)[1] * 20)); km.current.textContent = `${Math.floor(m / 1000)}+${String(m % 1000).padStart(3, '0')}`; }
+    };
+    import('three').then((T) => { if (dead) return; scene = buildScene(T, cv.current, innerWidth < 768); size(); ro.observe(box); io.observe(sec.current); setReady(true); raf = requestAnimationFrame(loop); }).catch((e) => { console.warn('3D unavailable', e); if (!dead) setOk(false); });
+    return () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); scene?.dispose(); };
+  }, [live]);
+  const jump = (k) => { const e = sec.current, r = e.getBoundingClientRect(); window.scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (STOPS[k][0] + 0.05), behavior: 'smooth' }); };
+  const Headline = html`<div>
+    <h1 className="font-display font-semibold tracking-[-0.055em] leading-[0.86] text-[3.5rem] sm:text-[5.4rem] lg:text-[7rem] xl:text-[8.4rem]">${d.title.map((t) => html`<span key=${t} className="block">${t}</span>`)}</h1>
+    <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-ink lg:text-[19px]">${d.body}</p>
+    <div className="pointer-events-auto mt-8 flex flex-wrap gap-3"><${Btn} href="#contact">Discuss your project</${Btn}><${Btn} href="#projects" v="line">See key projects</${Btn}></div></div>`;
+  if (!live) return html`<section id="top" className="bg-[#DFE9F1] pt-[76px]"><${Wrap} c="py-20">${Headline}</${Wrap}><div id="sectors" className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">${d.stops.map((s) => html`<article key=${s.name} className="bg-white"><img src=${s.image} alt="" className=${`h-[240px] w-full object-cover ${s.pos || ''}`} /><div className="p-6"><h2 className="font-display text-[1.9rem] font-semibold tracking-[-0.03em]">${s.name}</h2><p className="mt-2 text-ink-mute">${s.text}</p></div></article>`)}</div></section>`;
+  const s = d.stops[at];
   return html`
-  <section id=${d.id} ref=${ref} className="bg-white pt-24 lg:pt-36">
-    <${Wrap}>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
-          <${H2}>${d.title}</${H2}>
-          <div className="mt-10 max-w-[62ch] space-y-5 text-[18px] leading-relaxed text-ink-mute">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div>
-        </div>
-        <div className="lg:col-span-5 grid grid-cols-2 items-start gap-4">
-          <img src=${d.images[0].src} alt=${d.images[0].alt} loading="lazy" className="aspect-[3/4] w-full rounded-2xl object-cover" />
-          <${motion.img} style=${{ y }} src=${d.images[1].src} alt=${d.images[1].alt} loading="lazy" className="mt-20 aspect-[3/4] w-full rounded-2xl object-cover" />
-        </div>
-      </div>
-      <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-24 lg:grid-cols-[1.5fr_1fr_1fr_1fr] items-end">
-        ${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-1 text-[17px] text-ink-mute">${s.label}</dt><dd className=${`font-display font-semibold leading-[0.9] tracking-[-0.05em] ${k ? 'text-[3.4rem] lg:text-[4.8rem]' : 'text-[3.4rem] text-blue sm:text-[4.4rem] lg:text-[8rem]'}`}><${Counter} value=${s.value} /></dd></div>`)}
-      </dl>
-    </${Wrap}>
-  </section>`;
-};
-
-/* =============================== Sectors ================================ */
-const Sectors = ({ d }) => html`
-  <section id=${d.id} className="bg-white py-24 lg:py-36">
-    <${Wrap}>
-      <${H2} c="max-w-[17ch]">${d.title}</${H2}>
-      <ul className="on-dark mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:auto-rows-[290px]">
-        ${d.items.map((s) => html`<li key=${s.name} className=${s.span || ''}>
-          <a href="#contact" className="group relative block h-full min-h-[260px] overflow-hidden rounded-2xl bg-ink text-white">
-            <img src=${s.image} alt="" loading="lazy" className=${`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${s.pos || ''}`} />
-            <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.94)_0%,rgba(15,29,43,.55)_42%,rgba(15,29,43,0)_80%)]"></div>
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <h3 className=${`font-display font-semibold tracking-[-0.03em] leading-none ${s.big ? 'text-[2.4rem] lg:text-[3.6rem]' : 'text-[1.75rem]'}`}>${s.name}</h3>
-              <p className="mt-2 max-w-[40ch] text-[15.5px] leading-snug text-white/85">${s.text}</p>
-            </div>
-          </a>
-        </li>`)}
-      </ul>
-    </${Wrap}>
-  </section>`;
-
-/* =============================== Projects ===============================
-   Desktop: the section pins and the projects travel sideways along a road.
-   Mobile and reduced motion: a normal swipeable row.                        */
-/* Schematic long section (not to scale), used where no site photo exists yet. */
-const Section = () => html`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic section: a tunnel through the hill leading to a cantilever bridge over the river" className="mt-5 h-[210px] w-full rounded-2xl bg-blue-dark lg:h-[clamp(130px,24vh,230px)]">
-  <path d="M0 150 L40 96 L88 62 L128 40 L170 74 L204 118 L222 140 L238 190 L270 206 L318 204 L346 178 L360 138 L400 112 V230 H0Z" fill="#0F1D2B" />
-  <path d="M0 140 H214" stroke="#0F1D2B" strokeWidth="20" /><path d="M0 129 H214 M0 151 H214" stroke="#8FC4EE" strokeWidth="2" /><path d="M0 140 H214" stroke="#fff" strokeWidth="2" strokeDasharray="12 10" />
-  <path d="M214 134 H372 V142 C350 142 338 146 326 160 H318 C306 146 298 143 293 142 C288 143 280 146 268 160 H260 C248 146 236 142 214 142Z" fill="#fff" /><path d="M260 158 H268 V206 H260Z M318 158 H326 V204 H318Z" fill="#fff" />
-</svg>`;
-const Project = ({ p }) => html`
-  <article className="flex h-full w-[82vw] max-w-[400px] shrink-0 snap-start flex-col lg:w-[400px]">
-    <p className="font-display font-semibold leading-[0.8] tracking-[-0.06em] text-[5rem] lg:text-[clamp(4.5rem,13vh,7.5rem)]">${p.length}<span className="ml-2 text-[1.6rem] tracking-[-0.02em] text-blue-light">km</span></p>
-    ${p.drawing ? html`<${Section} />` : html`<img src=${p.image} alt="" loading="lazy" className="mt-5 h-[210px] w-full rounded-2xl object-cover lg:h-[clamp(130px,24vh,230px)]" />`}
-    <h3 className="mt-5 font-display text-[1.65rem] font-semibold leading-[1.05] tracking-[-0.025em]">${p.name}</h3>
-    <p className="mt-2 text-[15.5px] leading-snug text-white/80">${p.text}</p>
-    <p className="mt-3 text-[15px] text-blue-light">${p.client}, ${p.spec}</p>
-    <p className="mt-1 flex items-center gap-2 text-[15px] text-white/80"><span className=${`h-2.5 w-2.5 rounded-full ${p.status === 'Ongoing' ? 'border-2 border-blue-light' : 'bg-blue-light'}`}></span>${p.status}</p>
-  </article>`;
-const Projects = ({ d }) => {
-  const sec = useRef(null), track = useRef(null); const still = useReducedMotion(); const [dist, setDist] = useState(0);
-  useLayoutEffect(() => {
-    const m = () => setDist(window.innerWidth >= 1024 && window.innerHeight >= 640 && !still && track.current ? Math.max(0, track.current.scrollWidth - document.documentElement.clientWidth) : 0);
-    m(); const ro = new ResizeObserver(m); ro.observe(document.documentElement); document.fonts?.ready.then(m); return () => ro.disconnect();
-  }, [still]);
-  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, (v) => -v * dist);
-  const dash = useTransform(scrollYProgress, (v) => `${-v * dist}px 0px`);
-  const pin = dist > 0;
-  return html`
-  <section id=${d.id} ref=${sec} style=${pin ? { height: `calc(100vh + ${dist}px)` } : {}} className="on-dark relative bg-ink text-white">
-    <div className=${pin ? 'sticky top-0 flex h-screen flex-col justify-between overflow-hidden pt-[100px]' : 'pt-24'}>
-      <${Wrap}><h2 className="font-display font-semibold tracking-[-0.035em] leading-none text-[2.5rem] sm:text-[3.2rem]">${d.title}</h2></${Wrap}>
-      <div className=${pin ? '' : 'no-scrollbar mt-12 snap-x snap-mandatory overflow-x-auto scroll-px-[5vw]'} tabIndex=${pin ? undefined : 0} role="group" aria-label="Key projects">
-        <${motion.div} ref=${track} style=${pin ? { x } : {}} className="flex w-max gap-8 px-[5vw] lg:gap-20">${d.items.map((p) => html`<${Project} key=${p.name} p=${p} />`)}</${motion.div}>
-      </div>
-      <div aria-hidden="true" className=${`relative h-[46px] shrink-0 bg-[#2B3A48] ${pin ? '' : 'mt-14'}`}>
-        <div className="absolute inset-x-0 top-[5px] h-[2px] bg-white/70"></div><div className="absolute inset-x-0 bottom-[5px] h-[2px] bg-white/70"></div>
-        <${motion.div} style=${{ backgroundPosition: pin ? dash : '0px 0px' }} className="absolute inset-x-0 top-[21px] h-[4px] bg-[repeating-linear-gradient(90deg,#fff_0_44px,transparent_44px_88px)] bg-[length:88px_4px] bg-repeat-x"></${motion.div}>
-      </div>
+  <section id="top" ref=${sec} className="relative h-[620vh] bg-[#DFE9F1]"><span id="sectors" className="absolute top-[72vh]"></span>
+    <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <canvas ref=${cv} aria-hidden="true" className=${`absolute inset-0 h-full w-full transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}></canvas>
+      <${motion.div} animate=${{ opacity: at === -1 ? 1 : 0, y: at === -1 ? 0 : -50 }} transition=${{ duration: 0.5, ease }} style=${{ visibility: at === -1 ? 'visible' : 'hidden', transitionProperty: 'visibility', transitionDelay: at === -1 ? '0s' : '.5s' }} className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(223,233,241,.96)_0%,rgba(223,233,241,.82)_50%,rgba(223,233,241,0)_88%)]">
+        <${Wrap} c="pt-[116px] sm:pt-[136px]">${Headline}</${Wrap}>
+      </${motion.div}>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0"><${Wrap} c="flex items-end justify-between gap-8 pb-6 lg:pb-12">
+        <${AnimatePresence} mode="wait">${s && html`<${motion.article} key=${s.name} initial=${{ opacity: 0, y: 40 }} animate=${{ opacity: 1, y: 0 }} exit=${{ opacity: 0, y: -24 }} transition=${{ duration: 0.45, ease }} className="pointer-events-auto grid w-full max-w-[620px] overflow-hidden rounded-md bg-white shadow-[0_24px_60px_-20px_rgba(15,29,43,.45)] sm:grid-cols-[1fr_1.35fr]">
+          <img src=${s.image} alt="" className=${`h-[130px] w-full object-cover sm:h-full ${s.pos || ''}`} />
+          <div className="p-6 sm:p-8"><h2 className="font-display text-[2.3rem] font-semibold leading-[0.9] tracking-[-0.045em] sm:text-[3.1rem]">${s.name}</h2><p className="mt-3 text-[16.5px] leading-relaxed text-ink-mute">${s.text}</p></div>
+        </${motion.article}>`}</${AnimatePresence}>
+        <div className="pointer-events-auto ml-auto hidden shrink-0 rounded-md bg-ink p-5 text-white lg:block"><p className="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.03em] tabular-nums"><span ref=${km}>0+000</span></p><p className="mt-1 text-[14px] text-white/75">chainage, km + m</p>
+          <ul className="mt-4">${d.stops.map((x, k) => html`<li key=${x.name}><button onClick=${() => jump(k)} aria-current=${at === k ? 'step' : undefined} className=${`on-dark flex w-full items-center gap-3 py-1.5 text-left text-[15px] font-medium transition-colors ${at === k ? 'text-white' : 'text-white/65 hover:text-white'}`}><span className=${`h-[3px] transition-all duration-500 ${at === k ? 'w-8 bg-blue-light' : 'w-3 bg-white/40'}`}></span>${x.name}</button></li>`)}</ul></div>
+      </${Wrap}></div>
     </div>
   </section>`;
 };
 
-/* =============================== Services =============================== */
-const Services = ({ d }) => {
-  const stages = [...new Set(d.items.map((i) => i[1]))];
+/* ============================= More sectors ============================= */
+const More = ({ d }) => html`
+  <section className="bg-ink text-white on-dark"><div className="grid md:grid-cols-3">${d.items.map((s) => html`<a key=${s.name} href="#contact" className="group relative block h-[300px] overflow-hidden lg:h-[380px]">
+    <img src=${s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.92),rgba(15,29,43,.1)_75%)]"></div>
+    <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9"><h3 className="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.04em] lg:text-[3rem]">${s.name}</h3><p className="mt-2 max-w-[36ch] text-[16px] text-white/85">${s.text}</p></div></a>`)}</div></section>`;
+
+/* ================================ About ================================= */
+const About = ({ d }) => {
+  const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const clip = useTransform(scrollYProgress, [0.25, 0.75], ['inset(26% 32% 26% 32% round 6px)', 'inset(0% 0% 0% 0% round 0px)']);
   return html`
-  <section id=${d.id} className="bg-steel py-24 lg:py-36">
-    <${Wrap}>
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="lg:col-span-4 text-[18px] leading-relaxed text-ink-mute">${d.body}</p></div>
-      <div className="mt-14 grid gap-3 lg:grid-cols-[3fr_2fr_2fr]">
-        ${stages.map((st, k) => html`<div key=${st} className="flex flex-col rounded-2xl bg-white p-7 lg:p-8">
-          <h3 className="font-display text-[1.9rem] font-semibold tracking-[-0.03em] text-blue">${st}</h3>
-          <ul className="mt-8 space-y-4 lg:mt-14">${d.items.filter((i) => i[1] === st).map(([n]) => html`<li key=${n} className="flex gap-3 text-[18px] font-medium leading-snug"><${Icon} n="check" c="mt-0.5 w-5 h-5 shrink-0 text-blue" />${n}</li>`)}</ul>
-        </div>`)}
-      </div>
-      <dl className="mt-3 grid gap-3 lg:grid-cols-2">${d.figures.map((f, k) => html`<div key=${k} className=${`rounded-2xl p-7 text-white lg:p-10 ${k ? 'bg-blue-dark' : 'bg-red'}`}><dt className="font-display font-semibold leading-none tracking-[-0.045em] text-[3.4rem] sm:text-[4.6rem] xl:text-[6rem]">${f.value}</dt><dd className="mt-3 max-w-[40ch] text-[17px] text-white/90">${f.label}</dd></div>`)}</dl>
-    </${Wrap}>
+  <section id=${d.id} className="bg-white pt-28 lg:pt-44">
+    <${Wrap} c="grid gap-10 lg:grid-cols-12"><${H2} c="lg:col-span-9">${d.title}</${H2}>
+      <div className="space-y-5 text-[18px] leading-relaxed text-ink-mute lg:col-span-6 lg:col-start-7 lg:mt-8">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div></${Wrap}>
+    <div ref=${ref} className=${still ? 'mt-16 h-screen' : 'mt-10 h-[210vh]'}><div className="sticky top-0 h-[100svh] overflow-hidden">
+      <${motion.div} style=${still ? {} : { clipPath: clip }} className="on-dark absolute inset-0 bg-ink text-white">
+        <video src=${A('hero.mp4')} poster=${A('img/hero.webp')} muted loop playsInline autoPlay=${!still} preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover"></video>
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.94),rgba(15,29,43,.35)_60%,rgba(15,29,43,.1))]"></div>
+        <${Wrap} c="absolute inset-x-0 bottom-0 pb-10 lg:pb-16"><dl className="grid grid-cols-2 items-end gap-x-6 gap-y-8 lg:grid-cols-[1.9fr_1fr_1fr_.7fr]">${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-2 text-[17px] text-white/85">${s.label}</dt><dd className=${`font-display font-semibold leading-[0.8] tracking-[-0.06em] ${k ? 'text-[3.4rem] lg:text-[5rem]' : 'text-[4rem] sm:text-[6rem] lg:text-[clamp(8rem,14vw,14rem)]'}`}><${Counter} value=${s.value} /></dd></div>`)}</dl></${Wrap}>
+      </${motion.div}></div></div>
   </section>`;
 };
 
-/* ================================= Lab ================================== */
-const Lab = ({ d }) => html`
-  <section id=${d.id} className="bg-white py-24 lg:py-36">
-    <${Wrap} c="grid gap-12 lg:grid-cols-2 lg:gap-20">
-      <img src=${d.image} alt="Engineers in safety vests inside a finished tunnel lining" loading="lazy" className="h-[340px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-full" />
-      <div className="lg:py-6">
-        <${H2}>${d.title}</${H2}>
-        <p className="mt-7 max-w-[56ch] text-[18px] leading-relaxed text-ink-mute">${d.body}</p>
-        <dl className="mt-10">${d.machines.map(([ab, n, t]) => html`<div key=${ab} className="grid grid-cols-[92px_1fr] items-baseline gap-4 border-t border-ink/15 py-5 sm:grid-cols-[130px_1fr]">
-          <dt className="font-display text-[2rem] font-semibold leading-none tracking-[-0.03em] text-red sm:text-[2.4rem]">${ab}</dt><dd><span className="block text-[18px] font-semibold">${n}</span><span className="text-[16px] text-ink-mute">${t}</span></dd>
-        </div>`)}</dl>
-      </div>
-    </${Wrap}>
-  </section>`;
+/* =============================== Projects ===============================
+   Every bar is drawn to one scale, so 1.65 km really is that much shorter.  */
+const Projects = ({ d }) => {
+  const [open, setOpen] = useState(0); const max = Math.max(...d.items.map((p) => +p.length));
+  return html`
+  <section id=${d.id} className="bg-steel py-28 lg:py-44"><${Wrap}>
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><${H2} c="max-w-[12ch]">${d.title}</${H2}><p className="max-w-[36ch] text-[18px] text-ink-mute">Every road below is drawn to the same scale. Select one for details.</p></div>
+    <ul className="mt-14 lg:mt-20">${d.items.map((p, k) => { const on = open === k; return html`<li key=${p.name} className="border-t border-ink/20 last:border-b">
+      <h3><button onClick=${() => setOpen(on ? -1 : k)} aria-expanded=${on} aria-controls=${'pr' + k} className="group w-full pb-5 pt-6 text-left">
+        <span className="flex items-baseline justify-between gap-5"><span className=${`font-display text-[1.6rem] font-semibold leading-none tracking-[-0.035em] transition-colors sm:text-[2.4rem] lg:text-[3.1rem] ${on ? 'text-blue' : 'group-hover:text-blue'}`}>${p.name}</span><span className="shrink-0 font-display text-[1.6rem] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[2.4rem] lg:text-[3.1rem]">${p.length}<span className="ml-1 text-[1rem] tracking-normal lg:text-[1.3rem]">km</span></span></span>
+        <span aria-hidden="true" className="mt-5 block h-[14px]"><${motion.span} initial=${{ scaleX: 0 }} whileInView=${{ scaleX: 1 }} viewport=${{ once: true }} transition=${{ duration: 1.1, ease }} style=${{ width: `max(4px, ${(p.length / max) * 100}%)` }} className=${`relative block h-full origin-left overflow-hidden ${p.status === 'Ongoing' ? 'bg-red' : 'bg-ink'}`}><span className="absolute inset-x-0 top-[6px] h-[2px] bg-[repeating-linear-gradient(90deg,#fff_0_12px,transparent_12px_24px)]"></span></${motion.span}></span>
+      </button></h3>
+      <${AnimatePresence} initial=${false}>${on && html`<${motion.div} id=${'pr' + k} initial=${{ height: 0, opacity: 0 }} animate=${{ height: 'auto', opacity: 1 }} exit=${{ height: 0, opacity: 0 }} transition=${{ duration: 0.45, ease }} className="overflow-hidden"><div className="grid gap-8 pb-10 pt-3 md:grid-cols-[minmax(0,460px)_1fr] lg:gap-16">
+        ${p.drawing ? html`<${Section} />` : html`<img src=${p.image} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover" />`}
+        <div className="self-end"><p className="max-w-[54ch] text-[19px] leading-relaxed">${p.text}</p><dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">${[['Client', p.client], ['Sector', p.sector], ['Scope', p.spec], ['Status', p.status]].map(([a, b]) => html`<div key=${a}><dt className="text-[15px] text-ink-mute">${a}</dt><dd className="mt-1 font-semibold leading-snug">${b}</dd></div>`)}</dl></div>
+      </div></${motion.div}>`}</${AnimatePresence}></li>`; })}</ul>
+  </${Wrap}></section>`;
+};
+/* Schematic long section (not to scale), used where no site photo exists yet. */
+const Section = () => html`<svg viewBox="0 0 400 267" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematic section: a tunnel through the hill leading to a cantilever bridge over the river" className="aspect-[3/2] w-full rounded-md bg-blue-dark">
+  <path d="M0 150 L40 96 L88 62 L128 40 L170 74 L204 118 L222 140 L238 190 L270 206 L318 204 L346 178 L360 138 L400 112 V267 H0Z" fill="#0F1D2B" /><path d="M0 129 H214 M0 151 H214" stroke="#8FC4EE" strokeWidth="2" /><path d="M0 140 H214" stroke="#fff" strokeWidth="2" strokeDasharray="12 10" />
+  <path d="M214 134 H372 V142 C350 142 338 146 326 160 H318 C306 146 298 143 293 142 C288 143 280 146 268 160 H260 C248 146 236 142 214 142Z M260 158 H268 V206 H260Z M318 158 H326 V204 H318Z" fill="#fff" /></svg>`;
 
-/* =============================== Journey ================================
-   A carriageway that widens with every milestone.                           */
-const Journey = ({ d }) => html`
-  <section id=${d.id} className="on-dark bg-blue-dark py-24 text-white lg:py-36">
-    <${Wrap}>
-      <${H2} c="max-w-[14ch]">${d.title}</${H2}>
-      <${motion.ol} initial="hide" whileInView="show" viewport=${{ once: true, amount: 0.3 }} className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-6 lg:gap-0">
-        ${d.items.map(([y, n, t], k) => html`<li key=${y} className="flex flex-col">
-          <div className="hidden h-[120px] items-end lg:flex" aria-hidden="true"><${motion.div} variants=${{ hide: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.35, delay: k * 0.3, ease: 'linear' } } }} style=${{ height: 16 + k * 18 }} className="relative w-full origin-left bg-ink">
-            <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-[repeating-linear-gradient(90deg,#fff_0_22px,transparent_22px_44px)]"></div></${motion.div}></div>
-          <div className="lg:pr-6 lg:pt-6"><p className="font-display text-[2.6rem] font-semibold leading-none tracking-[-0.04em]">${y}</p><h3 className="mt-3 text-[18px] font-semibold">${n}</h3><p className="mt-1.5 text-[16px] leading-relaxed text-white/85">${t}</p></div>
-        </li>`)}
-      </${motion.ol}>
-    </${Wrap}>
-  </section>`;
+/* =============================== Services ===============================
+   The three stages of work as the three layers of a pavement.               */
+const Slab = ({ k }) => { const top = ['#22313F', '#2576BC', '#A3130F'][k], l = ['#16222D', '#1A5A93', '#7E0D0A'][k], r = ['#0C151D', '#134670', '#5E0907'][k], h = [26, 44, 66][k];
+  return html`<svg viewBox=${`0 0 600 ${300 + h}`} aria-hidden="true" className="w-full overflow-visible"><path d=${`M0 150 L300 300 V${300 + h} L0 ${150 + h}Z`} fill=${l} /><path d=${`M600 150 L300 300 V${300 + h} L600 ${150 + h}Z`} fill=${r} /><path d="M300 0 L600 150 L300 300 L0 150Z" fill=${top} />
+    ${k === 0 && html`<g stroke="#fff" fill="none"><path d="M150 75 L450 225" strokeWidth="5" strokeDasharray="34 24" /><path d="M285 8 L585 158 M15 142 L315 292" strokeWidth="4" /></g>`}
+    ${k === 1 && html`<g stroke="#8FC4EE" strokeWidth="2" opacity=".8">${[1, 2, 3, 4, 5].map((i) => html`<path key=${i} d=${`M${i * 50} ${150 - i * 25} l300 150 M${i * 50} ${150 + i * 25} l300 -150`} />`)}</g>`}
+    ${k === 2 && html`<g stroke="#fff" strokeWidth="2" fill="none" opacity=".75"><path d="M150 150 C190 90 380 80 440 140 S400 230 290 222 S120 200 150 150Z M205 152 C240 112 350 108 390 146 S360 200 290 196 S185 184 205 152Z M260 152 C280 134 330 134 344 152 S320 174 292 172 S250 164 260 152Z" /></g>`}</svg>`; };
+const Layer = ({ k, name, items, p, still }) => { const y = useTransform(p, [0, 1], [(1 - k) * 62 + '%', '0%']);
+  return html`<div className="grid items-center gap-4 md:grid-cols-2 md:gap-14 lg:gap-24" style=${{ zIndex: 3 - k, position: 'relative' }}><${motion.div} style=${still ? {} : { y }} className="mx-auto w-full max-w-[620px]"><${Slab} k=${k} /></${motion.div}>
+    <div className="pb-10 md:pb-0"><h3 className="font-display text-[2.2rem] font-semibold leading-none tracking-[-0.04em] lg:text-[3.2rem]">${name}</h3><ul className="mt-5 space-y-2.5">${items.map((i) => html`<li key=${i} className="text-[18px] leading-snug text-ink-mute lg:text-[20px]">${i}</li>`)}</ul></div></div>`; };
+const Services = ({ d }) => {
+  const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 80%', 'center 55%'] });
+  const stages = ['Construction', 'Design', 'Before design'];
+  return html`
+  <section id=${d.id} className="overflow-hidden bg-white py-28 lg:py-44"><${Wrap}>
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-[18px] leading-relaxed text-ink-mute lg:col-span-4">${d.body}</p></div>
+    <div ref=${ref} className="mt-16 space-y-4 lg:mt-24 lg:space-y-2">${stages.map((s, k) => html`<${Layer} key=${s} k=${k} name=${s} p=${p} still=${still} items=${d.items.filter((i) => i[1] === s).map((i) => i[0])} />`)}</div>
+    <dl className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">${d.figures.map((f, k) => html`<div key=${k}><dt className=${`whitespace-nowrap font-display font-semibold leading-[0.8] tracking-[-0.06em] text-[4rem] sm:text-[6rem] lg:text-[clamp(5rem,8.4vw,8.4rem)] ${k ? 'text-blue' : 'text-red'}`}>${f.value}</dt><dd className="mt-4 max-w-[38ch] text-[18px] text-ink-mute">${f.label}</dd></div>`)}</dl>
+  </${Wrap}></section>`;
+};
+
+/* ================================= Lab ==================================
+   Each machine is drawn doing its one job.                                  */
+const loop = (t) => ({ duration: t, repeat: Infinity, ease: 'easeInOut' });
+const Rig = ({ k }) => {
+  const deep = k ? 46 : 24;
+  if (k < 2) return html`<g><${motion.path} fill="none" stroke="#8FC4EE" strokeWidth="3" animate=${{ d: ['M0 120 C120 120 150 120 200 120 S280 120 400 120', `M0 120 C120 120 150 ${120 + deep} 200 ${120 + deep} S280 120 400 120`, 'M0 120 C120 120 150 120 200 120 S280 120 400 120'] }} transition=${loop(2.4)} />
+    ${[1, 2].map((i) => html`<${motion.path} key=${i} fill="none" stroke="#8FC4EE" strokeWidth="1.5" opacity=".5" animate=${{ d: [`M0 ${120 + i * 24} H200 H400`.replace('H200 H400', `C120 ${120 + i * 24} 150 ${120 + i * 24} 200 ${120 + i * 24} S280 ${120 + i * 24} 400 ${120 + i * 24}`), `M0 ${120 + i * 24} C120 ${120 + i * 24} 150 ${120 + i * 24 + deep / (i + 1)} 200 ${120 + i * 24 + deep / (i + 1)} S280 ${120 + i * 24} 400 ${120 + i * 24}`, `M0 ${120 + i * 24} C120 ${120 + i * 24} 150 ${120 + i * 24} 200 ${120 + i * 24} S280 ${120 + i * 24} 400 ${120 + i * 24}`] }} transition=${loop(2.4)} />`)}
+    <${motion.g} animate=${{ y: [-44, deep - 4, -44] }} transition=${loop(2.4)}><rect x=${k ? 158 : 172} y=${k ? 52 : 74} width=${k ? 84 : 56} height=${k ? 56 : 34} fill="#fff" /><rect x="164" y="110" width="72" height="7" fill="#A3130F" /></${motion.g}></g>`;
+  if (k === 2) return html`<g><path d="M0 150 L30 146 L60 152 L95 147 L130 151 L170 145 L205 152 L240 148 L280 152 L320 146 L360 151 L400 148" fill="none" stroke="#8FC4EE" strokeWidth="3" /><${motion.g} animate=${{ x: [-130, 400] }} transition=${{ duration: 5, repeat: Infinity, ease: 'linear' }}><path d="M70 72 L20 150 H110Z" fill="#8FC4EE" opacity=".35" /><path d="M0 134 V96 H62 L74 64 H112 L124 96 V134Z" fill="#fff" /><path d="M80 92 L86 72 H106 L112 92Z" fill="#0F1D2B" /><circle cx="26" cy="136" r="12" fill="#0F1D2B" stroke="#fff" strokeWidth="4" /><circle cx="100" cy="136" r="12" fill="#0F1D2B" stroke="#fff" strokeWidth="4" /></${motion.g}></g>`;
+  return html`<g><path d="M0 84 H400 V100 H330 V200 H296 V100 H0Z" fill="#8FC4EE" /><path d="M60 72 V40 H150 V72Z M150 72 V28 H178 L190 48 V72Z" fill="#fff" /><circle cx="84" cy="74" r="10" fill="#0F1D2B" stroke="#fff" strokeWidth="4" /><circle cx="168" cy="74" r="10" fill="#0F1D2B" stroke="#fff" strokeWidth="4" /><path d="M70 40 L30 30 V150" stroke="#A3130F" strokeWidth="8" fill="none" strokeLinejoin="round" /><${motion.g} animate=${{ scaleX: [0.35, 1, 0.35] }} transition=${loop(5)} style=${{ originX: 0 }}><path d="M30 150 H270" stroke="#A3130F" strokeWidth="8" /></${motion.g}><${motion.g} animate=${{ x: [-156, 0, -156] }} transition=${loop(5)}><path d="M232 150 V122 M270 150 V122 M232 126 H270" stroke="#fff" strokeWidth="4" /></${motion.g}></g>`;
+};
+const Lab = ({ d }) => html`
+  <section id=${d.id} className="on-dark bg-ink py-28 text-white lg:py-44"><${Wrap}>
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-[18px] leading-relaxed text-white/80 lg:col-span-4">${d.body}</p></div>
+    <ul className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-x-16 lg:gap-y-20">${d.machines.map(([ab, n, t], k) => html`<li key=${ab}><svg viewBox="0 0 400 200" aria-hidden="true" className="w-full overflow-hidden"><${Rig} k=${k} /></svg>
+      <div className="mt-6 flex items-start gap-6"><h3 className="w-[4.2ch] shrink-0 font-display text-[2.8rem] font-semibold leading-[0.85] tracking-[-0.045em] lg:text-[3.8rem]">${ab}</h3><p className="text-[17px] leading-relaxed text-white/80"><span className="block text-[19px] font-semibold text-white">${n}</span>${t}</p></div></li>`)}</ul>
+  </${Wrap}></section>`;
+
+/* =============================== Journey ================================ */
+const Journey = ({ d }) => {
+  const [a, setA] = useState(d.items.length - 1); const [y, n, t] = d.items[a];
+  return html`
+  <section id=${d.id} className="on-dark overflow-hidden bg-blue-dark py-28 text-white lg:py-40"><${Wrap}>
+    <h2 className="font-display text-[2rem] font-semibold tracking-[-0.03em] lg:text-[2.6rem]">${d.title}</h2>
+    <div className="mt-8 grid items-end gap-6 lg:grid-cols-[auto_1fr] lg:gap-16" aria-live="polite">
+      <p className="flex overflow-hidden font-display font-semibold leading-[0.8] text-[7.4rem] sm:text-[13rem] lg:text-[clamp(14rem,24vw,24rem)]">${y.split('').map((c, i) => html`<span key=${i} className="relative -mx-[0.035em] inline-block overflow-hidden px-[0.02em] pb-[0.02em] pt-[0.1em]"><${AnimatePresence} mode="popLayout" initial=${false}><${motion.span} key=${c} initial=${{ y: '100%' }} animate=${{ y: 0 }} exit=${{ y: '-110%' }} transition=${{ duration: 0.55, ease }} className="inline-block">${c}</${motion.span}></${AnimatePresence}></span>`)}</p>
+      <div className="min-h-[170px] max-w-[44ch] lg:pb-4"><h3 className="font-display text-[2rem] font-semibold tracking-[-0.03em] lg:text-[2.8rem]">${n}</h3><p className="mt-3 text-[18px] leading-relaxed text-white/90">${t}</p></div>
+    </div>
+    <div className="relative mt-12 lg:mt-16"><div aria-hidden="true" className="absolute inset-x-0 top-[10px] h-[22px] bg-ink"><div className="absolute inset-x-0 top-[10px] h-[2px] bg-[repeating-linear-gradient(90deg,#fff_0_18px,transparent_18px_36px)] opacity-70"></div></div>
+      <ol className="relative grid grid-cols-6">${d.items.map(([yr], k) => html`<li key=${yr}><button onClick=${() => setA(k)} aria-pressed=${a === k} className="group w-full text-left"><span className=${`block h-[42px] w-[10px] transition-all duration-300 ${a === k ? 'bg-white' : 'bg-blue-light group-hover:bg-white'}`}></span><span className=${`mt-3 block text-[16px] font-semibold tabular-nums sm:text-[19px] ${a === k ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>${yr}</span></button></li>`)}</ol></div>
+  </${Wrap}></section>`;
+};
 
 /* =============================== Clients ================================ */
 const Clients = ({ d }) => html`
-  <section className="overflow-hidden bg-white py-20 lg:py-24">
-    <${Wrap}><h2 className="text-center font-display text-[1.7rem] font-semibold tracking-[-0.025em] sm:text-[2.1rem]">${d.title}</h2></${Wrap}>
-    <div className="mt-12 flex w-max logos">${[0, 1].map((r) => html`<ul key=${r} aria-hidden=${r === 1} className="flex shrink-0 items-center gap-16 pr-16">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('clients/' + f + '.webp')} alt=${r ? '' : n} className="h-[84px] w-[150px] object-contain" /></li>`)}</ul>`)}</div>
-  </section>`;
+  <section className="bg-white py-24 lg:py-32"><${Wrap}><h2 className="max-w-[20ch] font-display text-[2.2rem] font-semibold leading-[0.95] tracking-[-0.04em] lg:text-[3.2rem]">${d.title}</h2>
+    <ul className="mt-14 grid grid-cols-2 items-center gap-x-10 gap-y-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-20 lg:gap-y-16">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('clients/' + f + '.webp')} alt=${n} loading="lazy" className="mx-auto h-[96px] w-full max-w-[180px] object-contain" /></li>`)}</ul></${Wrap}></section>`;
 
 /* =============================== Contact ================================ */
-const inp = 'mt-2 w-full rounded-xl border border-ink/30 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-mute focus:border-blue';
+const inp = 'mt-2 w-full rounded-md border border-ink/30 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-mute focus:border-blue';
 const Contact = ({ d, g }) => {
   const [sent, setSent] = useState(false);
   return html`
-  <section id=${d.id} className="bg-steel py-24 lg:py-36">
+  <section id=${d.id} className="bg-steel py-28 lg:py-44">
     <${Wrap} c="grid gap-14 lg:grid-cols-2 lg:gap-24">
       <div>
         <${H2}>${d.title}</${H2}><p className="mt-6 text-[18px] text-ink-mute">${d.body}</p>
         <p className="mt-10 font-display text-[1.7rem] font-semibold leading-snug tracking-[-0.02em] sm:text-[2rem]"><a href=${g.phone.href} className="hover:text-blue">${g.phone.label}</a><br /><a href=${'mailto:' + g.email} className="break-words text-blue hover:text-blue-dark">${g.email}</a></p>
-        <a href=${g.whatsapp} className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-ink/30 px-6 font-semibold hover:border-ink hover:bg-ink hover:text-white transition-colors"><${Icon} n="chat" />Message on WhatsApp</a>
+        <a href=${g.whatsapp} className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-md border border-ink/30 px-6 font-semibold hover:border-ink hover:bg-ink hover:text-white transition-colors"><${Icon} n="chat" />Message on WhatsApp</a>
         <dl className="mt-12 grid gap-8 sm:grid-cols-2">${d.offices.map(([n, a]) => html`<div key=${n}><dt className="font-semibold">${n}</dt><dd className="mt-1.5 leading-relaxed text-ink-mute">${a}</dd></div>`)}</dl>
       </div>
-      <div className="self-start rounded-2xl bg-white p-6 sm:p-10">${sent ? html`
+      <div className="self-start rounded-md bg-white p-6 sm:p-10">${sent ? html`
         <div role="status" className="grid min-h-[380px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-[2rem] font-semibold tracking-[-0.03em]">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
         <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }} className="grid gap-5 sm:grid-cols-2">
           <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
@@ -400,7 +477,7 @@ const Contact = ({ d, g }) => {
           <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
           <label className="font-semibold">Sector<select name="sector" className=${inp}>${d.sectors.map((s) => html`<option key=${s}>${s}</option>`)}</select></label>
           <label className="font-semibold sm:col-span-2">Message<textarea required name="message" rows="5" className=${inp}></textarea></label>
-          <button className="min-h-[54px] rounded-full bg-blue px-8 text-[16px] font-semibold text-white hover:bg-blue-dark transition-colors sm:col-span-2">Send message</button>
+          <button className="min-h-[54px] rounded-md bg-blue px-8 text-[16px] font-semibold text-white hover:bg-blue-dark transition-colors sm:col-span-2">Send message</button>
         </form>`}</div>
     </${Wrap}>
   </section>`;
@@ -420,7 +497,7 @@ const Footer = ({ g }) => html`
   </footer>`;
 
 /* ================================= App ================================== */
-const REGISTRY = { 'sections.hero': Hero, 'sections.about': About, 'sections.sectors': Sectors, 'sections.projects': Projects, 'sections.services': Services, 'sections.lab': Lab, 'sections.journey': Journey, 'sections.clients': Clients, 'sections.contact': Contact };
+const REGISTRY = { 'sections.ride': Ride, 'sections.more': More, 'sections.about': About, 'sections.projects': Projects, 'sections.services': Services, 'sections.lab': Lab, 'sections.journey': Journey, 'sections.clients': Clients, 'sections.contact': Contact };
 const App = () => html`
   <${MotionConfig} reducedMotion="user">
     <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3">Skip to content</a>
