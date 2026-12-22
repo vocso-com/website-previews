@@ -12,10 +12,26 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: {
+    /* Type scale: every size on the page is one of these. */
+    fontSize: {
+      hero: ['clamp(2.15rem, 3.9vw, 4rem)', { lineHeight: '1', letterSpacing: '-.03em' }],
+      figxl: ['clamp(2.5rem, 4.2vw, 4.2rem)', { lineHeight: '.88', letterSpacing: '-.04em', fontWeight: '600' }],
+      figlg: ['clamp(2.3rem, 3.8vw, 3.8rem)', { lineHeight: '.95', letterSpacing: '-.035em', fontWeight: '600' }],
+      fig: ['clamp(2rem, 2.9vw, 2.9rem)', { lineHeight: '1', letterSpacing: '-.03em', fontWeight: '600' }],
+      h1: ['clamp(1.95rem, 3.2vw, 3.3rem)', { lineHeight: '1.04', letterSpacing: '-.028em', fontWeight: '600' }],
+      h2: ['clamp(1.6rem, 2.4vw, 2.4rem)', { lineHeight: '1.08', letterSpacing: '-.024em', fontWeight: '600' }],
+      h3: ['clamp(1.4rem, 1.8vw, 1.8rem)', { lineHeight: '1.14', letterSpacing: '-.018em', fontWeight: '600' }],
+      h4: ['clamp(1.35rem, 1.6vw, 1.6rem)', { lineHeight: '1.2', letterSpacing: '-.012em', fontWeight: '600' }],
+      h5: ['1.2rem', { lineHeight: '1.3', letterSpacing: '-.005em', fontWeight: '600' }],
+      lead: ['clamp(1.125rem, 1.35vw, 1.28rem)', { lineHeight: '1.6' }],
+      body: ['1.0625rem', { lineHeight: '1.6' }],
+      sm: ['.9375rem', { lineHeight: '1.5' }],
+    },
+    
     colors: {
       blue: { DEFAULT: '#2576BC', dark: '#1A5A93', light: '#8FC4EE', wash: '#E8F1F9' },
       red: { DEFAULT: '#A3130F', dark: '#7E0D0A' },
-      ink: { DEFAULT: '#0F1D2B', soft: '#1A2C3E', mute: '#526273' },
+      ink: { DEFAULT: '#0F1D2B', soft: '#1A2C3E', mute: '#44556A' },
       steel: '#EDF1F4',
     },
     fontFamily: { display: ['"League Spartan"', 'Arial', 'sans-serif'], sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
@@ -25,7 +41,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   html, body { overflow-x: clip; }
   body { font-family: 'Public Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; } p, dd, li { text-wrap: pretty; }
   :focus-visible { outline: 3px solid #2576BC; outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
   .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
@@ -44,6 +60,12 @@
   "htm": "https://esm.sh/htm@3.1.1"
 } }
 </script>
+<style>
+  @keyframes drive { from { transform: translateX(-90px); } to { transform: translateX(calc(100vw + 20px)); } }
+  @keyframes roadline { to { transform: translateX(-88px); } }
+  .roadline { animation: roadline 1.6s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .roadline { animation: none; } .car { animation-play-state: paused !important; } }
+</style>
 </head>
 <body class="bg-white text-ink">
 <div id="boot"><img src="assets/logo.webp" alt="" width="150" /></div>
@@ -73,6 +95,7 @@ const CMS = {
     whatsapp: 'https://wa.me/918120444777',
     email: 'services@civilmantra.com',
     nav: [['About', '#about'], ['Sectors', '#sectors'], ['Projects', '#projects'], ['Services', '#services'], ['Innovation', '#innovation'], ['Journey', '#journey']],
+    offices: [['Corporate office', '3rd Floor, Tower 3A, DLF Corporate Greens, Sector 74A, Gurugram 122004'], ['Registered office', '277, Hiran Kudna, New Delhi 110041']],
     cta: { label: 'Contact us', href: '#contact' },
     footer: [
       { title: 'Company', links: [['About us', '#about'], ['Projects', '#projects'], ['Innovation', '#innovation'], ['Investor', 'https://www.civilmantra.com/Investor'], ['Career', 'https://www.civilmantra.com/Career']] },
@@ -112,7 +135,7 @@ const CMS = {
       __component: 'sections.projects', id: 'projects',
       title: 'Key projects, measured in kilometres.',
       items: [
-        { name: 'Mumbai–Nagpur Expressway', length: '701', client: 'MSRDC', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-nagpur.webp'), text: 'Links Mumbai and Nagpur, with India’s widest tunnel at 17.5 metres and Maharashtra’s longest at 8 kilometres.' },
+        { name: 'Mumbai–Nagpur Expressway', length: '701', client: 'MSRDC', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-nagpur.webp'), text: 'Links Mumbai and Nagpur, with India’s widest tunnel at 17.5 metres and Maharashtra’s longest at 8 kilometres.' },
         { name: 'Delhi–Dehradun Expressway', length: '210', client: 'NHAI', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-dehradun.webp'), text: 'Connects Delhi, Uttar Pradesh and Uttarakhand.' },
         { name: 'Dwarka Expressway', length: '29', client: 'NHAI', sector: 'Expressway', spec: 'Delhi to Gurugram', status: 'Completed', image: A('img/flyover.webp'), text: 'Links Dwarka in Delhi to Gurugram in Haryana through flyovers, underpasses and bridges.' },
         { name: 'Raipur–Visakhapatnam, NH-130-CD', length: '25.16', client: 'NHAI', sector: 'Highway', spec: '6 lanes, km 99+500 to 124+661', status: 'Completed', image: A('img/p-raipur.webp'), text: 'Independent Engineer services supervising the Basanwahi–Marangpuri section.' },
@@ -160,11 +183,10 @@ const CMS = {
       items: [['nhai-black', 'NHAI'], ['border_roads_organisation', 'Border Roads Organisation'], ['adani_2012', 'Adani'], ['gmda', 'GMDA'], ['mprdc', 'MPRDC'], ['mcg', 'Municipal Corporation of Gurugram'], ['ghv', 'GHV'], ['cds', 'CDS Infra Projects'], ['arcons', 'Arcons Group'], ['sadbhav_engineering', 'Sadbhav Engineering']],
     },
     {
-      __component: 'sections.contact', id: 'contact',
+      __component: 'sections.contact', id: 'contact', image: A('img/urban2.webp'),
       title: 'Tell us what you’re planning to build.',
       body: 'Share the sector, location and stage. Our team will get back to you.',
       sectors: ['Expressway or highway', 'Tunnel', 'Bridge', 'Railway or metro', 'Urban infrastructure', 'Waterway', 'Building', 'Ropeway', 'Something else'],
-      offices: [['Corporate office', '3rd Floor, Tower 3A, DLF Corporate Greens, Sector 74A, Gurugram 122004'], ['Registered office', '277, Hiran Kudna, New Delhi 110041']],
     },
   ] },
 };
@@ -174,10 +196,10 @@ const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 
 const Icon = ({ n, c = 'w-5 h-5' }) => html`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`;
 const ease = [0.22, 1, 0.36, 1];
 const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1400px] ${c}`}>${children}</div>`;
-const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display font-semibold tracking-[-0.035em] leading-[0.98] text-[2.5rem] sm:text-[3.4rem] lg:text-[4.2rem] ${c}`}>${children}</h2>`;
+const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display text-h1 ${c}`}>${children}</h2>`;
 const Btn = ({ href, v = 'blue', children }) => {
   const st = { blue: 'bg-blue text-white hover:bg-blue-dark', white: 'bg-white text-ink hover:bg-blue-wash', line: 'border border-white/50 text-white hover:bg-white hover:text-ink' }[v];
-  return html`<a href=${href} className=${`group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[16px] font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
+  return html`<a href=${href} className=${`group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-body font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
 };
 const Counter = ({ value }) => {
   const ref = useRef(null); const seen = useInView(ref, { once: true }); const still = useReducedMotion(); const [v, setV] = useState(0);
@@ -190,23 +212,23 @@ const Header = ({ g }) => {
   const [open, setOpen] = useState(false); const [bar, setBar] = useState(true);
   const { scrollYProgress } = useScroll();
   return html`
-  ${bar && html`<div className="on-dark bg-red text-white text-[14px]"><${Wrap} c="flex items-center justify-between gap-4 py-2.5">
+  ${bar && html`<div className="on-dark bg-red text-white text-sm"><${Wrap} c="flex items-center justify-between gap-4 py-2.5">
     <p>${g.announcement.text} <a href=${g.announcement.href} className="ml-1 whitespace-nowrap font-semibold underline underline-offset-4 hover:no-underline">${g.announcement.link}</a></p>
     <button onClick=${() => setBar(false)} aria-label="Dismiss announcement" className="grid h-8 w-8 shrink-0 place-items-center rounded-full hover:bg-white/15"><${Icon} n="x" c="w-4 h-4" /></button>
   </${Wrap}></div>`}
   <header className="sticky top-0 z-50 bg-white">
     <${Wrap} c="flex h-[76px] items-center justify-between gap-6">
       <a href="#top" className="shrink-0"><img src=${g.logo.src} alt=${g.logo.alt} width="640" height="447" className="h-[60px] w-auto" /></a>
-      <nav aria-label="Main" className="hidden lg:flex items-center gap-7">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-[15.5px] font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
+      <nav aria-label="Main" className="hidden lg:flex items-center gap-7">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-sm font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
       <div className="flex items-center gap-4">
-        <a href=${g.phone.href} className="hidden xl:block whitespace-nowrap text-[15.5px] font-semibold hover:text-blue">${g.phone.label}</a>
-        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-blue px-6 text-[15px] font-semibold text-white hover:bg-blue-dark transition-colors">${g.cta.label}</a>
+        <a href=${g.phone.href} className="hidden xl:block whitespace-nowrap text-sm font-semibold hover:text-blue">${g.phone.label}</a>
+        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-blue px-6 text-sm font-semibold text-white hover:bg-blue-dark transition-colors">${g.cta.label}</a>
         <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="lg:hidden grid h-11 w-11 place-items-center rounded-full bg-steel"><${Icon} n=${open ? 'x' : 'menu'} /></button>
       </div>
     </${Wrap}>
     <div className="h-[3px] bg-steel" aria-hidden="true"><${motion.div} style=${{ scaleX: scrollYProgress }} className="h-full origin-left bg-blue" /></div>
     <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="absolute inset-x-0 top-full overflow-hidden bg-white shadow-xl lg:hidden"><${Wrap} c="flex flex-col py-4">
-      ${[...g.nav, [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3.5 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">${l}</a>`)}
+      ${[...g.nav, [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3.5 font-display text-h4 ">${l}</a>`)}
       <a href=${g.phone.href} className="mt-2 py-3 font-semibold text-blue">${g.phone.label}</a>
     </${Wrap}></${motion.nav}>`}</${AnimatePresence}>
   </header>`;
@@ -222,11 +244,11 @@ const Hero = ({ d }) => {
     <video ref=${vid} src=${d.video} poster=${d.poster} muted loop playsInline autoPlay aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover"></video>
     <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(15,29,43,.92)_0%,rgba(15,29,43,.62)_45%,rgba(15,29,43,.12)_85%)]"></div>
     <${Wrap} c="flex min-h-[calc(100svh-122px)] flex-col justify-end pb-12 pt-40 lg:pb-16">
-      <h1 className="max-w-[15ch] sm:max-w-none font-display font-semibold tracking-[-0.045em] leading-[0.92] text-[3.1rem] sm:text-[4.6rem] lg:text-[5.6rem] xl:text-[6.6rem]">
-        ${d.title.map((t, k) => html`<span key=${k} className="block overflow-hidden pb-[0.12em]"><${motion.span} className="block" initial=${{ y: '105%' }} animate=${{ y: 0 }} transition=${{ duration: 1, delay: 0.1 + k * 0.14, ease }}>${t}</${motion.span}></span>`)}
+      <h1 className="max-w-[15ch] sm:max-w-none font-display text-hero ">
+        ${d.title.map((t, k) => html`<span key=${k} className="block overflow-hidden pb-[0.12em]"><${motion.span} className="block" style=${{ fontWeight: k ? 700 : 400 }} initial=${{ y: '105%' }} animate=${{ y: 0 }} transition=${{ duration: 1, delay: 0.1 + k * 0.14, ease }}>${t}</${motion.span}></span>`)}
       </h1>
       <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-[52ch] text-[18px] leading-relaxed text-white/90">${d.body}</p>
+        <p className="max-w-[52ch] text-lead text-white/90">${d.body}</p>
         <div className="flex flex-wrap items-center gap-3">
           <${Btn} href=${d.primary.href}>${d.primary.label}</${Btn}><${Btn} href=${d.secondary.href} v="line">${d.secondary.label}</${Btn}>
           <button onClick=${toggle} aria-label=${on ? 'Pause video' : 'Play video'} className="grid h-[52px] w-[52px] place-items-center rounded-full border border-white/50 hover:bg-white hover:text-ink transition-colors"><${Icon} n=${on ? 'pause' : 'play'} /></button>
@@ -246,15 +268,15 @@ const About = ({ d }) => {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <${H2}>${d.title}</${H2}>
-          <div className="mt-10 max-w-[62ch] space-y-5 text-[18px] leading-relaxed text-ink-mute">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div>
+          <div className="mt-10 max-w-[62ch] space-y-5 text-lead text-ink-mute">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div>
         </div>
         <div className="lg:col-span-5 grid grid-cols-2 items-start gap-4">
           <img src=${d.images[0].src} alt=${d.images[0].alt} loading="lazy" className="aspect-[3/4] w-full rounded-2xl object-cover" />
           <${motion.img} style=${{ y }} src=${d.images[1].src} alt=${d.images[1].alt} loading="lazy" className="mt-20 aspect-[3/4] w-full rounded-2xl object-cover" />
         </div>
       </div>
-      <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-24 lg:grid-cols-[1.5fr_1fr_1fr_1fr] items-end">
-        ${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-1 text-[17px] text-ink-mute">${s.label}</dt><dd className=${`font-display font-semibold leading-[0.9] tracking-[-0.05em] ${k ? 'text-[3.4rem] lg:text-[4.8rem]' : 'text-[3.4rem] text-blue sm:text-[4.4rem] lg:text-[8rem]'}`}><${Counter} value=${s.value} /></dd></div>`)}
+      <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-24 lg:grid-cols-4 items-end">
+        ${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-1 text-body text-ink-mute">${s.label}</dt><dd className=${`font-display text-figxl ${k ? '' : 'text-blue'}`}><${Counter} value=${s.value} /></dd></div>`)}
       </dl>
     </${Wrap}>
   </section>`;
@@ -271,8 +293,8 @@ const Sectors = ({ d }) => html`
             <img src=${s.image} alt="" loading="lazy" className=${`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${s.pos || ''}`} />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.94)_0%,rgba(15,29,43,.55)_42%,rgba(15,29,43,0)_80%)]"></div>
             <div className="absolute inset-x-0 bottom-0 p-6">
-              <h3 className=${`font-display font-semibold tracking-[-0.03em] leading-none ${s.big ? 'text-[2.4rem] lg:text-[3.6rem]' : 'text-[1.75rem]'}`}>${s.name}</h3>
-              <p className="mt-2 max-w-[40ch] text-[15.5px] leading-snug text-white/85">${s.text}</p>
+              <h3 className=${`font-display font-semibold tracking-[-0.03em] leading-none ${s.big ? 'text-h2 ' : 'text-h4'}`}>${s.name}</h3>
+              <p className="mt-2 max-w-[40ch] text-sm text-white/85">${s.text}</p>
             </div>
           </a>
         </li>`)}
@@ -291,12 +313,12 @@ const Section = () => html`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidY
 </svg>`;
 const Project = ({ p }) => html`
   <article className="flex h-full w-[82vw] max-w-[400px] shrink-0 snap-start flex-col lg:w-[400px]">
-    <p className="font-display font-semibold leading-[0.8] tracking-[-0.06em] text-[5rem] lg:text-[clamp(4.5rem,13vh,7.5rem)]">${p.length}<span className="ml-2 text-[1.6rem] tracking-[-0.02em] text-blue-light">km</span></p>
+    <p className="font-display text-[3rem] lg:text-[clamp(2.8rem,7.5vh,4.2rem)] leading-[.95] tracking-[-.035em] font-bold ">${p.length}<span className="ml-2 text-h4 text-blue-light">km</span></p>
     ${p.drawing ? html`<${Section} />` : html`<img src=${p.image} alt="" loading="lazy" className="mt-5 h-[210px] w-full rounded-2xl object-cover lg:h-[clamp(130px,24vh,230px)]" />`}
-    <h3 className="mt-5 font-display text-[1.65rem] font-semibold leading-[1.05] tracking-[-0.025em]">${p.name}</h3>
-    <p className="mt-2 text-[15.5px] leading-snug text-white/80">${p.text}</p>
-    <p className="mt-3 text-[15px] text-blue-light">${p.client}, ${p.spec}</p>
-    <p className="mt-1 flex items-center gap-2 text-[15px] text-white/80"><span className=${`h-2.5 w-2.5 rounded-full ${p.status === 'Ongoing' ? 'border-2 border-blue-light' : 'bg-blue-light'}`}></span>${p.status}</p>
+    <h3 className="mt-5 font-display text-h4 ">${p.name}</h3>
+    <p className="mt-2 text-sm text-white/80">${p.text}</p>
+    <p className="mt-3 text-sm text-blue-light">${p.client}, ${p.spec}</p>
+    <p className="mt-1 flex items-center gap-2 text-sm text-white/80"><span className=${`h-2.5 w-2.5 rounded-full ${p.status === 'Ongoing' ? 'border-2 border-blue-light' : 'bg-blue-light'}`}></span>${p.status}</p>
   </article>`;
 const Projects = ({ d }) => {
   const sec = useRef(null), track = useRef(null); const still = useReducedMotion(); const [dist, setDist] = useState(0);
@@ -311,7 +333,7 @@ const Projects = ({ d }) => {
   return html`
   <section id=${d.id} ref=${sec} style=${pin ? { height: `calc(100vh + ${dist}px)` } : {}} className="on-dark relative bg-ink text-white">
     <div className=${pin ? 'sticky top-0 flex h-screen flex-col justify-between overflow-hidden pt-[100px]' : 'pt-24'}>
-      <${Wrap}><h2 className="font-display font-semibold tracking-[-0.035em] leading-none text-[2.5rem] sm:text-[3.2rem]">${d.title}</h2></${Wrap}>
+      <${Wrap}><h2 className="font-display text-h2 ">${d.title}</h2></${Wrap}>
       <div className=${pin ? '' : 'no-scrollbar mt-12 snap-x snap-mandatory overflow-x-auto scroll-px-[5vw]'} tabIndex=${pin ? undefined : 0} role="group" aria-label="Key projects">
         <${motion.div} ref=${track} style=${pin ? { x } : {}} className="flex w-max gap-8 px-[5vw] lg:gap-20">${d.items.map((p) => html`<${Project} key=${p.name} p=${p} />`)}</${motion.div}>
       </div>
@@ -324,19 +346,42 @@ const Projects = ({ d }) => {
 };
 
 /* =============================== Services =============================== */
+/* One valley and one bridge, seen at three stages: surveyed, drawn, built. */
+const VALLEY = 'M0 150 H60 C120 150 130 250 240 250 S360 150 420 150 H480';
+const ARCH = 'M131 200 C170 140 310 140 349 200';
+const COLS = [[104, 172], [131, 200], [146, 184], [165, 171], [315, 171], [334, 184], [349, 200], [376, 172]];
+const Stage = ({ k }) => {
+  const draw = (delay) => ({ variants: { hide: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 1.4, delay, ease } } } });
+  return html`<svg viewBox="0 40 480 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="block aspect-[48/25] w-full">
+    ${k === 0 && html`<g><rect y="40" width="480" height="250" fill="#DCEAF6" />
+      <g stroke="#A3130F" strokeWidth="1.5">${[60, 150, 240, 330, 420].map((x) => html`<path key=${x} d=${`M${x} 145 V252`} />`)}</g>
+      <path d=${VALLEY + ' V290 H0Z'} fill="#F4F9FD" />
+      <g fill="none" stroke="#2576BC" strokeWidth="1.6">${[0, 14, 28, 42, 56, 70, 84].map((o, i) => html`<${motion.path} key=${o} d=${VALLEY} transform=${`translate(0 ${o})`} opacity=${i ? 0.55 : 1} ...${draw(i * 0.08)} />`)}</g>
+      <path d="M0 145 H480" stroke="#A3130F" strokeWidth="3" strokeDasharray="12 9" />${[60, 150, 240, 330, 420].map((x) => html`<circle key=${x} cx=${x} cy="145" r="6" fill="#fff" stroke="#A3130F" strokeWidth="3" />`)}
+      <g stroke="#0F1D2B" strokeWidth="3.5" strokeLinecap="round"><path d="M28 118 L18 150 M28 118 L38 150 M28 118 V150" /></g><rect x="19" y="102" width="20" height="14" rx="3" fill="#0F1D2B" /><rect x="38" y="106" width="7" height="6" fill="#0F1D2B" /></g>`}
+    ${k === 1 && html`<g><rect y="40" width="480" height="250" fill="#1A5A93" /><g stroke="#8FC4EE" strokeWidth="1" opacity=".28">${Array.from({ length: 15 }, (_, i) => html`<path key=${i} d=${`M${i * 34 + 2} 40 V290 M0 ${i * 34 + 45} H480`} />`)}</g>
+      <path d=${VALLEY} fill="none" stroke="#8FC4EE" strokeWidth="2" strokeDasharray="7 6" />
+      <g fill="none" stroke="#fff" strokeWidth="2.4"><${motion.path} d="M0 138 H480 M0 152 H480" ...${draw(0.2)} /><${motion.path} d=${ARCH} ...${draw(0.5)} /><${motion.path} d="M125 207 C166 147 314 147 355 207" ...${draw(0.6)} />${COLS.map(([x, y], i) => html`<${motion.path} key=${x} d=${`M${x} 152 V${y}`} ...${draw(0.8 + i * 0.06)} />`)}</g>
+      <g fill="none" stroke="#8FC4EE" strokeWidth="1.6"><path d="M131 128 V88 M349 128 V88 M131 96 H349 M137 92 L131 96 L137 100 M343 92 L349 96 L343 100" /><path d="M240 40 V290" strokeDasharray="16 5 3 5" /></g></g>`}
+    ${k === 2 && html`<g><rect y="40" width="480" height="250" fill="#8FC4EE" /><path d="M0 128 L70 84 L130 116 L210 70 L300 118 L370 82 L480 126 V290 H0Z" fill="#6FAFDF" /><path d="M150 236 H330 V290 H150Z" fill="#2576BC" />
+      <path d=${ARCH} fill="none" stroke="#fff" strokeWidth="11" /><g stroke="#fff" strokeWidth="6">${COLS.map(([x, y]) => html`<path key=${x} d=${`M${x} 150 V${y + 3}`} />`)}</g>
+      <path d="M0 150 H60 C120 150 130 250 190 246 L196 290 H0Z M480 150 H420 C360 150 350 250 290 246 L284 290 H480Z" fill="#0F1D2B" />
+      <${motion.g} animate=${{ x: [-90, 520] }} transition=${{ duration: 9, repeat: Infinity, ease: 'linear' }}><rect x="0" y="112" width="44" height="22" fill="#fff" /><path d="M46 118 H58 L65 126 V134 H46Z" fill="#A3130F" /><circle cx="12" cy="135" r="5" fill="#0F1D2B" /><circle cx="54" cy="135" r="5" fill="#0F1D2B" /></${motion.g}>
+      <${motion.g} animate=${{ x: [-60, 520] }} transition=${{ duration: 6, delay: 2, repeat: Infinity, ease: 'linear' }}><path d="M0 134 V126 L8 124 L14 117 H27 L34 125 L40 127 V134Z" fill="#A3130F" /><circle cx="10" cy="135" r="4" fill="#0F1D2B" /><circle cx="31" cy="135" r="4" fill="#0F1D2B" /></${motion.g}>
+      <rect y="138" width="480" height="14" fill="#0F1D2B" /><path d="M0 145 H480" stroke="#fff" strokeWidth="2" strokeDasharray="14 10" /></g>`}
+  </svg>`;
+};
 const Services = ({ d }) => {
   const stages = [...new Set(d.items.map((i) => i[1]))];
   return html`
-  <section id=${d.id} className="bg-steel py-24 lg:py-36">
+  <section id=${d.id} className="bg-white py-20 lg:py-28">
     <${Wrap}>
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="lg:col-span-4 text-[18px] leading-relaxed text-ink-mute">${d.body}</p></div>
-      <div className="mt-14 grid gap-3 lg:grid-cols-[3fr_2fr_2fr]">
-        ${stages.map((st, k) => html`<div key=${st} className="flex flex-col rounded-2xl bg-white p-7 lg:p-8">
-          <h3 className="font-display text-[1.9rem] font-semibold tracking-[-0.03em] text-blue">${st}</h3>
-          <ul className="mt-8 space-y-4 lg:mt-14">${d.items.filter((i) => i[1] === st).map(([n]) => html`<li key=${n} className="flex gap-3 text-[18px] font-medium leading-snug"><${Icon} n="check" c="mt-0.5 w-5 h-5 shrink-0 text-blue" />${n}</li>`)}</ul>
-        </div>`)}
-      </div>
-      <dl className="mt-3 grid gap-3 lg:grid-cols-2">${d.figures.map((f, k) => html`<div key=${k} className=${`rounded-2xl p-7 text-white lg:p-10 ${k ? 'bg-blue-dark' : 'bg-red'}`}><dt className="font-display font-semibold leading-none tracking-[-0.045em] text-[3.4rem] sm:text-[4.6rem] xl:text-[6rem]">${f.value}</dt><dd className="mt-3 max-w-[40ch] text-[17px] text-white/90">${f.label}</dd></div>`)}</dl>
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-7">${d.title}</${H2}><p className="text-lead text-ink-mute lg:col-span-5">${d.body}</p></div>
+      <${motion.ol} initial="hide" whileInView="show" viewport=${{ once: true, amount: 0.3 }} className="mt-12 grid gap-y-12 lg:grid-cols-3">
+        ${stages.map((st, k) => html`<li key=${st}><div className=${`overflow-hidden rounded-2xl ${['lg:rounded-r-none', 'lg:rounded-none', 'lg:rounded-l-none'][k]}`}><${Stage} k=${k} /></div>
+          <div className="mt-6 lg:pr-8"><h3 className="font-display text-h3">${st}</h3><ul className="mt-3 space-y-1.5">${d.items.filter((i) => i[1] === st).map(([n]) => html`<li key=${n} className="text-lead text-ink-mute">${n}</li>`)}</ul></div></li>`)}
+      </${motion.ol}>
+      <dl className="mt-12 grid gap-8 border-t border-ink/20 pt-8 lg:mt-14 lg:grid-cols-2">${d.figures.map((f, k) => html`<div key=${k} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6"><dt className=${`shrink-0 whitespace-nowrap font-display text-figxl ${k ? 'text-blue' : 'text-red'}`}>${f.value.split(' ')[0]}<span className="ml-[.18em] text-[.42em] font-semibold tracking-normal">${f.value.split(' ')[1]}</span></dt><dd className="max-w-[32ch] text-body text-ink-mute">${f.label}</dd></div>`)}</dl>
     </${Wrap}>
   </section>`;
 };
@@ -348,9 +393,9 @@ const Lab = ({ d }) => html`
       <img src=${d.image} alt="Engineers in safety vests inside a finished tunnel lining" loading="lazy" className="h-[340px] w-full rounded-2xl object-cover sm:h-[460px] lg:h-full" />
       <div className="lg:py-6">
         <${H2}>${d.title}</${H2}>
-        <p className="mt-7 max-w-[56ch] text-[18px] leading-relaxed text-ink-mute">${d.body}</p>
+        <p className="mt-7 max-w-[56ch] text-lead text-ink-mute">${d.body}</p>
         <dl className="mt-10">${d.machines.map(([ab, n, t]) => html`<div key=${ab} className="grid grid-cols-[92px_1fr] items-baseline gap-4 border-t border-ink/15 py-5 sm:grid-cols-[130px_1fr]">
-          <dt className="font-display text-[2rem] font-semibold leading-none tracking-[-0.03em] text-red sm:text-[2.4rem]">${ab}</dt><dd><span className="block text-[18px] font-semibold">${n}</span><span className="text-[16px] text-ink-mute">${t}</span></dd>
+          <dt className="font-display text-h3 text-red ">${ab}</dt><dd><span className="block text-lead font-semibold">${n}</span><span className="text-body text-ink-mute">${t}</span></dd>
         </div>`)}</dl>
       </div>
     </${Wrap}>
@@ -366,7 +411,7 @@ const Journey = ({ d }) => html`
         ${d.items.map(([y, n, t], k) => html`<li key=${y} className="flex flex-col">
           <div className="hidden h-[120px] items-end lg:flex" aria-hidden="true"><${motion.div} variants=${{ hide: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.35, delay: k * 0.3, ease: 'linear' } } }} style=${{ height: 16 + k * 18 }} className="relative w-full origin-left bg-ink">
             <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-[repeating-linear-gradient(90deg,#fff_0_22px,transparent_22px_44px)]"></div></${motion.div}></div>
-          <div className="lg:pr-6 lg:pt-6"><p className="font-display text-[2.6rem] font-semibold leading-none tracking-[-0.04em]">${y}</p><h3 className="mt-3 text-[18px] font-semibold">${n}</h3><p className="mt-1.5 text-[16px] leading-relaxed text-white/85">${t}</p></div>
+          <div className="lg:pr-6 lg:pt-6"><p className="font-display text-h3 ">${y}</p><h3 className="mt-3 text-lead font-semibold">${n}</h3><p className="mt-1.5 text-body text-white/85">${t}</p></div>
         </li>`)}
       </${motion.ol}>
     </${Wrap}>
@@ -375,32 +420,37 @@ const Journey = ({ d }) => html`
 /* =============================== Clients ================================ */
 const Clients = ({ d }) => html`
   <section className="overflow-hidden bg-white py-20 lg:py-24">
-    <${Wrap}><h2 className="text-center font-display text-[1.7rem] font-semibold tracking-[-0.025em] sm:text-[2.1rem]">${d.title}</h2></${Wrap}>
+    <${Wrap}><h2 className="text-center font-display text-h3 ">${d.title}</h2></${Wrap}>
     <div className="mt-12 flex w-max logos">${[0, 1].map((r) => html`<ul key=${r} aria-hidden=${r === 1} className="flex shrink-0 items-center gap-16 pr-16">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('clients/' + f + '.webp')} alt=${r ? '' : n} className="h-[84px] w-[150px] object-contain" /></li>`)}</ul>`)}</div>
   </section>`;
 
 /* =============================== Contact ================================ */
-const inp = 'mt-2 w-full rounded-xl border border-ink/30 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-mute focus:border-blue';
+const inp = 'mt-2 w-full rounded-xl border border-ink/30 bg-white px-4 py-3 text-body text-ink placeholder:text-ink-mute focus:border-blue';
 const Contact = ({ d, g }) => {
   const [sent, setSent] = useState(false);
   return html`
-  <section id=${d.id} className="bg-steel py-24 lg:py-36">
-    <${Wrap} c="grid gap-14 lg:grid-cols-2 lg:gap-24">
-      <div>
-        <${H2}>${d.title}</${H2}><p className="mt-6 text-[18px] text-ink-mute">${d.body}</p>
-        <p className="mt-10 font-display text-[1.7rem] font-semibold leading-snug tracking-[-0.02em] sm:text-[2rem]"><a href=${g.phone.href} className="hover:text-blue">${g.phone.label}</a><br /><a href=${'mailto:' + g.email} className="break-words text-blue hover:text-blue-dark">${g.email}</a></p>
-        <a href=${g.whatsapp} className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-ink/30 px-6 font-semibold hover:border-ink hover:bg-ink hover:text-white transition-colors"><${Icon} n="chat" />Message on WhatsApp</a>
-        <dl className="mt-12 grid gap-8 sm:grid-cols-2">${d.offices.map(([n, a]) => html`<div key=${n}><dt className="font-semibold">${n}</dt><dd className="mt-1.5 leading-relaxed text-ink-mute">${a}</dd></div>`)}</dl>
+  <section id=${d.id} className="on-dark relative isolate overflow-hidden bg-blue-dark text-white">
+    <img src=${d.image} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(15,48,80,.95)_0%,rgba(20,70,115,.82)_45%,rgba(26,90,147,.3)_100%)]"></div>
+    <${Wrap} c="grid gap-10 py-16 lg:grid-cols-[1fr_minmax(0,760px)] lg:gap-16 lg:py-20">
+      <div className="flex flex-col justify-between gap-10">
+        <div><${H2}>${d.title}</${H2}><p className="mt-4 max-w-[40ch] text-lead text-white/90">${d.body}</p></div>
+        <div>
+          <p className="font-display text-h2"><a href=${g.phone.href} className="hover:underline">${g.phone.label}</a></p>
+          <p className="mt-2 text-lead"><a href=${'mailto:' + g.email} className="break-words hover:underline">${g.email}</a></p>
+          <a href=${g.whatsapp} className="mt-5 inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-white px-7 font-semibold text-ink transition-colors hover:bg-red hover:text-white"><${Icon} n="chat" />Message on WhatsApp</a>
+        </div>
       </div>
-      <div className="self-start rounded-2xl bg-white p-6 sm:p-10">${sent ? html`
-        <div role="status" className="grid min-h-[380px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-[2rem] font-semibold tracking-[-0.03em]">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
-        <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }} className="grid gap-5 sm:grid-cols-2">
-          <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
-          <label className="font-semibold">Mobile<input required name="mobile" type="tel" autoComplete="tel" className=${inp} /></label>
-          <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
-          <label className="font-semibold">Sector<select name="sector" className=${inp}>${d.sectors.map((s) => html`<option key=${s}>${s}</option>`)}</select></label>
-          <label className="font-semibold sm:col-span-2">Message<textarea required name="message" rows="5" className=${inp}></textarea></label>
-          <button className="min-h-[54px] rounded-full bg-blue px-8 text-[16px] font-semibold text-white hover:bg-blue-dark transition-colors sm:col-span-2">Send message</button>
+      <div className="light self-start rounded-3xl bg-white p-6 text-ink shadow-[0_40px_90px_-30px_rgba(8,20,34,.7)] sm:p-8">${sent ? html`
+        <div role="status" className="grid min-h-[360px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-h3">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
+        <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }}>
+          <fieldset><legend className="font-display text-h3">What are you building?</legend><div className="mt-4 flex flex-wrap gap-2">${d.sectors.map((s, k) => html`<label key=${s} className="cursor-pointer"><input type="radio" name="sector" value=${s} defaultChecked=${k === 0} className="peer sr-only" /><span className="inline-flex min-h-[44px] items-center rounded-full bg-steel px-4 text-sm font-semibold transition-colors hover:bg-blue-wash peer-checked:bg-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue">${s}</span></label>`)}</div></fieldset>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
+            <label className="font-semibold">Mobile<input required name="mobile" type="tel" autoComplete="tel" className=${inp} /></label>
+            <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
+            <label className="font-semibold sm:col-span-2">Location and stage<input required name="message" className=${inp} /></label>
+            <button className="group inline-flex min-h-[56px] items-center justify-center gap-3 self-end rounded-full bg-red px-6 text-body font-semibold text-white transition-colors hover:bg-red-dark">Send message<${Icon} n="arrow" c="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" /></button>
+          </div>
         </form>`}</div>
     </${Wrap}>
   </section>`;
@@ -408,14 +458,16 @@ const Contact = ({ d, g }) => {
 
 /* ================================ Footer ================================ */
 const Footer = ({ g }) => html`
-  <footer className="bg-white pb-8 pt-16">
-    <${Wrap}>
-      <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.3fr]">
-        <div><img src=${g.logo.src} alt=${g.logo.alt} className="h-[92px] w-auto" /><p className="mt-5 max-w-[36ch] text-ink-mute">CivilMantra ConsAi Ltd., formerly CivilMantra Infracon Ltd.</p></div>
-        ${g.footer.map((c) => html`<div key=${c.title}><p className="font-display text-[1.3rem] font-semibold tracking-[-0.02em]">${c.title}</p><ul className="mt-3">${c.links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1.5 text-ink-mute hover:text-blue">${l}</a></li>`)}</ul></div>`)}
-        <div><p className="font-display text-[1.3rem] font-semibold tracking-[-0.02em]">Contact</p><p className="mt-3 leading-loose text-ink-mute"><a href=${g.phone.href} className="hover:text-blue">${g.phone.label}</a><br /><a href=${'mailto:' + g.email} className="hover:text-blue">${g.email}</a></p></div>
+  <footer className="on-dark bg-ink text-white">
+    <div aria-hidden="true" className="flex h-[40px] items-center overflow-hidden bg-[#22313F]"><div className="roadline h-[4px] w-[calc(100%+88px)] shrink-0 bg-[repeating-linear-gradient(90deg,#fff_0_44px,transparent_44px_88px)]"></div></div>
+    <${Wrap} c="pb-6 pt-12">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_.7fr_1fr_1.4fr]">
+        <div className="col-span-2 lg:col-span-1"><span className="inline-block rounded-2xl bg-white p-3"><img src=${g.logo.src} alt=${g.logo.alt} className="h-[72px] w-auto" /></span><p className="mt-4 font-display text-h4">Delivering results<br />with innovative ideas.</p><p className="mt-2 max-w-[34ch] text-sm text-white/75">CivilMantra ConsAi Ltd., formerly CivilMantra Infracon Ltd.</p></div>
+        <div className=""><p className="font-display text-h5">${g.footer[0].title}</p><ul className="mt-2">${g.footer[0].links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1 text-body text-white/80 hover:text-blue-light">${l}</a></li>`)}</ul></div>
+        <div><p className="font-display text-h5">${g.footer[1].title}</p><ul className="mt-2">${g.footer[1].links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1 text-body text-white/80 hover:text-blue-light">${l}</a></li>`)}</ul></div>
+        <dl className="col-span-2 grid gap-5 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1">${g.offices.map(([n, a]) => html`<div key=${n}><dt className="font-display text-h5">${n}</dt><dd className="mt-1.5 max-w-[38ch] text-body text-white/80">${a}</dd></div>`)}</dl>
       </div>
-      <div className="mt-14 flex flex-col justify-between gap-3 border-t border-ink/15 pt-6 text-[15px] text-ink-mute sm:flex-row"><p>© ${new Date().getFullYear()} CivilMantra. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-ink hover:text-blue">VOCSO</a></p></div>
+      <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/20 pt-5 text-sm text-white/75 sm:flex-row"><p>© ${new Date().getFullYear()} CivilMantra. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-white hover:text-blue-light">VOCSO</a></p></div>
     </${Wrap}>
   </footer>`;
 

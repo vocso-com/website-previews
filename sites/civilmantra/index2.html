@@ -8,24 +8,40 @@
 <link rel="icon" href="assets/logo.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: {
+    /* Type scale: every size on the page is one of these. */
+    fontSize: {
+      hero: ['clamp(2.1rem, 3.6vw, 3.7rem)', { lineHeight: '1.04', letterSpacing: '-.035em' }],
+      figxl: ['clamp(2.5rem, 4.2vw, 4.2rem)', { lineHeight: '.88', letterSpacing: '-.04em', fontWeight: '700' }],
+      figlg: ['clamp(2.3rem, 3.8vw, 3.8rem)', { lineHeight: '.95', letterSpacing: '-.035em', fontWeight: '700' }],
+      fig: ['clamp(2rem, 2.9vw, 2.9rem)', { lineHeight: '1', letterSpacing: '-.03em', fontWeight: '700' }],
+      h1: ['clamp(1.95rem, 3.2vw, 3.3rem)', { lineHeight: '1.06', letterSpacing: '-.032em', fontWeight: '700' }],
+      h2: ['clamp(1.6rem, 2.4vw, 2.4rem)', { lineHeight: '1.08', letterSpacing: '-.026em', fontWeight: '700' }],
+      h3: ['clamp(1.4rem, 1.8vw, 1.8rem)', { lineHeight: '1.14', letterSpacing: '-.02em', fontWeight: '700' }],
+      h4: ['clamp(1.35rem, 1.6vw, 1.6rem)', { lineHeight: '1.2', letterSpacing: '-.012em', fontWeight: '700' }],
+      h5: ['1.2rem', { lineHeight: '1.3', letterSpacing: '-.005em', fontWeight: '700' }],
+      lead: ['clamp(1.125rem, 1.35vw, 1.28rem)', { lineHeight: '1.6' }],
+      body: ['1.0625rem', { lineHeight: '1.6' }],
+      sm: ['.9375rem', { lineHeight: '1.5' }],
+    },
+    
     colors: {
       blue: { DEFAULT: '#2576BC', dark: '#1A5A93', light: '#8FC4EE', wash: '#E8F1F9' },
       red: { DEFAULT: '#A3130F', dark: '#7E0D0A' },
-      ink: { DEFAULT: '#0F1D2B', soft: '#1A2C3E', mute: '#526273' },
+      ink: { DEFAULT: '#0F1D2B', soft: '#1A2C3E', mute: '#44556A' },
       steel: '#EDF1F4',
     },
-    fontFamily: { display: ['"League Spartan"', 'Arial', 'sans-serif'], sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
+    fontFamily: { display: ['Overpass', 'Arial', 'sans-serif'], sans: ['Overpass', 'Arial', 'sans-serif'] },
   } } };
 </script>
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   html, body { overflow-x: clip; }
-  body { font-family: 'Public Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { text-wrap: balance; }
+  body { font-family: Overpass, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; } p, dd, li { text-wrap: pretty; }
   :focus-visible { outline: 3px solid #2576BC; outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: #fff; }
   .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
@@ -43,6 +59,11 @@
   "three": "https://esm.sh/three@0.169.0"
 } }
 </script>
+<style>
+  @keyframes roadline { to { transform: translateX(-88px); } }
+  .roadline { animation: roadline 1.6s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .roadline { animation: none; } }
+</style>
 </head>
 <body class="bg-white text-ink">
 <div id="boot"><img src="assets/logo.webp" alt="" width="150" /></div>
@@ -72,6 +93,7 @@ const CMS = {
     whatsapp: 'https://wa.me/918120444777',
     email: 'services@civilmantra.com',
     nav: [['About', '#about'], ['Sectors', '#sectors'], ['Projects', '#projects'], ['Services', '#services'], ['Innovation', '#innovation'], ['Journey', '#journey']],
+    offices: [['Corporate office', '3rd Floor, Tower 3A, DLF Corporate Greens, Sector 74A, Gurugram 122004'], ['Registered office', '277, Hiran Kudna, New Delhi 110041']],
     cta: { label: 'Contact us', href: '#contact' },
     footer: [
       { title: 'Company', links: [['About us', '#about'], ['Projects', '#projects'], ['Innovation', '#innovation'], ['Investor', 'https://www.civilmantra.com/Investor'], ['Career', 'https://www.civilmantra.com/Career']] },
@@ -81,7 +103,7 @@ const CMS = {
   page: { sections: [
     {
       __component: 'sections.ride',
-      title: ['We don’t just build', 'structures. We build', 'a better tomorrow.'],
+      title: ['We don’t just build structures.', 'We build a better tomorrow.'],
       body: 'Engineers and consultants for project consultancy, construction management and structural design across India.',
       stops: [
         { name: 'Expressway', text: 'Expert expressway services ensuring efficiency, durability and safety.', image: A('img/expressway.webp') },
@@ -110,7 +132,7 @@ const CMS = {
       __component: 'sections.projects', id: 'projects',
       title: 'Key projects, drawn to scale',
       items: [
-        { name: 'Mumbai–Nagpur Expressway', length: '701', client: 'MSRDC', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-nagpur.webp'), text: 'Links Mumbai and Nagpur, with India’s widest tunnel at 17.5 metres and Maharashtra’s longest at 8 kilometres.' },
+        { name: 'Mumbai–Nagpur Expressway', length: '701', client: 'MSRDC', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-nagpur.webp'), text: 'Links Mumbai and Nagpur, with India’s widest tunnel at 17.5 metres and Maharashtra’s longest at 8 kilometres.' },
         { name: 'Delhi–Dehradun Expressway', length: '210', client: 'NHAI', sector: 'Expressway', spec: '6 lanes, expandable to 8', status: 'Completed', image: A('img/p-dehradun.webp'), text: 'Connects Delhi, Uttar Pradesh and Uttarakhand.' },
         { name: 'Dwarka Expressway', length: '29', client: 'NHAI', sector: 'Expressway', spec: 'Delhi to Gurugram', status: 'Completed', image: A('img/flyover.webp'), text: 'Links Dwarka in Delhi to Gurugram in Haryana through flyovers, underpasses and bridges.' },
         { name: 'Raipur–Visakhapatnam, NH-130-CD', length: '25.16', client: 'NHAI', sector: 'Highway', spec: '6 lanes, km 99+500 to 124+661', status: 'Completed', image: A('img/p-raipur.webp'), text: 'Independent Engineer services supervising the Basanwahi–Marangpuri section.' },
@@ -158,11 +180,10 @@ const CMS = {
       items: [['nhai-black', 'NHAI'], ['border_roads_organisation', 'Border Roads Organisation'], ['adani_2012', 'Adani'], ['gmda', 'GMDA'], ['mprdc', 'MPRDC'], ['mcg', 'Municipal Corporation of Gurugram'], ['ghv', 'GHV'], ['cds', 'CDS Infra Projects'], ['arcons', 'Arcons Group'], ['sadbhav_engineering', 'Sadbhav Engineering']],
     },
     {
-      __component: 'sections.contact', id: 'contact',
+      __component: 'sections.contact', id: 'contact', image: A('img/urban2.webp'),
       title: 'Tell us what you’re planning to build.',
       body: 'Share the sector, location and stage. Our team will get back to you.',
       sectors: ['Expressway or highway', 'Tunnel', 'Bridge', 'Railway or metro', 'Urban infrastructure', 'Waterway', 'Building', 'Ropeway', 'Something else'],
-      offices: [['Corporate office', '3rd Floor, Tower 3A, DLF Corporate Greens, Sector 74A, Gurugram 122004'], ['Registered office', '277, Hiran Kudna, New Delhi 110041']],
     },
   ] },
 };
@@ -172,10 +193,10 @@ const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 
 const Icon = ({ n, c = 'w-5 h-5' }) => html`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`;
 const ease = [0.22, 1, 0.36, 1];
 const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1560px] ${c}`}>${children}</div>`;
-const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display font-semibold tracking-[-0.045em] leading-[0.92] text-[2.9rem] sm:text-[4.2rem] lg:text-[5.6rem] ${c}`}>${children}</h2>`;
+const H2 = ({ children, c = '' }) => html`<h2 className=${`font-display text-h1 ${c}`}>${children}</h2>`;
 const Btn = ({ href, v = 'blue', children }) => {
   const st = { blue: 'bg-blue text-white hover:bg-blue-dark', ink: 'bg-ink text-white hover:bg-blue', line: 'bg-white text-ink hover:bg-ink hover:text-white' }[v];
-  return html`<a href=${href} className=${`group inline-flex min-h-[54px] items-center gap-3 rounded-md px-7 text-[16px] font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
+  return html`<a href=${href} className=${`group inline-flex min-h-[54px] items-center gap-3 rounded-md px-7 text-body font-semibold transition-colors duration-200 ${st}`}>${children}<${Icon} n="arrow" c="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>`;
 };
 const Counter = ({ value }) => {
   const ref = useRef(null); const seen = useInView(ref, { once: true }); const still = useReducedMotion(); const [v, setV] = useState(0);
@@ -190,15 +211,15 @@ const Header = ({ g }) => {
   <header className="fixed inset-x-0 top-0 z-50 bg-white">
     <${Wrap} c="flex h-[76px] items-center justify-between gap-6">
       <a href="#top" className="shrink-0"><img src=${g.logo.src} alt=${g.logo.alt} width="640" height="447" className="h-[60px] w-auto" /></a>
-      <nav aria-label="Main" className="hidden lg:flex items-center gap-8">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-[15.5px] font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
+      <nav aria-label="Main" className="hidden lg:flex items-center gap-8">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-sm font-medium text-ink/80 hover:text-blue transition-colors">${l}</a>`)}</nav>
       <div className="flex items-center gap-3">
-        <a href=${g.announcement.href} className="hidden md:inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-md px-4 text-[15px] font-semibold text-red hover:bg-red hover:text-white transition-colors">Consult-AI, new</a>
-        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-md bg-ink px-6 text-[15px] font-semibold text-white hover:bg-blue transition-colors">${g.cta.label}</a>
+        <a href=${g.announcement.href} className="hidden md:inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-semibold text-red hover:bg-red hover:text-white transition-colors">Consult-AI, new</a>
+        <a href=${g.cta.href} className="hidden sm:inline-flex min-h-[44px] items-center whitespace-nowrap rounded-md bg-ink px-6 text-sm font-semibold text-white hover:bg-blue transition-colors">${g.cta.label}</a>
         <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="lg:hidden grid h-11 w-11 place-items-center rounded-md bg-steel"><${Icon} n=${open ? 'x' : 'menu'} /></button>
       </div>
     </${Wrap}>
     <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="overflow-hidden bg-white shadow-xl lg:hidden"><${Wrap} c="flex flex-col py-4">
-      ${[...g.nav, ['Consult-AI', g.announcement.href], [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">${l}</a>`)}
+      ${[...g.nav, ['Consult-AI', g.announcement.href], [g.cta.label, g.cta.href]].map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3 font-display text-h4 ">${l}</a>`)}
     </${Wrap}></${motion.nav}>`}</${AnimatePresence}>
   </header>`;
 };
@@ -327,25 +348,25 @@ const Ride = ({ d }) => {
   }, [live]);
   const jump = (k) => { const e = sec.current, r = e.getBoundingClientRect(); window.scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (STOPS[k][0] + 0.05), behavior: 'smooth' }); };
   const Headline = html`<div>
-    <h1 className="font-display font-semibold tracking-[-0.055em] leading-[0.86] text-[3.5rem] sm:text-[5.4rem] lg:text-[7rem] xl:text-[8.4rem]">${d.title.map((t) => html`<span key=${t} className="block">${t}</span>`)}</h1>
-    <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-ink lg:text-[19px]">${d.body}</p>
+    <h1 className="font-display text-hero ">${d.title.map((t, k) => html`<span key=${t} className=${`block ${k ? 'font-extrabold' : 'font-light'}`}>${t}</span>`)}</h1>
+    <p className="mt-6 max-w-[46ch] text-lead text-ink ">${d.body}</p>
     <div className="pointer-events-auto mt-8 flex flex-wrap gap-3"><${Btn} href="#contact">Discuss your project</${Btn}><${Btn} href="#projects" v="line">See key projects</${Btn}></div></div>`;
-  if (!live) return html`<section id="top" className="bg-[#DFE9F1] pt-[76px]"><${Wrap} c="py-20">${Headline}</${Wrap}><div id="sectors" className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">${d.stops.map((s) => html`<article key=${s.name} className="bg-white"><img src=${s.image} alt="" className=${`h-[240px] w-full object-cover ${s.pos || ''}`} /><div className="p-6"><h2 className="font-display text-[1.9rem] font-semibold tracking-[-0.03em]">${s.name}</h2><p className="mt-2 text-ink-mute">${s.text}</p></div></article>`)}</div></section>`;
+  if (!live) return html`<section id="top" className="bg-[#DFE9F1] pt-[76px]"><${Wrap} c="py-20">${Headline}</${Wrap}><div id="sectors" className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">${d.stops.map((s) => html`<article key=${s.name} className="bg-white"><img src=${s.image} alt="" className=${`h-[240px] w-full object-cover ${s.pos || ''}`} /><div className="p-6"><h2 className="font-display text-h4 ">${s.name}</h2><p className="mt-2 text-ink-mute">${s.text}</p></div></article>`)}</div></section>`;
   const s = d.stops[at];
   return html`
   <section id="top" ref=${sec} className="relative h-[620vh] bg-[#DFE9F1]"><span id="sectors" className="absolute top-[72vh]"></span>
     <div className="sticky top-0 h-[100svh] overflow-hidden">
       <canvas ref=${cv} aria-hidden="true" className=${`absolute inset-0 h-full w-full transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}></canvas>
-      <${motion.div} animate=${{ opacity: at === -1 ? 1 : 0, y: at === -1 ? 0 : -50 }} transition=${{ duration: 0.5, ease }} style=${{ visibility: at === -1 ? 'visible' : 'hidden', transitionProperty: 'visibility', transitionDelay: at === -1 ? '0s' : '.5s' }} className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(223,233,241,.96)_0%,rgba(223,233,241,.82)_50%,rgba(223,233,241,0)_88%)]">
-        <${Wrap} c="pt-[116px] sm:pt-[136px]">${Headline}</${Wrap}>
+      <${motion.div} animate=${{ opacity: at === -1 ? 1 : 0, y: at === -1 ? 0 : -50 }} transition=${{ duration: 0.5, ease }} style=${{ visibility: at === -1 ? 'visible' : 'hidden', transitionProperty: 'visibility', transitionDelay: at === -1 ? '0s' : '.5s' }} className="pointer-events-none absolute inset-0 bg-[#DFE9F1]/75 md:bg-transparent md:bg-[linear-gradient(to_right,rgba(223,233,241,.96)_0%,rgba(223,233,241,.85)_38%,rgba(223,233,241,0)_72%)]">
+        <${Wrap} c="flex h-full items-center pt-[76px]">${Headline}</${Wrap}>
       </${motion.div}>
       <div className="pointer-events-none absolute inset-x-0 bottom-0"><${Wrap} c="flex items-end justify-between gap-8 pb-6 lg:pb-12">
         <${AnimatePresence} mode="wait">${s && html`<${motion.article} key=${s.name} initial=${{ opacity: 0, y: 40 }} animate=${{ opacity: 1, y: 0 }} exit=${{ opacity: 0, y: -24 }} transition=${{ duration: 0.45, ease }} className="pointer-events-auto grid w-full max-w-[620px] overflow-hidden rounded-md bg-white shadow-[0_24px_60px_-20px_rgba(15,29,43,.45)] sm:grid-cols-[1fr_1.35fr]">
           <img src=${s.image} alt="" className=${`h-[130px] w-full object-cover sm:h-full ${s.pos || ''}`} />
-          <div className="p-6 sm:p-8"><h2 className="font-display text-[2.3rem] font-semibold leading-[0.9] tracking-[-0.045em] sm:text-[3.1rem]">${s.name}</h2><p className="mt-3 text-[16.5px] leading-relaxed text-ink-mute">${s.text}</p></div>
+          <div className="p-6 sm:p-8"><h2 className="font-display text-h2 ">${s.name}</h2><p className="mt-3 text-body text-ink-mute">${s.text}</p></div>
         </${motion.article}>`}</${AnimatePresence}>
-        <div className="pointer-events-auto ml-auto hidden shrink-0 rounded-md bg-ink p-5 text-white lg:block"><p className="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.03em] tabular-nums"><span ref=${km}>0+000</span></p><p className="mt-1 text-[14px] text-white/75">chainage, km + m</p>
-          <ul className="mt-4">${d.stops.map((x, k) => html`<li key=${x.name}><button onClick=${() => jump(k)} aria-current=${at === k ? 'step' : undefined} className=${`on-dark flex w-full items-center gap-3 py-1.5 text-left text-[15px] font-medium transition-colors ${at === k ? 'text-white' : 'text-white/65 hover:text-white'}`}><span className=${`h-[3px] transition-all duration-500 ${at === k ? 'w-8 bg-blue-light' : 'w-3 bg-white/40'}`}></span>${x.name}</button></li>`)}</ul></div>
+        <div className="pointer-events-auto ml-auto hidden shrink-0 rounded-md bg-ink p-5 text-white lg:block"><p className="font-display text-h3 tabular-nums"><span ref=${km}>0+000</span></p><p className="mt-1 text-sm text-white/75">chainage, km + m</p>
+          <ul className="mt-4">${d.stops.map((x, k) => html`<li key=${x.name}><button onClick=${() => jump(k)} aria-current=${at === k ? 'step' : undefined} className=${`on-dark flex w-full items-center gap-3 py-1.5 text-left text-sm font-medium transition-colors ${at === k ? 'text-white' : 'text-white/65 hover:text-white'}`}><span className=${`h-[3px] transition-all duration-500 ${at === k ? 'w-8 bg-blue-light' : 'w-3 bg-white/40'}`}></span>${x.name}</button></li>`)}</ul></div>
       </${Wrap}></div>
     </div>
   </section>`;
@@ -355,7 +376,7 @@ const Ride = ({ d }) => {
 const More = ({ d }) => html`
   <section className="bg-ink text-white on-dark"><div className="grid md:grid-cols-3">${d.items.map((s) => html`<a key=${s.name} href="#contact" className="group relative block h-[300px] overflow-hidden lg:h-[380px]">
     <img src=${s.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.92),rgba(15,29,43,.1)_75%)]"></div>
-    <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9"><h3 className="font-display text-[2.4rem] font-semibold leading-none tracking-[-0.04em] lg:text-[3rem]">${s.name}</h3><p className="mt-2 max-w-[36ch] text-[16px] text-white/85">${s.text}</p></div></a>`)}</div></section>`;
+    <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9"><h3 className="font-display text-h2 ">${s.name}</h3><p className="mt-2 max-w-[36ch] text-body text-white/85">${s.text}</p></div></a>`)}</div></section>`;
 
 /* ================================ About ================================= */
 const About = ({ d }) => {
@@ -364,12 +385,12 @@ const About = ({ d }) => {
   return html`
   <section id=${d.id} className="bg-white pt-28 lg:pt-44">
     <${Wrap} c="grid gap-10 lg:grid-cols-12"><${H2} c="lg:col-span-9">${d.title}</${H2}>
-      <div className="space-y-5 text-[18px] leading-relaxed text-ink-mute lg:col-span-6 lg:col-start-7 lg:mt-8">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div></${Wrap}>
+      <div className="space-y-5 text-lead text-ink-mute lg:col-span-6 lg:col-start-7 lg:mt-8">${d.body.map((p, k) => html`<p key=${k}>${p}</p>`)}</div></${Wrap}>
     <div ref=${ref} className=${still ? 'mt-16 h-screen' : 'mt-10 h-[210vh]'}><div className="sticky top-0 h-[100svh] overflow-hidden">
       <${motion.div} style=${still ? {} : { clipPath: clip }} className="on-dark absolute inset-0 bg-ink text-white">
         <video src=${A('hero.mp4')} poster=${A('img/hero.webp')} muted loop playsInline autoPlay=${!still} preload="metadata" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover"></video>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,29,43,.94),rgba(15,29,43,.35)_60%,rgba(15,29,43,.1))]"></div>
-        <${Wrap} c="absolute inset-x-0 bottom-0 pb-10 lg:pb-16"><dl className="grid grid-cols-2 items-end gap-x-6 gap-y-8 lg:grid-cols-[1.9fr_1fr_1fr_.7fr]">${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-2 text-[17px] text-white/85">${s.label}</dt><dd className=${`font-display font-semibold leading-[0.8] tracking-[-0.06em] ${k ? 'text-[3.4rem] lg:text-[5rem]' : 'text-[4rem] sm:text-[6rem] lg:text-[clamp(8rem,14vw,14rem)]'}`}><${Counter} value=${s.value} /></dd></div>`)}</dl></${Wrap}>
+        <${Wrap} c="absolute inset-x-0 bottom-0 pb-10 lg:pb-16"><dl className="grid grid-cols-2 items-end gap-x-6 gap-y-8 lg:grid-cols-4">${d.stats.map((s, k) => html`<div key=${s.label} className="flex flex-col-reverse"><dt className="mt-2 text-body text-white/85">${s.label}</dt><dd className=${`font-display text-figxl`}><${Counter} value=${s.value} /></dd></div>`)}</dl></${Wrap}>
       </${motion.div}></div></div>
   </section>`;
 };
@@ -380,15 +401,15 @@ const Projects = ({ d }) => {
   const [open, setOpen] = useState(0); const max = Math.max(...d.items.map((p) => +p.length));
   return html`
   <section id=${d.id} className="bg-steel py-28 lg:py-44"><${Wrap}>
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><${H2} c="max-w-[12ch]">${d.title}</${H2}><p className="max-w-[36ch] text-[18px] text-ink-mute">Every road below is drawn to the same scale. Select one for details.</p></div>
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><${H2} c="max-w-[12ch]">${d.title}</${H2}><p className="max-w-[36ch] text-lead text-ink-mute">Every road below is drawn to the same scale. Select one for details.</p></div>
     <ul className="mt-14 lg:mt-20">${d.items.map((p, k) => { const on = open === k; return html`<li key=${p.name} className="border-t border-ink/20 last:border-b">
       <h3><button onClick=${() => setOpen(on ? -1 : k)} aria-expanded=${on} aria-controls=${'pr' + k} className="group w-full pb-5 pt-6 text-left">
-        <span className="flex items-baseline justify-between gap-5"><span className=${`font-display text-[1.6rem] font-semibold leading-none tracking-[-0.035em] transition-colors sm:text-[2.4rem] lg:text-[3.1rem] ${on ? 'text-blue' : 'group-hover:text-blue'}`}>${p.name}</span><span className="shrink-0 font-display text-[1.6rem] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[2.4rem] lg:text-[3.1rem]">${p.length}<span className="ml-1 text-[1rem] tracking-normal lg:text-[1.3rem]">km</span></span></span>
+        <span className="flex items-baseline justify-between gap-5"><span className=${`font-display text-h2 transition-colors ${on ? 'text-blue' : 'group-hover:text-blue'}`}>${p.name}</span><span className="shrink-0 font-display text-h2 tabular-nums ">${p.length}<span className="ml-1  tracking-normal text-[.42em] font-semibold">km</span></span></span>
         <span aria-hidden="true" className="mt-5 block h-[14px]"><${motion.span} initial=${{ scaleX: 0 }} whileInView=${{ scaleX: 1 }} viewport=${{ once: true }} transition=${{ duration: 1.1, ease }} style=${{ width: `max(4px, ${(p.length / max) * 100}%)` }} className=${`relative block h-full origin-left overflow-hidden ${p.status === 'Ongoing' ? 'bg-red' : 'bg-ink'}`}><span className="absolute inset-x-0 top-[6px] h-[2px] bg-[repeating-linear-gradient(90deg,#fff_0_12px,transparent_12px_24px)]"></span></${motion.span}></span>
       </button></h3>
       <${AnimatePresence} initial=${false}>${on && html`<${motion.div} id=${'pr' + k} initial=${{ height: 0, opacity: 0 }} animate=${{ height: 'auto', opacity: 1 }} exit=${{ height: 0, opacity: 0 }} transition=${{ duration: 0.45, ease }} className="overflow-hidden"><div className="grid gap-8 pb-10 pt-3 md:grid-cols-[minmax(0,460px)_1fr] lg:gap-16">
         ${p.drawing ? html`<${Section} />` : html`<img src=${p.image} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover" />`}
-        <div className="self-end"><p className="max-w-[54ch] text-[19px] leading-relaxed">${p.text}</p><dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">${[['Client', p.client], ['Sector', p.sector], ['Scope', p.spec], ['Status', p.status]].map(([a, b]) => html`<div key=${a}><dt className="text-[15px] text-ink-mute">${a}</dt><dd className="mt-1 font-semibold leading-snug">${b}</dd></div>`)}</dl></div>
+        <div className="self-end"><p className="max-w-[54ch] text-lead ">${p.text}</p><dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">${[['Client', p.client], ['Sector', p.sector], ['Scope', p.spec], ['Status', p.status]].map(([a, b]) => html`<div key=${a}><dt className="text-sm text-ink-mute">${a}</dt><dd className="mt-1 font-semibold leading-snug">${b}</dd></div>`)}</dl></div>
       </div></${motion.div}>`}</${AnimatePresence}></li>`; })}</ul>
   </${Wrap}></section>`;
 };
@@ -406,15 +427,15 @@ const Slab = ({ k }) => { const top = ['#22313F', '#2576BC', '#A3130F'][k], l = 
     ${k === 2 && html`<g stroke="#fff" strokeWidth="2" fill="none" opacity=".75"><path d="M150 150 C190 90 380 80 440 140 S400 230 290 222 S120 200 150 150Z M205 152 C240 112 350 108 390 146 S360 200 290 196 S185 184 205 152Z M260 152 C280 134 330 134 344 152 S320 174 292 172 S250 164 260 152Z" /></g>`}</svg>`; };
 const Layer = ({ k, name, items, p, still }) => { const y = useTransform(p, [0, 1], [(1 - k) * 62 + '%', '0%']);
   return html`<div className="grid items-center gap-4 md:grid-cols-2 md:gap-14 lg:gap-24" style=${{ zIndex: 3 - k, position: 'relative' }}><${motion.div} style=${still ? {} : { y }} className="mx-auto w-full max-w-[620px]"><${Slab} k=${k} /></${motion.div}>
-    <div className="pb-10 md:pb-0"><h3 className="font-display text-[2.2rem] font-semibold leading-none tracking-[-0.04em] lg:text-[3.2rem]">${name}</h3><ul className="mt-5 space-y-2.5">${items.map((i) => html`<li key=${i} className="text-[18px] leading-snug text-ink-mute lg:text-[20px]">${i}</li>`)}</ul></div></div>`; };
+    <div className="pb-10 md:pb-0"><h3 className="font-display text-h2 ">${name}</h3><ul className="mt-5 space-y-2.5">${items.map((i) => html`<li key=${i} className="text-lead text-ink-mute ">${i}</li>`)}</ul></div></div>`; };
 const Services = ({ d }) => {
   const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 80%', 'center 55%'] });
   const stages = ['Construction', 'Design', 'Before design'];
   return html`
   <section id=${d.id} className="overflow-hidden bg-white py-28 lg:py-44"><${Wrap}>
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-[18px] leading-relaxed text-ink-mute lg:col-span-4">${d.body}</p></div>
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-lead text-ink-mute lg:col-span-4">${d.body}</p></div>
     <div ref=${ref} className="mt-16 space-y-4 lg:mt-24 lg:space-y-2">${stages.map((s, k) => html`<${Layer} key=${s} k=${k} name=${s} p=${p} still=${still} items=${d.items.filter((i) => i[1] === s).map((i) => i[0])} />`)}</div>
-    <dl className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">${d.figures.map((f, k) => html`<div key=${k}><dt className=${`whitespace-nowrap font-display font-semibold leading-[0.8] tracking-[-0.06em] text-[4rem] sm:text-[6rem] lg:text-[clamp(5rem,8.4vw,8.4rem)] ${k ? 'text-blue' : 'text-red'}`}>${f.value}</dt><dd className="mt-4 max-w-[38ch] text-[18px] text-ink-mute">${f.label}</dd></div>`)}</dl>
+    <dl className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">${d.figures.map((f, k) => html`<div key=${k}><dt className=${`whitespace-nowrap font-display text-figlg ${k ? 'text-blue' : 'text-red'}`}>${f.value.split(' ')[0]}<span className="ml-[.18em] text-[.42em] font-semibold tracking-normal">${f.value.split(' ')[1]}</span></dt><dd className="mt-4 max-w-[38ch] text-lead text-ink-mute">${f.label}</dd></div>`)}</dl>
   </${Wrap}></section>`;
 };
 
@@ -431,53 +452,73 @@ const Rig = ({ k }) => {
 };
 const Lab = ({ d }) => html`
   <section id=${d.id} className="on-dark bg-ink py-28 text-white lg:py-44"><${Wrap}>
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-[18px] leading-relaxed text-white/80 lg:col-span-4">${d.body}</p></div>
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-end"><${H2} c="lg:col-span-8">${d.title}</${H2}><p className="text-lead text-white/80 lg:col-span-4">${d.body}</p></div>
     <ul className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-24 lg:gap-x-16 lg:gap-y-20">${d.machines.map(([ab, n, t], k) => html`<li key=${ab}><svg viewBox="0 0 400 200" aria-hidden="true" className="w-full overflow-hidden"><${Rig} k=${k} /></svg>
-      <div className="mt-6 flex items-start gap-6"><h3 className="w-[4.2ch] shrink-0 font-display text-[2.8rem] font-semibold leading-[0.85] tracking-[-0.045em] lg:text-[3.8rem]">${ab}</h3><p className="text-[17px] leading-relaxed text-white/80"><span className="block text-[19px] font-semibold text-white">${n}</span>${t}</p></div></li>`)}</ul>
+      <div className="mt-6 flex items-start gap-6"><h3 className="w-[4.2ch] shrink-0 font-display text-h2 ">${ab}</h3><p className="text-body text-white/80"><span className="block text-lead font-semibold text-white">${n}</span>${t}</p></div></li>`)}</ul>
   </${Wrap}></section>`;
 
-/* =============================== Journey ================================ */
+/* =============================== Journey ================================
+   One winding road, drawn as you scroll. Every milestone is always visible. */
+const JW = 1400, JROW = 250;
 const Journey = ({ d }) => {
-  const [a, setA] = useState(d.items.length - 1); const [y, n, t] = d.items[a];
+  const box = useRef(null), path = useRef(null), car = useRef(null); const still = useReducedMotion();
+  const { scrollYProgress: p } = useScroll({ target: box, offset: ['start 70%', 'end 75%'] });
+  const n = d.items.length, H = JROW * n, bx = (k) => (k % 2 ? 460 : 940), by = (k) => JROW * k + 125;
+  let route = `M700 -40 C700 40 ${bx(0)} 30 ${bx(0)} ${by(0)}`; for (let k = 1; k < n; k++) route += ` C${bx(k - 1)} ${by(k - 1) + 125} ${bx(k)} ${by(k) - 125} ${bx(k)} ${by(k)}`; route += ` C${bx(n - 1)} ${H - 20} 700 ${H - 40} 700 ${H + 40}`;
+  useEffect(() => {
+    const place = (v) => { const e = path.current, c = car.current; if (!e || !c) return; const L = e.getTotalLength(), t = Math.max(0.004, still ? 1 : v) * L * 0.985, a = e.getPointAtLength(t), b = e.getPointAtLength(t + 4); c.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 57.2958})`); };
+    place(p.get()); return p.on('change', place);
+  }, [still]);
+  const len = still ? 1 : p;
   return html`
-  <section id=${d.id} className="on-dark overflow-hidden bg-blue-dark py-28 text-white lg:py-40"><${Wrap}>
-    <h2 className="font-display text-[2rem] font-semibold tracking-[-0.03em] lg:text-[2.6rem]">${d.title}</h2>
-    <div className="mt-8 grid items-end gap-6 lg:grid-cols-[auto_1fr] lg:gap-16" aria-live="polite">
-      <p className="flex overflow-hidden font-display font-semibold leading-[0.8] text-[7.4rem] sm:text-[13rem] lg:text-[clamp(14rem,24vw,24rem)]">${y.split('').map((c, i) => html`<span key=${i} className="relative -mx-[0.035em] inline-block overflow-hidden px-[0.02em] pb-[0.02em] pt-[0.1em]"><${AnimatePresence} mode="popLayout" initial=${false}><${motion.span} key=${c} initial=${{ y: '100%' }} animate=${{ y: 0 }} exit=${{ y: '-110%' }} transition=${{ duration: 0.55, ease }} className="inline-block">${c}</${motion.span}></${AnimatePresence}></span>`)}</p>
-      <div className="min-h-[170px] max-w-[44ch] lg:pb-4"><h3 className="font-display text-[2rem] font-semibold tracking-[-0.03em] lg:text-[2.8rem]">${n}</h3><p className="mt-3 text-[18px] leading-relaxed text-white/90">${t}</p></div>
+  <section id=${d.id} className="on-dark overflow-hidden bg-blue-dark pt-24 text-white lg:pt-32"><${Wrap}>
+    <${H2}>${d.title}</${H2}>
+    <div ref=${box} className="relative mt-14 pb-20 lg:mt-10 lg:pb-0">
+      <svg viewBox=${`0 0 ${JW} ${H}`} aria-hidden="true" className="hidden w-full overflow-visible lg:block">
+        <mask id="drawn" maskUnits="userSpaceOnUse" x="0" y="-60" width=${JW} height=${H + 120}><${motion.path} d=${route} fill="none" stroke="#fff" strokeWidth="90" style=${{ pathLength: len }} /></mask>
+        <path ref=${path} d=${route} fill="none" stroke="#8FC4EE" strokeWidth="3" strokeDasharray="4 14" strokeLinecap="round" />
+        <g mask="url(#drawn)" fill="none"><path d=${route} stroke="#0F1D2B" strokeWidth="78" /><path d=${route} stroke="#fff" strokeWidth="66" /><path d=${route} stroke="#0F1D2B" strokeWidth="61" /><path d=${route} stroke="#fff" strokeWidth="4" strokeDasharray="26 22" /></g>
+        <g ref=${car}><rect x="-24" y="4" width="46" height="22" rx="6" fill="#A3130F" stroke="#fff" strokeWidth="2" /><rect x="-10" y="7" width="20" height="16" rx="3" fill="#0F1D2B" /></g>
+      </svg>
+      <div aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-9 lg:hidden"><${motion.div} style=${{ scaleY: len }} className="h-full origin-top bg-ink"></${motion.div}><div className="absolute inset-y-0 left-[17px] w-[3px] bg-[repeating-linear-gradient(180deg,#fff_0_16px,transparent_16px_32px)] opacity-80"></div></div>
+      <ol className="space-y-12 pl-16 lg:absolute lg:inset-0 lg:space-y-0 lg:pl-0">${d.items.map(([y, h, t], k) => html`<li key=${y} style=${{ '--t': ((k + 0.5) / n) * 100 + '%' }} className=${`lg:absolute lg:top-[var(--t)] lg:w-[36%] lg:-translate-y-1/2 ${k % 2 ? 'lg:left-[51%]' : 'lg:right-[51%] lg:text-right'}`}>
+        <p className="font-display text-figlg text-blue-light">${y}</p><h3 className="mt-1 font-display text-h4">${h}</h3><p className=${`mt-1.5 max-w-[42ch] text-body text-white/90 ${k % 2 ? '' : 'lg:ml-auto'}`}>${t}</p></li>`)}</ol>
     </div>
-    <div className="relative mt-12 lg:mt-16"><div aria-hidden="true" className="absolute inset-x-0 top-[10px] h-[22px] bg-ink"><div className="absolute inset-x-0 top-[10px] h-[2px] bg-[repeating-linear-gradient(90deg,#fff_0_18px,transparent_18px_36px)] opacity-70"></div></div>
-      <ol className="relative grid grid-cols-6">${d.items.map(([yr], k) => html`<li key=${yr}><button onClick=${() => setA(k)} aria-pressed=${a === k} className="group w-full text-left"><span className=${`block h-[42px] w-[10px] transition-all duration-300 ${a === k ? 'bg-white' : 'bg-blue-light group-hover:bg-white'}`}></span><span className=${`mt-3 block text-[16px] font-semibold tabular-nums sm:text-[19px] ${a === k ? 'text-white' : 'text-white/75 group-hover:text-white'}`}>${yr}</span></button></li>`)}</ol></div>
   </${Wrap}></section>`;
 };
 
 /* =============================== Clients ================================ */
 const Clients = ({ d }) => html`
-  <section className="bg-white py-24 lg:py-32"><${Wrap}><h2 className="max-w-[20ch] font-display text-[2.2rem] font-semibold leading-[0.95] tracking-[-0.04em] lg:text-[3.2rem]">${d.title}</h2>
+  <section className="bg-white py-24 lg:py-32"><${Wrap}><h2 className="max-w-[20ch] font-display text-h2 ">${d.title}</h2>
     <ul className="mt-14 grid grid-cols-2 items-center gap-x-10 gap-y-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-20 lg:gap-y-16">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('clients/' + f + '.webp')} alt=${n} loading="lazy" className="mx-auto h-[96px] w-full max-w-[180px] object-contain" /></li>`)}</ul></${Wrap}></section>`;
 
 /* =============================== Contact ================================ */
-const inp = 'mt-2 w-full rounded-md border border-ink/30 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-mute focus:border-blue';
+const inp = 'mt-2 w-full rounded-md border border-ink/30 bg-white px-4 py-3 text-body text-ink placeholder:text-ink-mute focus:border-blue';
 const Contact = ({ d, g }) => {
   const [sent, setSent] = useState(false);
   return html`
-  <section id=${d.id} className="bg-steel py-28 lg:py-44">
-    <${Wrap} c="grid gap-14 lg:grid-cols-2 lg:gap-24">
-      <div>
-        <${H2}>${d.title}</${H2}><p className="mt-6 text-[18px] text-ink-mute">${d.body}</p>
-        <p className="mt-10 font-display text-[1.7rem] font-semibold leading-snug tracking-[-0.02em] sm:text-[2rem]"><a href=${g.phone.href} className="hover:text-blue">${g.phone.label}</a><br /><a href=${'mailto:' + g.email} className="break-words text-blue hover:text-blue-dark">${g.email}</a></p>
-        <a href=${g.whatsapp} className="mt-6 inline-flex min-h-[48px] items-center gap-2.5 rounded-md border border-ink/30 px-6 font-semibold hover:border-ink hover:bg-ink hover:text-white transition-colors"><${Icon} n="chat" />Message on WhatsApp</a>
-        <dl className="mt-12 grid gap-8 sm:grid-cols-2">${d.offices.map(([n, a]) => html`<div key=${n}><dt className="font-semibold">${n}</dt><dd className="mt-1.5 leading-relaxed text-ink-mute">${a}</dd></div>`)}</dl>
+  <section id=${d.id} className="on-dark relative isolate overflow-hidden bg-blue-dark text-white">
+    <img src=${d.image} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(15,48,80,.95)_0%,rgba(20,70,115,.82)_45%,rgba(26,90,147,.3)_100%)]"></div>
+    <${Wrap} c="grid gap-10 py-16 lg:grid-cols-[1fr_minmax(0,760px)] lg:gap-16 lg:py-20">
+      <div className="flex flex-col justify-between gap-10">
+        <div><${H2}>${d.title}</${H2}><p className="mt-4 max-w-[40ch] text-lead text-white/90">${d.body}</p></div>
+        <div>
+          <p className="font-display text-h2"><a href=${g.phone.href} className="hover:underline">${g.phone.label}</a></p>
+          <p className="mt-2 text-lead"><a href=${'mailto:' + g.email} className="break-words hover:underline">${g.email}</a></p>
+          <a href=${g.whatsapp} className="mt-5 inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-white px-7 font-semibold text-ink transition-colors hover:bg-red hover:text-white"><${Icon} n="chat" />Message on WhatsApp</a>
+        </div>
       </div>
-      <div className="self-start rounded-md bg-white p-6 sm:p-10">${sent ? html`
-        <div role="status" className="grid min-h-[380px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-[2rem] font-semibold tracking-[-0.03em]">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
-        <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }} className="grid gap-5 sm:grid-cols-2">
-          <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
-          <label className="font-semibold">Mobile<input required name="mobile" type="tel" autoComplete="tel" className=${inp} /></label>
-          <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
-          <label className="font-semibold">Sector<select name="sector" className=${inp}>${d.sectors.map((s) => html`<option key=${s}>${s}</option>`)}</select></label>
-          <label className="font-semibold sm:col-span-2">Message<textarea required name="message" rows="5" className=${inp}></textarea></label>
-          <button className="min-h-[54px] rounded-md bg-blue px-8 text-[16px] font-semibold text-white hover:bg-blue-dark transition-colors sm:col-span-2">Send message</button>
+      <div className="light self-start rounded-md bg-white p-6 text-ink shadow-[0_40px_90px_-30px_rgba(8,20,34,.7)] sm:p-8">${sent ? html`
+        <div role="status" className="grid min-h-[360px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-h3">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
+        <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }}>
+          <fieldset><legend className="font-display text-h3">What are you building?</legend><div className="mt-4 flex flex-wrap gap-2">${d.sectors.map((s, k) => html`<label key=${s} className="cursor-pointer"><input type="radio" name="sector" value=${s} defaultChecked=${k === 0} className="peer sr-only" /><span className="inline-flex min-h-[44px] items-center rounded-md bg-steel px-4 text-sm font-semibold transition-colors hover:bg-blue-wash peer-checked:bg-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue">${s}</span></label>`)}</div></fieldset>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
+            <label className="font-semibold">Mobile<input required name="mobile" type="tel" autoComplete="tel" className=${inp} /></label>
+            <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
+            <label className="font-semibold sm:col-span-2">Location and stage<input required name="message" className=${inp} /></label>
+            <button className="group inline-flex min-h-[56px] items-center justify-center gap-3 self-end rounded-md bg-red px-6 text-body font-semibold text-white transition-colors hover:bg-red-dark">Send message<${Icon} n="arrow" c="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" /></button>
+          </div>
         </form>`}</div>
     </${Wrap}>
   </section>`;
@@ -485,14 +526,16 @@ const Contact = ({ d, g }) => {
 
 /* ================================ Footer ================================ */
 const Footer = ({ g }) => html`
-  <footer className="bg-white pb-8 pt-16">
-    <${Wrap}>
-      <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.3fr]">
-        <div><img src=${g.logo.src} alt=${g.logo.alt} className="h-[92px] w-auto" /><p className="mt-5 max-w-[36ch] text-ink-mute">CivilMantra ConsAi Ltd., formerly CivilMantra Infracon Ltd.</p></div>
-        ${g.footer.map((c) => html`<div key=${c.title}><p className="font-display text-[1.3rem] font-semibold tracking-[-0.02em]">${c.title}</p><ul className="mt-3">${c.links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1.5 text-ink-mute hover:text-blue">${l}</a></li>`)}</ul></div>`)}
-        <div><p className="font-display text-[1.3rem] font-semibold tracking-[-0.02em]">Contact</p><p className="mt-3 leading-loose text-ink-mute"><a href=${g.phone.href} className="hover:text-blue">${g.phone.label}</a><br /><a href=${'mailto:' + g.email} className="hover:text-blue">${g.email}</a></p></div>
+  <footer className="on-dark bg-ink text-white">
+    <div aria-hidden="true" className="flex h-[40px] items-center overflow-hidden bg-[#22313F]"><div className="roadline h-[4px] w-[calc(100%+88px)] shrink-0 bg-[repeating-linear-gradient(90deg,#fff_0_44px,transparent_44px_88px)]"></div></div>
+    <${Wrap} c="pb-6 pt-12">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_.7fr_1fr_1.4fr]">
+        <div className="col-span-2 lg:col-span-1"><span className="inline-block rounded-md bg-white p-3"><img src=${g.logo.src} alt=${g.logo.alt} className="h-[72px] w-auto" /></span><p className="mt-4 font-display text-h4">Delivering results<br />with innovative ideas.</p><p className="mt-2 max-w-[34ch] text-sm text-white/75">CivilMantra ConsAi Ltd., formerly CivilMantra Infracon Ltd.</p></div>
+        <div className=""><p className="font-display text-h5">${g.footer[0].title}</p><ul className="mt-2">${g.footer[0].links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1 text-body text-white/80 hover:text-blue-light">${l}</a></li>`)}</ul></div>
+        <div><p className="font-display text-h5">${g.footer[1].title}</p><ul className="mt-2">${g.footer[1].links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1 text-body text-white/80 hover:text-blue-light">${l}</a></li>`)}</ul></div>
+        <dl className="col-span-2 grid gap-5 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1">${g.offices.map(([n, a]) => html`<div key=${n}><dt className="font-display text-h5">${n}</dt><dd className="mt-1.5 max-w-[38ch] text-body text-white/80">${a}</dd></div>`)}</dl>
       </div>
-      <div className="mt-14 flex flex-col justify-between gap-3 border-t border-ink/15 pt-6 text-[15px] text-ink-mute sm:flex-row"><p>© ${new Date().getFullYear()} CivilMantra. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-ink hover:text-blue">VOCSO</a></p></div>
+      <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/20 pt-5 text-sm text-white/75 sm:flex-row"><p>© ${new Date().getFullYear()} CivilMantra. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-white hover:text-blue-light">VOCSO</a></p></div>
     </${Wrap}>
   </footer>`;
 
