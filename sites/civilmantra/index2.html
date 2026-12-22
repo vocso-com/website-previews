@@ -181,9 +181,12 @@ const CMS = {
     },
     {
       __component: 'sections.contact', id: 'contact', image: A('img/urban2.webp'),
-      title: 'Tell us what you’re planning to build.',
-      body: 'Share the sector, location and stage. Our team will get back to you.',
-      sectors: ['Expressway or highway', 'Tunnel', 'Bridge', 'Railway or metro', 'Urban infrastructure', 'Waterway', 'Building', 'Ropeway', 'Something else'],
+      title: 'Submit a project or tender enquiry',
+      body: 'For government departments, authorities, public sector undertakings, developers and contractors.',
+      enquiries: ['Tender or RFP', 'Consultancy services', 'JV or consortium', 'Empanelment'],
+      orgTypes: ['Central government', 'State government', 'Public sector undertaking', 'Municipal or local authority', 'Concessionaire or developer', 'EPC contractor', 'Consultant', 'Other'],
+      services: ['Pre-feasibility study', 'Detailed Project Report (DPR)', 'Transaction advisory', 'Detail design engineering', 'Field investigation and lab testing', 'Project Management Consultancy (PMC)', 'Authority or Independent Engineer', 'Multiple services'],
+      sectors: ['Expressway or highway', 'Tunnel', 'Bridge', 'Railway or metro', 'Urban infrastructure', 'Waterway', 'Building', 'Ropeway', 'Other'],
     },
   ] },
 };
@@ -492,32 +495,46 @@ const Clients = ({ d }) => html`
   <section className="bg-white py-24 lg:py-32"><${Wrap}><h2 className="max-w-[20ch] font-display text-h2 ">${d.title}</h2>
     <ul className="mt-14 grid grid-cols-2 items-center gap-x-10 gap-y-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-20 lg:gap-y-16">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('clients/' + f + '.webp')} alt=${n} loading="lazy" className="mx-auto h-[96px] w-full max-w-[180px] object-contain" /></li>`)}</ul></${Wrap}></section>`;
 
-/* =============================== Contact ================================ */
-const inp = 'mt-2 w-full rounded-md border border-ink/30 bg-white px-4 py-3 text-body text-ink placeholder:text-ink-mute focus:border-blue';
+/* =============================== Contact ================================
+   Project and tender enquiries from departments, authorities and companies. */
+const inp = 'mt-1.5 block h-[46px] w-full rounded-md border border-ink/30 bg-white px-3.5 text-body font-normal text-ink placeholder:text-ink-mute focus:border-blue';
+const lab = 'block text-sm font-semibold';
+const Opt = () => html`<span className="font-normal text-ink-mute"> (optional)</span>`;
 const Contact = ({ d, g }) => {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(false); const [type, setType] = useState(d.enquiries[0]); const [file, setFile] = useState('');
+  const tender = type === d.enquiries[0];
+  const Pick = (label, name, list) => html`<label className=${lab}>${label}<select required name=${name} defaultValue="" className=${inp}><option value="" disabled>Select</option>${list.map((s) => html`<option key=${s}>${s}</option>`)}</select></label>`;
   return html`
   <section id=${d.id} className="on-dark relative isolate overflow-hidden bg-blue-dark text-white">
     <img src=${d.image} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(15,48,80,.95)_0%,rgba(20,70,115,.82)_45%,rgba(26,90,147,.3)_100%)]"></div>
-    <${Wrap} c="grid gap-10 py-16 lg:grid-cols-[1fr_minmax(0,760px)] lg:gap-16 lg:py-20">
+    <${Wrap} c="grid gap-10 py-14 lg:grid-cols-[1fr_minmax(0,820px)] lg:gap-14 lg:py-16">
       <div className="flex flex-col justify-between gap-10">
         <div><${H2}>${d.title}</${H2}><p className="mt-4 max-w-[40ch] text-lead text-white/90">${d.body}</p></div>
-        <div>
-          <p className="font-display text-h2"><a href=${g.phone.href} className="hover:underline">${g.phone.label}</a></p>
-          <p className="mt-2 text-lead"><a href=${'mailto:' + g.email} className="break-words hover:underline">${g.email}</a></p>
-          <a href=${g.whatsapp} className="mt-5 inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-white px-7 font-semibold text-ink transition-colors hover:bg-red hover:text-white"><${Icon} n="chat" />Message on WhatsApp</a>
-        </div>
+        <dl className="space-y-5">
+          <div><dt className="text-body text-white/85">Call our office</dt><dd className="font-display text-h3"><a href=${g.phone.href} className="hover:underline">${g.phone.label}</a></dd></div>
+          <div><dt className="text-body text-white/85">Send tender documents</dt><dd className="text-lead font-semibold"><a href=${'mailto:' + g.email + '?subject=Tender%20or%20project%20enquiry'} className="break-words underline underline-offset-4">${g.email}</a></dd></div>
+        </dl>
       </div>
-      <div className="light self-start rounded-md bg-white p-6 text-ink shadow-[0_40px_90px_-30px_rgba(8,20,34,.7)] sm:p-8">${sent ? html`
-        <div role="status" className="grid min-h-[360px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-h3">Message received</p><p className="mt-2 text-ink-mute">Thank you. Our team will be in touch.</p></div>` : html`
+      <div className="self-start rounded-md bg-white p-5 text-ink shadow-[0_40px_90px_-30px_rgba(8,20,34,.7)] sm:p-7">${sent ? html`
+        <div role="status" className="grid min-h-[420px] place-content-center text-center"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue text-white"><${Icon} n="check" c="w-8 h-8" /></span><p className="mt-6 font-display text-h3">Enquiry submitted</p><p className="mt-2 text-ink-mute">Thank you. Our team will review the details and contact you.</p></div>` : html`
         <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }}>
-          <fieldset><legend className="font-display text-h3">What are you building?</legend><div className="mt-4 flex flex-wrap gap-2">${d.sectors.map((s, k) => html`<label key=${s} className="cursor-pointer"><input type="radio" name="sector" value=${s} defaultChecked=${k === 0} className="peer sr-only" /><span className="inline-flex min-h-[44px] items-center rounded-md bg-steel px-4 text-sm font-semibold transition-colors hover:bg-blue-wash peer-checked:bg-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue">${s}</span></label>`)}</div></fieldset>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <label className="font-semibold">Name<input required name="name" autoComplete="name" className=${inp} /></label>
-            <label className="font-semibold">Mobile<input required name="mobile" type="tel" autoComplete="tel" className=${inp} /></label>
-            <label className="font-semibold">Email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
-            <label className="font-semibold sm:col-span-2">Location and stage<input required name="message" className=${inp} /></label>
-            <button className="group inline-flex min-h-[56px] items-center justify-center gap-3 self-end rounded-md bg-red px-6 text-body font-semibold text-white transition-colors hover:bg-red-dark">Send message<${Icon} n="arrow" c="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" /></button>
+          <fieldset><legend className="font-display text-h4">Nature of enquiry</legend><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">${d.enquiries.map((s) => html`<label key=${s} className="cursor-pointer"><input type="radio" name="enquiry" value=${s} checked=${type === s} onChange=${() => setType(s)} className="peer sr-only" /><span className="flex h-full min-h-[46px] items-center justify-center rounded-md bg-steel px-2 text-center text-sm font-semibold leading-tight transition-colors hover:bg-blue-wash peer-checked:bg-blue peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue">${s}</span></label>`)}</div></fieldset>
+          <div className="mt-5 grid gap-x-4 gap-y-3.5 sm:grid-cols-3">
+            <label className=${lab}>Organisation<input required name="organisation" autoComplete="organization" className=${inp} /></label>
+            ${Pick('Organisation type', 'organisationType', d.orgTypes)}
+            <label className=${lab}>Project location<input required name="location" placeholder="District, state" className=${inp} /></label>
+            <label className=${lab}>Contact person<input required name="name" autoComplete="name" className=${inp} /></label>
+            <label className=${lab}>Designation<input required name="designation" autoComplete="organization-title" className=${inp} /></label>
+            <label className=${lab}>Phone<input required name="phone" type="tel" autoComplete="tel" className=${inp} /></label>
+            <label className=${lab}>Official email<input required name="email" type="email" autoComplete="email" className=${inp} /></label>
+            ${Pick('Sector', 'sector', d.sectors)}
+            ${Pick('Service required', 'service', d.services)}
+            ${tender ? html`<label key="ref" className=${lab}>Tender or RFP number<${Opt} /><input name="reference" className=${inp} /></label><label key="due" className=${lab}>Submission due date<${Opt} /><input name="dueDate" type="date" className=${inp} /></label>` : html`<label key="scope" className=${lab + ' sm:col-span-2'}>Brief scope of work<input required name="scope" className=${inp} /></label>`}
+            <label className=${lab + ' cursor-pointer'}>${tender ? 'Tender document' : 'Project document'}<${Opt} /><input type="file" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip" onChange=${(e) => setFile(e.target.files[0]?.name || '')} className="peer sr-only" /><span className="mt-1.5 flex h-[46px] items-center gap-2 rounded-md border border-dashed border-ink/50 px-3.5 text-body font-normal text-ink-mute transition-colors hover:border-blue hover:text-blue peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue"><span className="truncate">${file || 'Attach PDF, Word, Excel'}</span></span></label>
+          </div>
+          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <label className="flex max-w-[46ch] cursor-pointer items-start gap-3 text-sm text-ink-mute"><input required type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-[#2576BC]" />I am authorised to share these details and agree to be contacted about this enquiry.</label>
+            <button className="group inline-flex min-h-[52px] shrink-0 items-center justify-center gap-3 rounded-md bg-red px-7 text-body font-semibold text-white transition-colors hover:bg-red-dark">Submit enquiry<${Icon} n="arrow" c="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" /></button>
           </div>
         </form>`}</div>
     </${Wrap}>
