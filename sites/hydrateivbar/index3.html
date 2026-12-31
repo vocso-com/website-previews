@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hydrate IV Bar | IV Therapy, Vitamin Injections & NAD+</title>
+<meta name="description" content="IV therapy, vitamin injections, NAD+ and peptides, given by registered nurses in a relaxing spa. 31 spas across seven states. Walk in or book ahead." />
+<link rel="icon" href="assets/logo.webp" />
+<link rel="preload" as="image" href="assets/img/story-lounge.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { future: { hoverOnlyWhenSupported: true }, theme: { extend: {
+    colors: {
+      blue: { DEFAULT: '#6AADE5', deep: '#1D659F', pale: '#CFE6F8' },
+      ink: { DEFAULT: '#1B2529', 2: '#263338', soft: '#4C5C64' }, fog: '#E7EDEF', steel: '#9EAEB3',
+    },
+    fontFamily: { sans: ['Montserrat', 'Arial', 'sans-serif'] },
+    fontSize: {
+      hero: ['clamp(2.4rem, 4.6vw, 4.25rem)', { lineHeight: '1.06', letterSpacing: '-.025em', fontWeight: '400' }],
+      h2: ['clamp(2rem, 3.5vw, 3.25rem)', { lineHeight: '1.1', letterSpacing: '-.025em', fontWeight: '400' }],
+      h3: ['clamp(1.35rem, 1.8vw, 1.65rem)', { lineHeight: '1.25', letterSpacing: '-.02em', fontWeight: '400' }],
+      h4: ['1.0625rem', { lineHeight: '1.4', fontWeight: '600' }],
+      fig: ['clamp(1.7rem, 2.3vw, 2.2rem)', { lineHeight: '1', letterSpacing: '-.03em', fontWeight: '300' }],
+      lead: ['1.125rem', { lineHeight: '1.6' }], body: ['1rem', { lineHeight: '1.6' }], sm: ['.9rem', { lineHeight: '1.5' }],
+    },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; } html, body { overflow-x: clip; }
+  body { font-family: Montserrat, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #1D659F; outline-offset: 3px; border-radius: 6px; } .on-dark :focus-visible { outline-color: #fff; }
+  ::selection { background: #6AADE5; color: #1B2529; }
+  .scrim { background: linear-gradient(90deg, rgba(20,28,32,.86) 0%, rgba(20,28,32,.62) 34%, rgba(20,28,32,0) 66%), linear-gradient(180deg, rgba(20,28,32,.6) 0, rgba(20,28,32,0) 20%); }
+  @media (max-width: 1023px) { .scrim { background: linear-gradient(0deg, rgba(20,28,32,.96) 0%, rgba(20,28,32,.84) 40%, rgba(20,28,32,0) 68%), linear-gradient(180deg, rgba(20,28,32,.6) 0, rgba(20,28,32,0) 18%); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  h1, h2, h3, .text-h2, .text-h3, #menu li button { font-family: Outfit, Montserrat, sans-serif; }
+  .btn { position: relative; isolation: isolate; overflow: hidden; }
+  .btn::before { content: ''; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%); width: 250%; aspect-ratio: 1; border-radius: 50%; background: var(--f); transform: translate(-50%, -50%) scale(0); transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+  @media (hover: hover) { .btn:hover::before { transform: translate(-50%, -50%) scale(1); } }
+  .bub { transition: transform .35s cubic-bezier(.16, 1, .3, 1); } .bub circle, .bub text { transition: fill .2s; }
+  .bar-none { scrollbar-width: none; } .bar-none::-webkit-scrollbar { display: none; }
+  dialog::backdrop { background: rgba(20,28,32,.85); }
+  @keyframes bagswell { to { transform: translateX(-180px); } } .bagwave { animation: bagswell 5s linear infinite; }
+  @keyframes bob { 50% { transform: translateY(-7px); } } .bob { animation: bob 4s ease-in-out infinite; }
+  @keyframes fall { 0% { transform: translateY(0); opacity: 0; } 15%, 90% { opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } } .fall { animation: fall 1.3s ease-in infinite; }
+  @media (prefers-reduced-motion: reduce) { .bagwave, .bob, .fall { animation: none; } }
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #1B2529; z-index: 99; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@18.3.1",
+  "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+  "react-dom": "https://esm.sh/react-dom@18.3.1",
+  "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+  "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+  "htm": "https://esm.sh/htm@3.1.1",
+  "three": "https://esm.sh/three@0.169.0"
+} }
+</script>
+</head>
+<body class="bg-white text-ink text-body">
+<div id="boot"><img src="assets/logo-white.webp" alt="" width="160" /></div>
+<div id="root"></div>
+
+<script type="module">
+import React, { useState, useEffect, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useMotionValueEvent, useReducedMotion, useAnimationControls, animate } from 'framer-motion';
+import htm from 'htm';
+const html = htm.bind(React.createElement);
+const A = (p) => 'assets/' + p;
+
+/* ================================= CMS ==================================
+   Shaped like a Strapi response: global + page.sections (dynamic zone).     */
+const SITE = 'https://hydrateivbar.com/';
+const CMS = {
+  global: {
+    logo: { src: A('logo.webp'), alt: 'Hydrate IV Bar' },
+    offer: { text: 'First Myers Cocktail IV, $169.', link: 'Claim offer', service: 'Myers Cocktail IV intro offer, $169' },
+    nav: [['IV menu', '#menu'], ['Injections and NAD+', '#treatments'], ['Membership', '#membership'], ['Locations', '#locations'], ['Mobile IV', '#mobile']],
+    footer: [
+      { title: 'Services', links: [['IV therapy', '#menu'], ['Injections and NAD+', '#treatments'], ['Mobile IV', '#mobile'], ['Pricing', SITE + 'pricing/']] },
+      { title: 'Company', links: [['Locations', '#locations'], ['Gift cards', SITE + 'gift-cards/'], ['Careers', SITE + 'careers/'], ['Own a Hydrate IV Bar', SITE + 'iv-therapy-franchise/']] },
+    ],
+    legal: ['These statements have not been evaluated by the FDA. Services are intended only for healthy adults. Offerings and protocols vary by spa, and some states require a medical clearance exam before your first visit.'],
+  },
+  page: { sections: [
+    {
+      __component: 'sections.story',
+      steps: [
+        { title: 'Relax, recharge, rehydrate.', body: 'IV therapy and vitamin injections in a relaxing spa.', image: A('img/story-lounge.webp'), alt: 'A calm Hydrate IV Bar lounge lined with leather recliners', focus: [0.6, 0.5] },
+        { title: 'Meet your nurse', body: 'A registered nurse helps you choose and starts your drip.', image: A('img/hero.webp'), alt: 'A registered nurse starting an IV drip for a client', focus: [0.72, 0.6] },
+        { title: 'Put your feet up', body: 'Most drips take 30 to 60 minutes.', image: A('img/nurse.webp'), alt: 'A client relaxing in a leather recliner', focus: [0.75, 0.5] },
+      ],
+    },
+    {
+      __component: 'sections.menu', id: 'menu', title: 'How do you feel today?',
+      vitamins: { B: 'B-Complex', B5: 'B5', B6: 'B6', B12: 'B12', C: 'Vitamin C', Zn: 'Zinc', Ca: 'Calcium', Mg: 'Magnesium', Glu: 'Glutathione' },
+      drips: [
+        { need: 'A bit of everything', name: 'Myers Cocktail IV', price: 199, member: 139, mix: ['B12', 'Zn', 'B', 'B5', 'B6', 'Ca', 'Mg', 'C'] },
+        { need: 'Hungover or headachy', name: 'Recovery IV', price: 129, member: 90, mix: ['B', 'B6', 'Mg'] },
+        { need: 'Just off a flight', name: 'Jet Lag IV', price: 149, member: 104, mix: ['B12', 'B', 'C'] },
+        { need: 'Run down', name: 'Immunity IV', price: 159, member: 111, mix: ['Zn', 'Mg', 'C'] },
+        { need: 'Low on energy', name: 'Health & Wellness IV', price: 159, member: 111, mix: ['B', 'Mg', 'C'] },
+        { need: 'Training hard', name: 'Athletic Performance IV', price: 179, member: 125, mix: ['B', 'Ca', 'Mg', 'Glu'] },
+        { need: 'Ready to glow', name: 'Anti-Aging IV', price: 199, member: 139, mix: ['B', 'Mg', 'Glu', 'C'] },
+        { need: 'The founder’s pick', name: 'Katie Cocktail IV®', price: 259, member: 181, mix: ['B', 'B5', 'B6', 'B12', 'Zn', 'Ca', 'Mg', 'Glu', 'C'] },
+      ],
+    },
+    {
+      __component: 'sections.treatments', id: 'treatments', title: 'More than drips',
+      items: [
+        { name: 'Vitamin injections', text: 'B12, D3, biotin and six more', price: 'From $35', service: 'Vitamin injection', image: A('img/shot.webp'), alt: 'A nurse giving a client a vitamin injection', focus: '60% 30%' },
+        { name: 'NAD+', text: 'As an injection or a longer IV', price: 'From $80', service: 'NAD+ therapy', image: A('img/care.webp'), alt: 'A nurse checking a client’s IV beside her recliner', focus: '50% 60%' },
+        { name: 'Peptides', text: 'Provider-guided plans', price: '', service: 'Peptide consultation', image: A('img/team.webp'), alt: 'The Hydrate IV Bar team', focus: '50% 40%' },
+      ],
+      more: ['See all prices', SITE + 'pricing/'],
+    },
+    {
+      __component: 'sections.membership', id: 'membership', title: 'Come back every month for less',
+      plans: [
+        { name: 'Essential', price: 169, gets: 'Any standard IV and one injection or add-on' },
+        { name: 'Premium', price: 249, gets: 'Any IV and two injections or add-ons, NAD+ included' },
+        { name: 'Student', price: 139, gets: 'The Essential plan at a student price' },
+        { name: 'Shot Pass', price: 50, gets: '50% off every injection, no commitment' },
+      ],
+      note: 'Essential, Premium and Student have a six-month commitment. NAD+ is not an Essential or Student add-on.',
+      video: { id: 'BKd5ndVs7hQ', label: 'Watch how it works' },
+    },
+    {
+      __component: 'sections.locations', id: 'locations', title: '31 spas across seven states',
+      states: [
+        ['Colorado', [['Boulder', '(720) 410-2163'], ['Castle Rock', '(720) 940-0105'], ['Centennial, East', '(303) 263-3260'], ['Centennial, Southglenn', '(720) 902-0779'], ['Colorado Springs, Flying Horse', '(719) 698-3755'], ['Denver, Bonnie Brae', '(303) 209-0989'], ['Denver, Cherry Creek', '(303) 248-3281'], ['Denver, Highlands', '(720) 535-1919'], ['Denver, The Oxford Club & Spa', '(720) 672-0042'], ['Fort Collins', '(970) 672-8433'], ['Highlands Ranch', '(720) 450-2364'], ['Lakewood', '(303) 872-6837'], ['Westminster', '(720) 923-6158'], ['Aurora, Southlands', null]]],
+        ['Arizona', [['Chandler', '(480) 369-0139'], ['Flagstaff', '(928) 440-4573'], ['Glendale', '(623) 237-1278'], ['North Scottsdale', '(480) 245-4247'], ['Phoenix, Arcadia', '(602) 840-4477']]],
+        ['Texas', [['Austin, South Lamar', '(512) 893-4464'], ['Cypress', '(346) 587-2629'], ['Dallas, Mockingbird', '(469) 272-8393'], ['Dallas, Preston', ''], ['Fort Worth, Alliance', '(817) 527-1743'], ['Frisco', '(214) 308-9492'], ['The Colony', '(469) 606-9902']]],
+        ['Georgia', [['Atlanta, Chastain Park', '(404) 919-2867'], ['Atlanta, Glenwood Park', '(404) 855-5148'], ['Atlanta, Midtown', '(404) 549-9447']]],
+        ['Utah', [['South Jordan', '(801) 906-0540']]], ['Wisconsin', [['Madison', '(608) 230-6804']]], ['New Jersey', [['Wayne', '(973) 789-5374']]], ['Kansas', [['Overland Park', null]]],
+      ],
+      gallery: [['southlamar', 'Austin, South Lamar'], ['highlands', 'Denver, Highlands'], ['scottsdale', 'North Scottsdale'], ['boulder', 'Boulder'], ['highlands-in', 'Denver, Highlands, inside'], ['preston', 'Dallas, Preston'], ['fortcollins', 'Fort Collins'], ['flagstaff', 'Flagstaff'], ['oxford', 'The Oxford Club & Spa']],
+    },
+    {
+      __component: 'sections.mobile', id: 'mobile', title: 'Or we’ll come to you',
+      body: 'Our nurses bring the full menu to your home, office, hotel or event.',
+      image: { src: A('img/mobile.webp'), alt: 'Friends relaxing on a sofa with IV drips' },
+    },
+    {
+      __component: 'sections.awards', title: 'Recognized by',
+      items: [['f500', 'Entrepreneur Franchise 500, Top New and Emerging Franchise 2023'], ['dbj', 'Denver Business Journal Fastest-Growing Private Companies 2023, ranked 10'], ['cctw', 'Colorado Companies to Watch, Winner 2023'], ['aiva', 'American IV Association member'], ['frandata', 'Franchise Registry verified member 2025'], ['frantastic', 'FranServe Fran-Tastic Brand 2026'], ['emerging', 'Top Emerging Franchises to Own in 2026']],
+    },
+    { __component: 'sections.booking', id: 'book', title: 'Save your recliner', body: 'Your spa will confirm the time.', services: ['Vitamin injection', 'NAD+ therapy', 'Peptide consultation', 'Mobile IV or event', 'Not sure yet'] },
+  ] },
+};
+const section = (n) => CMS.page.sections.find((s) => s.__component === 'sections.' + n);
+
+const ease = [0.16, 1, 0.3, 1];
+const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7', play: 'M8 5.5v13l11-6.5z' };
+const Icon = ({ n, c = 'w-5 h-5' }) => html`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`;
+const Drop = ({ c = 'h-5 w-4' }) => html`<svg viewBox="0 0 16 20" className=${c} fill="currentColor" aria-hidden="true"><path d="M8 0C9 5 15 8.500 15 13.200A7 6.800 0 0 1 1 13.200C1 8.500 7 5 8 0Z" /></svg>`;
+const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1440px] ${c}`}>${children}</div>`;
+const BTN = { blue: 'bg-blue text-ink [--f:#fff]', ink: 'bg-ink text-white hover:text-ink [--f:#6AADE5]', ghost: 'border border-white/70 text-white hover:text-ink [--f:#fff]' };
+const Btn = ({ v = 'blue', c = '', children, ...p }) => html`<a ...${p} className=${`btn inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[10px] px-6 font-semibold transition-colors duration-200 ${BTN[v]} ${c}`}>${children}</a>`;
+
+/* ================================ Header ================================ */
+const Header = ({ g }) => {
+  const [open, setOpen] = useState(false); const [solid, setSolid] = useState(false); const [act, setAct] = useState(''); const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', () => { const m = document.getElementById('menu'); if (m) setSolid(m.getBoundingClientRect().top <= 84); setAct([...document.querySelectorAll('main > section')].filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.4).pop()?.id || ''); });
+  const light = !solid && !open;
+  return html`<header className=${`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${light ? 'on-dark text-white' : 'bg-white text-ink'}`}><${Wrap} c="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
+    <a href="#top" className="shrink-0"><img src=${A(light ? 'logo-white.webp' : 'logo.webp')} alt=${g.logo.alt} className="h-[42px] w-auto sm:h-[52px]" /></a>
+    <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} aria-current=${h === "#" + act ? "true" : undefined} className="relative py-2 text-[.95rem] font-medium underline-offset-8 hover:underline">${l}${h === "#" + act && html`<${motion.span} layoutId="nav-drop" transition=${{ type: "spring", stiffness: 420, damping: 30 }} className="absolute -bottom-2 left-1/2 -ml-[5px] text-blue"><${Drop} c="h-3 w-2.5" /></${motion.span}>`}</a>`)}</nav>
+    <div className="flex items-center gap-2"><${Btn} href="#book" v=${light ? 'blue' : 'ink'} c="!min-h-[46px] !px-4 sm:!px-6 whitespace-nowrap">Book now</${Btn}>
+      <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="grid h-[46px] w-[46px] place-items-center xl:hidden"><${Icon} n=${open ? 'x' : 'menu'} c="h-6 w-6" /></button></div></${Wrap}>
+    <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="absolute inset-x-0 top-full overflow-hidden bg-white shadow-xl xl:hidden"><${Wrap} c="flex flex-col pb-5">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3 text-h3">${l}</a>`)}</${Wrap}></${motion.nav}>`}</${AnimatePresence}></header>`;
+};
+
+/* ============================== Glass drop ==============================
+   A real 3D drop refracts the photo behind it. Scrolling lets it fall, and
+   the ripple it makes opens the next photo.                                 */
+async function makeDrop(canvas, steps, getP) {
+  const T = await import('three');
+  const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const load = (s) => new Promise((ok, no) => new T.TextureLoader().load(s, (t) => { t.colorSpace = T.SRGBColorSpace; t.minFilter = T.LinearFilter; t.generateMipmaps = false; ok(t); }, undefined, no));
+  const tex = await Promise.all(steps.map((s) => load(s.image)));
+  const scene = new T.Scene(); const cam = new T.PerspectiveCamera(35, 1, 0.1, 30); cam.position.z = 5; const tan = Math.tan((17.5 * Math.PI) / 180);
+  const room = new T.Scene(); room.background = new T.Color('#2a3a42'); const glow = (x, y, z, w, h, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k * 1.04), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }; glow(-4, 3, 3, 2.4, 4.5, 14); glow(4, 1, 2, 1, 5, 7); glow(0, 6, 0, 5, 5, 5); glow(1, -5, 2, 5, 2, 2);
+  const pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(room, 0.03).texture; pm.dispose();
+  const u = { a: { value: tex[0] }, b: { value: tex[1] }, ia: { value: 1 }, ib: { value: 1 }, fa: { value: new T.Vector2() }, fb: { value: new T.Vector2() }, asp: { value: 1 }, c: { value: new T.Vector2() }, k: { value: 0 } };
+  const back = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ uniforms: u, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `varying vec2 v; uniform sampler2D a,b; uniform float ia,ib,asp,k; uniform vec2 fa,fb,c;
+      vec2 cover(vec2 p,float i,vec2 f){ float s=asp/i; vec2 q=s>1.?vec2(1.,1./s):vec2(s,1.); return p*q+(1.-q)*f; }
+      void main(){ vec2 e=(v-c)*vec2(asp,1.); float d=length(e); float R=k*(asp+1.3); float amp=sin(min(k,1.)*3.1416);
+        float w=sin((d-R)*34.)*exp(-abs(d-R)*7.)*amp; vec2 p=v+normalize(e+1e-4)*w*.035/vec2(asp,1.);
+        float m=k<=0.?0.:1.-smoothstep(R-.05,R,d);
+        vec3 col=mix(texture2D(a,cover(p,ia,fa)).rgb,texture2D(b,cover(p,ib,fb)).rgb,m)+max(w,0.)*.16; gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }` })); back.position.z = -1.5; back.renderOrder = -1; scene.add(back);
+  const pts = []; for (let i = 0; i <= 90; i++) { const t = (i / 90) * Math.PI; pts.push(new T.Vector2(Math.max(0.0001, 0.86 * Math.sin(t) * Math.pow(Math.sin(t / 2), 1.7)), Math.cos(t) * 1.05)); }
+  const drop = new T.Mesh(new T.LatheGeometry(pts, 96), new T.MeshPhysicalMaterial({ transmission: 1, thickness: 1.1, ior: 1.33, roughness: 0.02, color: '#ffffff', attenuationColor: new T.Color('#6AADE5'), attenuationDistance: 1.5, envMapIntensity: 1, side: T.FrontSide })); drop.geometry.computeVertexNormals(); scene.add(drop);
+  let W = 0, H = 0, live = true, on = true, mx = 0, my = 0, p = getP(); const last = steps.length - 1;
+  const size = () => { const b = canvas.parentElement; if (b.clientWidth === W && b.clientHeight === H) return; W = b.clientWidth; H = b.clientHeight; r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const h = 2 * 6.5 * tan; back.scale.set(h * cam.aspect, h, 1); u.asp.value = cam.aspect; };
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const move = (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }; addEventListener('pointermove', move);
+  const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; }); io.observe(canvas.parentElement);
+  const frame = (ms) => { if (!live) return; requestAnimationFrame(frame); if (!on) return; size(); const t = ms / 1000; p += (getP() - p) * 0.14;
+    const i = Math.min(last - 1, Math.floor(p)), s = Math.min(1, p - i), wide = cam.aspect > 1, hh = 5 * tan, hw = hh * cam.aspect;
+    u.a.value = tex[i]; u.b.value = tex[i + 1]; u.ia.value = tex[i].image.width / tex[i].image.height; u.ib.value = tex[i + 1].image.width / tex[i + 1].image.height; u.fa.value.set(...steps[i].focus); u.fb.value.set(...steps[i + 1].focus);
+    const x = wide ? hw * 0.46 : hw * 0.2, rest = wide ? 0.05 : hh * 0.42, hit = wide ? -hh * 0.72 : -hh * 0.12, big = wide ? 0.88 : 0.5;
+    u.c.value.set((x / hw + 1) / 2, (hit / hh + 1) / 2); u.k.value = ss(0.42, 1, s);
+    const f = Math.min(1, Math.max(0, (s - 0.2) / 0.26)), fall = f * f, born = s > 0.72 ? ss(0.72, 1, s) : 0, gone = ss(0.4, 0.48, s); const falling = s < 0.6;
+    drop.position.set(x + mx * 0.12, falling ? rest + (hit - rest) * fall + Math.sin(t * 1.1) * 0.035 * (1 - fall) : rest + (1 - born) * 0.7 + Math.sin(t * 1.1) * 0.035, 0);
+    const k = big * (falling ? 1 - gone : born) + 0.0001, st = 1 + (falling ? fall * (1 - gone) * 0.22 : 0), b = Math.sin(t * 1.7) * 0.012; drop.scale.set((k / Math.sqrt(st)) * (1 + b), k * st * (1 - b), k / Math.sqrt(st)); drop.visible = k > 0.01; drop.rotation.z = -mx * 0.12; drop.rotation.x = my * 0.12;
+    r.render(scene, cam); };
+  size(); requestAnimationFrame(frame);
+  return () => { live = false; io.disconnect(); removeEventListener('pointermove', move); r.dispose(); };
+}
+const Story = ({ d, g, book }) => {
+  const ref = useRef(null), cv = useRef(null); const still = useReducedMotion(); const [i, setI] = useState(0); const [ready, setReady] = useState(false); const last = d.steps.length - 1;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] }); const at = (v) => Math.min(last, v * (last + 0.2));
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setI(Math.min(last, Math.floor(at(v) + 0.45))));
+  useEffect(() => { if (still) return; let off, dead; makeDrop(cv.current, d.steps, () => at(scrollYProgress.get())).then((x) => { off = x; if (dead) off(); else setReady(true); }).catch(() => {}); return () => { dead = true; off?.(); }; }, [still]);
+  return html`<section id="top" ref=${ref} className="on-dark relative bg-ink text-white" style=${{ height: `${(last + 1) * 85}svh` }}><div className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden">
+    ${d.steps.map((s, k) => html`<img key=${k} src=${s.image} alt=${s.alt} aria-hidden=${k !== i} loading=${k ? 'lazy' : 'eager'} style=${{ objectPosition: s.focus[0] * 100 + '% 50%' }} className=${`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />`)}
+    <canvas ref=${cv} aria-hidden="true" className=${`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}></canvas><div className="scrim pointer-events-none absolute inset-0"></div>
+    <${Wrap} c="relative h-full"><div className="absolute inset-x-0 bottom-10 grid lg:bottom-0 lg:top-0 lg:items-center">
+      ${d.steps.map((s, k) => html`<div key=${k} className=${`col-start-1 row-start-1 max-w-[560px] self-end transition-all ease-out lg:self-center ${k === i ? 'opacity-100 delay-200 duration-500' : 'pointer-events-none opacity-0 duration-150 ' + (k < i ? '-translate-y-6' : 'translate-y-6')}`}>
+        ${k === 0 ? html`<h1 className="text-hero">${s.title}</h1>` : html`<h2 className="text-hero">${s.title}</h2>`}<p className="mt-4 max-w-[44ch] text-lead">${s.body}</p>
+        ${(k === 0 || k === last) && html`<div className="mt-7 flex flex-wrap gap-3"><${Btn} href="#book" tabIndex=${k === i ? 0 : -1}>Book now</${Btn}><${Btn} v="ghost" href=${k ? '#menu' : '#locations'} tabIndex=${k === i ? 0 : -1}>${k ? 'See the IV menu' : 'Find your spa'}</${Btn}></div>`}
+        ${k === 0 && html`<p className="mt-6 text-sm">${g.offer.text} <a href="#book" onClick=${() => book({ service: g.offer.service })} className="inline-block py-1 font-semibold text-blue underline underline-offset-4 hover:text-white">${g.offer.link}</a></p>`}</div>`)}
+    </div></${Wrap}></div></section>`;
+};
+
+/* ============================= Interactions ============================= */
+const Title = ({ c = '', children }) => html`<${motion.h2} className=${c} initial="off" whileInView="on" viewport=${{ once: true, amount: 0.5 }} transition=${{ staggerChildren: 0.05 }}>${String(children).split(' ').map((w, i) => html`<${React.Fragment} key=${i}>${i ? ' ' : ''}<span className="-mb-[.18em] inline-block overflow-hidden pb-[.18em] align-bottom"><${motion.span} className="inline-block" variants=${{ off: { y: '115%' }, on: { y: 0, transition: { duration: 0.8, ease } } }}>${w}</${motion.span}></span></${React.Fragment}>`)}</${motion.h2}>`;
+const Money = ({ v }) => { const [n, set] = useState(v); const last = useRef(v); const still = useReducedMotion(); useEffect(() => { if (still) { last.current = v; set(v); return; } const a = animate(last.current, v, { duration: 0.6, ease, onUpdate: (x) => { last.current = x; set(x); } }); return () => a.stop(); }, [v]); return html`<span className="tabular-nums">$${Math.round(n)}</span>`; };
+/* Mouse users can drag the photo rail; touch and keyboard scroll it natively. */
+const useRail = () => { const s = useRef({}); const end = () => { const r = s.current; if (!r.on) return; r.on = false; const el = r.el; r.glide = animate(el.scrollLeft, el.scrollLeft - Math.max(-1.6, Math.min(1.6, r.v)) * 260, { duration: 0.8, ease, onUpdate: (x) => { el.scrollLeft = x; } }); };
+  return { onPointerDown: (e) => { if (e.pointerType !== 'mouse' || e.button) return; s.current.glide?.stop(); const el = e.currentTarget; el.setPointerCapture(e.pointerId); s.current = { on: true, el, x: e.clientX, t: e.timeStamp, v: 0 }; }, onPointerMove: (e) => { const r = s.current; if (!r.on) return; const dx = e.clientX - r.x; r.el.scrollLeft -= dx; r.v = 0.6 * r.v + 0.4 * (dx / Math.max(1, e.timeStamp - r.t)); r.x = e.clientX; r.t = e.timeStamp; }, onPointerUp: end, onPointerCancel: end }; };
+/* Buttons fill from the point where the cursor enters. */
+addEventListener('pointerover', (e) => { const b = e.target.closest?.('.btn'); if (!b || b.contains(e.relatedTarget)) return; const r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); });
+
+/* =============================== IV menu ================================
+   Pick a feeling, see the bag. One bubble per vitamin in the real recipe.   */
+const SPOT = { B: [104, 196], Mg: [182, 178], C: [260, 200], B6: [142, 262], B12: [222, 258], Zn: [92, 328], Glu: [180, 338], Ca: [264, 324], B5: [222, 404] };
+const Bag = ({ mix, label, hi, setHi }) => {
+  const bag = useAnimationControls(), water = useAnimationControls(), first = useRef(true), side = useRef(1);
+  useEffect(() => { if (first.current) { first.current = false; return; } side.current *= -1; const s = side.current; bag.start({ rotate: [0, 3.5 * s, -2.2 * s, 1 * s, 0], transition: { duration: 1.3, ease: 'easeInOut' } }); water.start({ y: [0, 190, 0], transition: { duration: 0.95, times: [0, 0.35, 1], ease: 'easeInOut' } }); }, [label]);
+  return html`<${motion.div} animate=${bag} style=${{ transformOrigin: '50% 0%' }}><svg viewBox="0 0 360 640" role="img" aria-label=${label} className="mx-auto block h-[360px] w-auto lg:h-[560px]">
+    <defs><clipPath id="bag"><path d="M58 44 H302 Q322 44 322 66 V404 Q322 452 276 468 L214 488 H146 L84 468 Q38 452 38 404 V66 Q38 44 58 44Z" /></clipPath></defs>
+    <path d="M180 0 V26" stroke="#1B2529" strokeWidth="5" strokeLinecap="round" />
+    <path d="M58 44 H302 Q322 44 322 66 V404 Q322 452 276 468 L214 488 H146 L84 468 Q38 452 38 404 V66 Q38 44 58 44Z" fill="#fff" />
+    <g clipPath="url(#bag)"><${motion.g} animate=${water}><g className="bagwave"><path d="M0 126 Q45 112 90 126 T180 126 T270 126 T360 126 T450 126 T540 126 V700 H0Z" fill="#CFE6F8" /></g><g className="bagwave" style=${{ animationDuration: '8s' }}><path d="M0 138 Q45 150 90 138 T180 138 T270 138 T360 138 T450 138 T540 138 V700 H0Z" fill="#A5CFF0" /></g></${motion.g}></g>
+    <rect x="140" y="22" width="80" height="34" rx="10" fill="#1B2529" /><rect x="158" y="31" width="44" height="10" rx="5" fill="#6AADE5" />
+    <text x="60" y="92" fontSize="17" fontWeight="600" fill="#1B2529">Saline</text><text x="300" y="92" textAnchor="end" fontSize="17" fontWeight="600" fill="#1B2529">1L</text>
+    <${AnimatePresence}>${mix.map((k, i) => html`<${motion.g} key=${k} initial=${{ opacity: 0, y: -120 }} animate=${{ opacity: 1, y: 0 }} exit=${{ opacity: 0, y: 40, transition: { duration: 0.18 } }} transition=${{ duration: 0.7, delay: i * 0.05, ease }}>
+      <g className="bob" style=${{ animationDelay: -i * 0.6 + 's' }}><g onPointerEnter=${() => setHi(k)} onPointerLeave=${() => setHi(null)} className="bub" style=${{ transformOrigin: `${SPOT[k][0]}px ${SPOT[k][1]}px`, transform: hi === k ? 'scale(1.28)' : hi ? 'scale(.86)' : 'none' }}><circle cx=${SPOT[k][0]} cy=${SPOT[k][1]} r="34" fill=${hi === k ? '#1B2529' : '#fff'} /><text x=${SPOT[k][0]} y=${SPOT[k][1] + 7} textAnchor="middle" fontSize="20" fontWeight="700" fill=${hi === k ? '#fff' : '#1B2529'}>${k}</text></g></g></${motion.g}>`)}</${AnimatePresence}>
+    <path d="M168 488 H192 V516 H168Z" fill="#1B2529" /><rect x="160" y="514" width="40" height="74" rx="14" fill="#fff" /><path d="M160 562 H200 V574 Q200 588 186 588 H174 Q160 588 160 574Z" fill="#A5CFF0" /><path className="fall" d="M180 520 Q188 532 180 536 Q172 532 180 520Z" fill="#1D659F" /><path d="M180 588 V640" stroke="#fff" strokeWidth="8" />
+  </svg></${motion.div}>`; };
+const Menu = ({ d, book }) => {
+  const [i, setI] = useState(0); const [hi, setHi] = useState(null); const dr = d.drips[i]; const names = dr.mix.map((k) => d.vitamins[k]).join(', ');
+  return html`<section id=${d.id} className="overflow-hidden bg-blue pt-14 lg:pt-20"><${Wrap}>
+    <${Title} c="text-h2">${d.title}</${Title}>
+    <div className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-[1fr_330px_1fr] lg:gap-14">
+      <ul className="bar-none -mx-[5.5%] flex gap-2 overflow-x-auto px-[5.5%] py-1 lg:mx-0 lg:block lg:overflow-visible lg:px-0">${d.drips.map((x, k) => html`<li key=${x.name} className="shrink-0"><button onClick=${() => { setI(k); setHi(null); }} aria-pressed=${i === k} className=${`flex min-h-[48px] w-full items-center gap-3 whitespace-nowrap rounded-[10px] px-4 text-left transition-all duration-200 lg:min-h-[56px] lg:rounded-none lg:px-0 lg:text-h3 ${i === k ? 'bg-ink text-white lg:bg-transparent lg:text-ink' : 'bg-white/45 lg:bg-transparent lg:hover:pl-2'}`}><span aria-hidden="true" className=${`hidden h-[3px] bg-ink transition-all duration-300 lg:block ${i === k ? 'w-9' : 'w-0 -mr-3'}`}></span>${x.need}</button></li>`)}</ul>
+      <div className="order-3 lg:order-none lg:-mb-1"><${Bag} hi=${hi} setHi=${setHi} mix=${dr.mix} label=${`IV bag with saline, ${names}`} /></div>
+      <div className="lg:self-center lg:pb-16" aria-live="polite">
+        <h3 className="text-h2">${dr.name}</h3><div className="mt-4 flex flex-wrap content-start gap-1.5 lg:min-h-[130px]">${dr.mix.map((k) => html`<button key=${k} onPointerEnter=${(e) => e.pointerType === 'mouse' && setHi(k)} onPointerLeave=${(e) => e.pointerType === 'mouse' && setHi(null)} onFocus=${() => setHi(k)} onBlur=${() => setHi(null)} aria-label=${d.vitamins[k] + ', show in the bag'} className=${`min-h-[38px] rounded-[10px] px-3 text-[.95rem] font-medium transition-colors ${hi === k ? 'bg-ink text-white' : 'bg-white/40'}`}>${d.vitamins[k]}</button>`)}</div>
+        <p className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="text-h2 tabular-nums"><${Money} v=${dr.price} /></span><span className="font-medium"><${Money} v=${dr.member} /> for members</span></p>
+        <${Btn} v="ink" c="mt-6 [--f:#fff]" href="#book" onClick=${() => book({ service: dr.name })}>Book this drip<${Icon} n="arrow" c="h-4 w-4" /></${Btn}>
+      </div>
+    </div></${Wrap}></section>`;
+};
+
+/* ======================== Injections, NAD+, peptides ==================== */
+const Treatments = ({ d, book }) => { const still = useReducedMotion(); const [im, setIm] = useState({ cur: 0, prev: 0, y: 50 });
+  const show = (k) => setIm((s) => (s.cur === k ? s : { cur: k, prev: s.cur, y: 30 + k * 22 })); const cover = 'absolute inset-0 h-full w-full object-cover';
+  return html`<section id=${d.id} className="bg-white lg:grid lg:grid-cols-2"><div className="relative h-[300px] overflow-hidden lg:h-full lg:min-h-[600px]">${d.items.map((x, k) => html`<img key=${k} src=${x.image} alt="" loading="lazy" style=${{ objectPosition: x.focus }} className=${`${cover} ${k === im.prev ? '' : 'opacity-0'}`} />`)}<${motion.img} key=${im.cur} src=${d.items[im.cur].image} alt=${d.items[im.cur].alt} loading="lazy" style=${{ objectPosition: d.items[im.cur].focus }} initial=${im.cur === im.prev ? false : { clipPath: `circle(0% at 100% ${im.y}%)` }} animate=${{ clipPath: `circle(150% at 100% ${im.y}%)` }} transition=${{ duration: still ? 0 : 0.9, ease: [0.6, 0, 0.2, 1] }} className=${cover} /></div>
+  <div className="flex items-center px-[5%] py-14 lg:px-16 xl:px-24"><div className="w-full max-w-[560px]"><${Title} c="text-h2">${d.title}</${Title}>
+    <ul className="mt-7">${d.items.map((x, k) => html`<li key=${x.name} onPointerEnter=${() => show(k)} onFocus=${() => show(k)} className="border-t border-steel/60 last:border-b"><a href="#book" onClick=${() => book({ service: x.service })} className="group flex items-center gap-5 py-5 transition-[padding] duration-300 hover:pl-3"><span className="flex-1"><span className="block text-h3 group-hover:text-blue-deep">${x.name}</span><span className="mt-0.5 block text-ink-soft">${x.text}</span></span><span className="whitespace-nowrap font-medium">${x.price}</span><${Icon} n="arrow" c="h-5 w-5 shrink-0 text-blue-deep transition-transform group-hover:translate-x-1" /></a></li>`)}</ul>
+    <a href=${d.more[1]} className="mt-5 inline-block py-2 font-semibold text-blue-deep underline underline-offset-4 hover:text-ink">${d.more[0]}</a></div></div></section>`; };
+
+/* ============================== Membership ============================== */
+const Membership = ({ d }) => { const dlg = useRef(null); const [play, setPlay] = useState(false); const show = () => { setPlay(true); dlg.current.showModal(); }; return html`<section id=${d.id} className="bg-fog py-16 lg:py-24"><${Wrap}>
+  <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><${Title} c="max-w-[16ch] text-h2">${d.title}</${Title}><button onClick=${show} className="inline-flex min-h-[48px] items-center gap-2.5 self-start font-semibold hover:text-blue-deep sm:self-auto"><span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white"><${Icon} n="play" c="h-4 w-4" /></span>${d.video.label}</button></div>
+  <div className="mt-9 grid overflow-hidden rounded-[10px] bg-white sm:grid-cols-2 lg:grid-cols-4">${d.plans.map((p, k) => html`<article key=${p.name} className=${`group relative isolate flex flex-col overflow-hidden p-7 transition-colors duration-500 ${k === 1 ? 'on-dark bg-ink text-white hover:text-ink' : ''} ${k === 3 ? 'bg-blue-pale' : ''}`}><span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-full translate-y-[calc(100%+30px)] bg-blue transition-transform duration-700 ease-out group-hover:translate-y-0"><svg viewBox="0 0 1080 28" preserveAspectRatio="none" className="bagwave absolute bottom-full left-0 h-[26px] w-[1080px] max-w-none"><path d="M0 14 Q45 0 90 14 T180 14 T270 14 T360 14 T450 14 T540 14 T630 14 T720 14 T810 14 T900 14 T990 14 T1080 14 V28 H0Z" fill="#6AADE5" /></svg></span><h3 className="text-h3">${p.name}</h3><p className="mt-3"><span className="text-h2">$${p.price}</span> <span className="text-sm">a month</span></p><p className="mt-3 flex-1">${p.gets}</p><${Btn} v=${k === 1 ? 'blue' : 'ink'} c=${`mt-6 [--f:#fff] ${k === 1 ? 'group-hover:bg-ink group-hover:text-white hover:!text-ink' : ''}`} href=${SITE + 'membership/'} aria-label=${'Join ' + p.name}>Join</${Btn}></article>`)}</div>
+  <p className="mt-5 text-sm text-ink-soft">${d.note}</p>
+  <dialog ref=${dlg} onClose=${() => setPlay(false)} onClick=${(e) => e.target === dlg.current && dlg.current.close()} aria-label=${d.video.label} className="on-dark m-auto w-[min(92vw,960px)] bg-transparent p-0 text-white"><button onClick=${() => dlg.current.close()} aria-label="Close video" className="ml-auto grid h-12 w-12 place-items-center"><${Icon} n="x" c="h-6 w-6" /></button><div className="aspect-video overflow-hidden rounded-[10px] bg-ink">${play && html`<iframe title=${d.video.label} src=${`https://www.youtube-nocookie.com/embed/${d.video.id}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen className="h-full w-full"></iframe>`}</div></dialog>
+</${Wrap}></section>`; };
+
+/* ============================== Locations =============================== */
+const Locations = ({ d, book }) => { const rail = useRail(); const [st, setSt] = useState(d.states[0][0]); const list = d.states.find(([s]) => s === st)[1]; return html`<section id=${d.id} className="bg-white pt-16 lg:pt-24"><${Wrap}>
+  <${Title} c="text-h2">${d.title}</${Title}>
+  <div role="group" aria-label="State" className="mt-6 flex flex-wrap gap-2">${d.states.map(([s, l]) => html`<button key=${s} onClick=${() => setSt(s)} aria-pressed=${s === st} className=${`min-h-[44px] rounded-[10px] px-4 font-medium transition-colors ${s === st ? 'bg-ink text-white' : 'bg-fog hover:bg-blue-pale'}`}>${s} <span className="ml-0.5 font-normal">${l.length}</span></button>`)}</div>
+  <ul aria-live="polite" className="mt-6 grid gap-x-12 sm:grid-cols-2 lg:min-h-[245px] lg:grid-cols-3 lg:content-start">${list.map(([n, ph], k) => html`<${motion.li} key=${st + n} initial=${{ opacity: 0, y: 14 }} whileInView=${{ opacity: 1, y: 0 }} viewport=${{ once: true }} transition=${{ duration: 0.45, delay: (k % 14) * 0.025, ease }} className="border-b border-steel/40">${ph === null ? html`<p className="flex min-h-[48px] items-center justify-between gap-3 text-ink-soft"><span>${n}</span><span className="text-sm">Coming soon</span></p>` : html`<a href="#book" onClick=${() => book({ spa: n })} aria-label=${'Book at ' + n} className="group flex min-h-[48px] items-center justify-between gap-3 font-medium hover:text-blue-deep">${n}<${Icon} n="arrow" c="h-4 w-4 shrink-0 text-blue-deep transition-transform group-hover:translate-x-1" /></a>`}</${motion.li}>`)}</ul></${Wrap}>
+  <div ...${rail} tabIndex="0" role="region" aria-label="Photos of our spas" className="bar-none mt-10 flex cursor-grab select-none gap-3 active:cursor-grabbing overflow-x-auto px-[5%]">${d.gallery.map(([f, n]) => html`<img key=${f} src=${A('img/' + f + '.webp')} alt=${'Hydrate IV Bar, ' + n} loading="lazy" draggable="false" className="h-[220px] w-auto shrink-0 rounded-[10px] lg:h-[300px]" />`)}</div></section>`; };
+
+/* =============================== Mobile IV ============================== */
+const MobileIV = ({ d, book }) => { const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] }); const y = useTransform(scrollYProgress, [0, 1], ['-9%', '9%']); return html`<section ref=${ref} id=${d.id} className="bg-white py-16 lg:py-24"><${Wrap}><div className="on-dark grid overflow-hidden rounded-[10px] bg-ink text-white lg:grid-cols-[1fr_1.35fr]">
+  <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-14"><${Title} c="text-h2">${d.title}</${Title}><p className="mt-4 max-w-[38ch] text-lead">${d.body}</p><${Btn} c="mt-7" href="#book" onClick=${() => book({ service: 'Mobile IV or event' })}>Plan a visit</${Btn}></div>
+  <div className="relative order-first h-[260px] overflow-hidden lg:order-none lg:h-[420px]"><${motion.img} src=${d.image.src} alt=${d.image.alt} loading="lazy" style=${still ? {} : { y }} className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover object-[50%_30%]" /></div></div></${Wrap}></section>`; };
+
+const Awards = ({ d }) => html`<section aria-label=${d.title} className="bg-white pb-20 lg:pb-28"><${Wrap}><ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:justify-between">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('awards/' + f + '.webp')} alt=${n} loading="lazy" className="h-[60px] w-auto max-w-[130px] object-contain lg:h-[84px]" /></li>`)}</ul></${Wrap}></section>`;
+
+/* ================================ Booking =============================== */
+const inp = 'mt-1 block h-[48px] w-full rounded-none border-0 border-b border-ink bg-transparent px-0 font-normal text-ink focus:border-b-2';
+const Booking = ({ d, bk, book }) => { const [sent, setSent] = useState(false); const loc = section('locations').states; const drips = section('menu').drips.map((x) => x.name); return html`<section id=${d.id} className="bg-blue py-12 lg:py-16"><${Wrap} c="grid gap-8 lg:grid-cols-[1fr_1.8fr] lg:gap-20"><div><${Title} c="text-h2">${d.title}</${Title}><p className="mt-3 max-w-[34ch] text-lead">${d.body}</p></div>
+  ${sent ? html`<div role="status" className="flex min-h-[200px] items-center gap-5"><span className="text-white"><${Drop} c="h-14 w-11" /></span><div><p className="text-h3">Request received</p><p className="mt-1">${bk.spa || 'Your spa'} will be in touch to confirm the time.</p></div></div>` : html`<form onSubmit=${(e) => { e.preventDefault(); setSent(true); }} className="grid gap-x-8 gap-y-5 sm:grid-cols-6">
+    <label className="text-sm font-semibold sm:col-span-3">Spa<select required name="spa" value=${bk.spa} onChange=${(e) => book({ spa: e.target.value })} className=${inp + ' text-body'}><option value="" disabled>Choose a spa</option>${loc.map(([s, l]) => { const o = l.filter((x) => x[1] !== null); return o.length ? html`<optgroup key=${s} label=${s}>${o.map(([n]) => html`<option key=${n}>${n}</option>`)}</optgroup>` : null; })}</select></label>
+    <label className="text-sm font-semibold sm:col-span-3">Service<select required name="service" value=${bk.service} onChange=${(e) => book({ service: e.target.value })} className=${inp + ' text-body'}><option value="" disabled>Choose a service</option>${[CMS.global.offer.service, ...drips, ...d.services].map((s) => html`<option key=${s}>${s}</option>`)}</select></label>
+    ${[['Name', 'name', 'text', 'name'], ['Phone', 'phone', 'tel', 'tel'], ['Email', 'email', 'email', 'email']].map(([l, n, t, a]) => html`<label key=${n} className="text-sm font-semibold sm:col-span-2">${l}<input required type=${t} name=${n} autoComplete=${a} className=${inp + ' text-body'} /></label>`)}
+    <button className="btn mt-1 inline-flex min-h-[52px] [--f:#fff] items-center justify-center gap-2.5 rounded-[10px] bg-ink px-7 font-semibold text-white transition-colors hover:text-ink sm:col-span-6 sm:justify-self-start">Request appointment<${Icon} n="arrow" c="h-4 w-4" /></button></form>`}</${Wrap}></section>`; };
+
+/* ================================ Footer ================================ */
+const Footer = ({ g }) => html`
+  <footer className="on-dark bg-ink pb-6 pt-12 text-white"><${Wrap}>
+    <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.1fr_.8fr_.9fr_1.6fr]"><div className="col-span-2 lg:col-span-1"><img src=${A('logo-white.webp')} alt=${g.logo.alt} width="491" height="205" className="h-[76px] w-auto" /></div>
+      ${g.footer.map((c) => html`<div key=${c.title}><p className="text-h4">${c.title}</p><ul className="mt-2">${c.links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1.5 text-[.95rem] text-white/85 hover:text-blue">${l}</a></li>`)}</ul></div>`)}
+      <div className="col-span-2 space-y-3 text-sm text-white/75 lg:col-span-1">${g.legal.map((p, k) => html`<p key=${k}>${p}</p>`)}</div></div>
+    <div className="mt-9 flex flex-col justify-between gap-2 border-t border-white/20 pt-5 text-sm text-white/75 sm:flex-row"><p>© ${new Date().getFullYear()} Hydrate IV Bar®. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-white hover:text-blue">VOCSO</a></p></div>
+  </${Wrap}></footer>`;
+
+/* ================================= App ================================== */
+const REGISTRY = { 'sections.story': Story, 'sections.menu': Menu, 'sections.treatments': Treatments, 'sections.membership': Membership, 'sections.locations': Locations, 'sections.mobile': MobileIV, 'sections.awards': Awards, 'sections.booking': Booking };
+const App = () => { const [bk, setBk] = useState({ spa: '', service: '' }); const book = (x) => setBk((b) => ({ ...b, ...x }));
+  return html`<${MotionConfig} reducedMotion="user"><a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-5 focus:py-3 focus:text-ink">Skip to content</a><${Header} g=${CMS.global} />
+    <main id="main">${CMS.page.sections.map((s) => { const C = REGISTRY[s.__component]; return C ? html`<${C} key=${s.__component} d=${s} g=${CMS.global} bk=${bk} book=${book} />` : null; })}</main><${Footer} g=${CMS.global} /></${MotionConfig}>`; };
+createRoot(document.getElementById('root')).render(html`<${App} />`);
+requestAnimationFrame(() => document.getElementById('boot')?.remove());
+</script>
+</body>
+</html>
