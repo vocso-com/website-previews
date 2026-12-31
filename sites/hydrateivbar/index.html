@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hydrate IV Bar | IV Therapy, Vitamin Injections & NAD+</title>
+<meta name="description" content="IV therapy, vitamin injections, NAD+ and peptides, given by registered nurses in a relaxing spa. 31 spas across seven states. Walk in or book ahead." />
+<link rel="icon" href="assets/logo.webp" />
+<link rel="preload" as="image" href="assets/img/hero.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      blue: { DEFAULT: '#6AADE5', deep: '#1D659F', pale: '#CFE6F8', mist: '#EDF6FD' },
+      ink: { DEFAULT: '#242F34', soft: '#50606A' }, line: '#D3DDE3',
+    },
+    fontFamily: { sans: ['Montserrat', 'Arial', 'sans-serif'] },
+    fontSize: {
+      hero: ['clamp(2.3rem, 4.1vw, 4rem)', { lineHeight: '1.02', letterSpacing: '-.045em', fontWeight: '600' }],
+      h2: ['clamp(1.9rem, 3vw, 2.9rem)', { lineHeight: '1.08', letterSpacing: '-.04em', fontWeight: '600' }],
+      h3: ['clamp(1.35rem, 1.7vw, 1.6rem)', { lineHeight: '1.2', letterSpacing: '-.025em', fontWeight: '600' }],
+      h4: ['1.125rem', { lineHeight: '1.35', letterSpacing: '-.01em', fontWeight: '600' }],
+      price: ['clamp(2rem, 2.8vw, 2.7rem)', { lineHeight: '1', letterSpacing: '-.045em', fontWeight: '600' }],
+      lead: ['1.125rem', { lineHeight: '1.6' }], body: ['1rem', { lineHeight: '1.6' }], sm: ['.9rem', { lineHeight: '1.5' }],
+    },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; } html, body { overflow-x: clip; }
+  body { font-family: Montserrat, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; } p, dd { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #1D659F; outline-offset: 3px; border-radius: 6px; } .on-blue :focus-visible { outline-color: #242F34; }
+  ::selection { background: #6AADE5; color: #242F34; }
+  .bar-none { scrollbar-width: none; } .bar-none::-webkit-scrollbar { display: none; }
+  @keyframes swell { to { transform: translateX(-25%); } } .wave { animation: swell 9s linear infinite; } .wave.slow { animation-duration: 15s; animation-direction: reverse; }
+  @keyframes bagswell { to { transform: translateX(-180px); } } .bagwave { animation: bagswell 5s linear infinite; }
+  @keyframes bob { 50% { transform: translateY(-7px); } } .bob { animation: bob 4s ease-in-out infinite; }
+  @keyframes fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } } .fall { animation: fall 1.3s ease-in infinite; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .wave, .bagwave, .bob, .fall { animation: none; } }
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; z-index: 99; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@18.3.1",
+  "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+  "react-dom": "https://esm.sh/react-dom@18.3.1",
+  "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+  "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+  "htm": "https://esm.sh/htm@3.1.1"
+} }
+</script>
+</head>
+<body class="bg-white text-ink text-body">
+<div id="boot"><img src="assets/logo.webp" alt="" width="160" /></div>
+<div id="root"></div>
+
+<script type="module">
+import React, { useState, useEffect, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useReducedMotion, animate } from 'framer-motion';
+import htm from 'htm';
+const html = htm.bind(React.createElement);
+const A = (p) => 'assets/' + p;
+
+/* ================================= CMS ==================================
+   Shaped like a Strapi response: global + page.sections (dynamic zone).     */
+const SITE = 'https://hydrateivbar.com/';
+const CMS = {
+  global: {
+    logo: { src: A('logo.webp'), alt: 'Hydrate IV Bar' },
+    offer: { text: 'New here? Try the Myers Cocktail IV for $169, usually $199.', short: 'First Myers IV, $169', link: 'Claim offer', service: 'Myers Cocktail IV intro offer, $169' },
+    nav: [['IV menu', '#menu'], ['Injections', '#injections'], ['NAD+ and peptides', '#nad'], ['Membership', '#membership'], ['Locations', '#locations'], ['Mobile IV', '#mobile']],
+    footer: [
+      { title: 'Services', links: [['IV therapy', '#menu'], ['Injections', '#injections'], ['NAD+ therapy', '#nad'], ['Mobile IV', '#mobile'], ['Pricing', SITE + 'pricing/'], ['Service quiz', SITE + 'service-recommendation-quiz/']] },
+      { title: 'Company', links: [['Locations', '#locations'], ['Membership', '#membership'], ['Gift cards', SITE + 'gift-cards/'], ['Medical clearance exam', SITE + 'medical-clearance-exam/'], ['Careers', SITE + 'careers/'], ['Own a Hydrate IV Bar', SITE + 'iv-therapy-franchise/']] },
+    ],
+    legal: ['These statements have not been evaluated by the FDA. Services are intended only for healthy adults. Offerings and protocols vary by spa, and some states require a medical clearance exam before your first visit.', 'Late cancellations and no-shows are charged $25. You can cancel up to two hours before your appointment.'],
+  },
+  page: { sections: [
+    {
+      __component: 'sections.hero',
+      title: 'Relax, recharge, rehydrate.',
+      body: 'IV therapy, vitamin injections, NAD+ and peptides, given by registered nurses in a relaxing spa. Walk in, or book ahead.',
+      image: { src: A('img/hero.webp'), alt: 'A registered nurse starting an IV drip for a client in a recliner' },
+    },
+    {
+      __component: 'sections.menu', id: 'menu',
+      title: 'What’s in the bag',
+      body: 'Every signature drip starts with one liter of saline. Pick how you feel to see exactly what goes in.',
+      vitamins: { B: ['B-Complex', 40], B5: ['B5', 30], B6: ['B6', 30], B12: ['B12', 35], C: ['Vitamin C', 40], Zn: ['Zinc', 30], Ca: ['Calcium', 30], Mg: ['Magnesium', 30], Glu: ['Glutathione', 50] },
+      drips: [
+        { need: 'A bit of everything', name: 'Myers Cocktail IV', price: 199, member: 139, mix: { B12: '1mg', Zn: '5mg', B: '1mL', B5: '250mg', B6: '100mg', Ca: '100mg', Mg: '500mg', C: '2,500mg' }, text: 'The “kitchen sink” IV, developed by Dr. John Myers. A client favorite and a good first drip.' },
+        { need: 'Hungover or headachy', name: 'Recovery IV', price: 129, member: 90, mix: { B: '1mL', B6: '100mg', Mg: '500mg' }, text: 'For recovery of all kinds, from hangovers, headaches and nausea to altitude.' },
+        { need: 'Just off a flight', name: 'Jet Lag IV', price: 149, member: 104, mix: { B12: '1mg', B: '1mL', C: '2,500mg' }, text: 'Can help with the headaches, nausea and dehydration that follow a long trip.' },
+        { need: 'Run down', name: 'Immunity IV', price: 159, member: 111, mix: { Zn: '5mg', Mg: '500mg', C: '5,000mg' }, text: 'Zinc and a double dose of vitamin C, for when you want extra immune support.' },
+        { need: 'Low on energy', name: 'Health & Wellness IV', price: 159, member: 111, mix: { B: '1mL', Mg: '500mg', C: '2,500mg' }, text: 'An everyday drip for energy, immune support and hydration.' },
+        { need: 'Training hard', name: 'Athletic Performance IV', price: 179, member: 125, mix: { B: '1mL', Ca: '100mg', Mg: '500mg', Glu: '500mg' }, text: 'Made with endurance, stamina and muscle recovery in mind.' },
+        { need: 'Ready to glow', name: 'Anti-Aging IV', price: 199, member: 139, mix: { B: '1mL', Mg: '500mg', Glu: '500mg', C: '2,500mg' }, text: 'For hair, skin and nails, plus a bit of relaxation.' },
+        { need: 'The founder’s pick', name: 'Katie Cocktail IV®', price: 259, member: 181, mix: { B: '1mL', B5: '250mg', B6: '100mg', B12: '1mg', Zn: '5mg', Ca: '100mg', Mg: '500mg', Glu: '500mg', C: '5,000mg' }, text: 'A Myers with a kick: glutathione and double vitamin C. Part of every sale supports a community partner.' },
+      ],
+    },
+    {
+      __component: 'sections.injections', id: 'injections',
+      title: 'Short on time? Take a shot.',
+      body: 'Single injections, with a nurse on hand to help you choose. Shot Pass members get 50% off.',
+      image: { src: A('img/shot.webp'), alt: 'A nurse giving a client a vitamin injection' },
+      items: [['B12', '1mg', 'Energy and mental clarity', 35, 24], ['Vitamin D3', '50,000 IU', 'Sunshine in a shot', 40, 28], ['Biotin', '10mg', 'Hair, skin and nails', 40, 28], ['L-Lysine', '100mg', 'Collagen and immune support', 40, 28], ['Amino Acids', '1mL', 'Athletic performance', 50, 35], ['Glutathione', '500mg', 'A powerful antioxidant', 50, 35], ['MIC', '1mL', 'Metabolism support', 60, 42], ['Tri-Immune', '1mL', 'Glutathione, zinc and vitamin C', 60, 42], ['Taurine', '125mg', 'Endurance and recovery', 60, 42]],
+    },
+    {
+      __component: 'sections.advanced', id: 'nad',
+      title: 'NAD+, Niagen® NR and peptides',
+      nad: { text: 'NAD+ is a coenzyme your cells use to make energy. Clients choose it for energy, sleep and mental clarity. Infusions take longer than a standard drip, so book at least four hours before close.', rows: [['Injection, 100 to 200mg', '$80 to $160', '$56 to $112'], ['IV, 500mg', '$450', '$400'], ['IV, 750mg', '$675', '$600'], ['IV, 1000mg', '$900', '$800']] },
+      others: [
+        { name: 'Peptide therapy', link: 'Learn about peptides', text: 'Short chains of amino acids that act as signals in the body. All protocols are provider-guided and sourced from 503A licensed U.S. compounding pharmacies.', href: SITE + 'services/peptides/' },
+        { name: 'Niagen® NR', link: 'Learn about Niagen® NR', text: 'Offered at selected spas. Ask your nurse how it compares with NAD+ and which one suits you.', href: SITE + 'services/niagen/' },
+      ],
+    },
+    {
+      __component: 'sections.care',
+      title: 'Feels like a spa. Run by a medical team.',
+      body: 'Every IV and injection is given by an experienced registered nurse, overseen by a team of doctors and nurse practitioners. We use pharmaceutical-grade vitamins from trusted pharmacies. You get a recliner, soothing music and 30 to 60 minutes to yourself.',
+      image: { src: A('img/nurse.webp'), alt: 'A nurse handing a client the remote as he relaxes in a leather recliner' },
+    },
+    {
+      __component: 'sections.membership', id: 'membership',
+      title: 'Come back every month for less',
+      body: 'Memberships work at every Hydrate IV Bar.',
+      plans: [
+        { name: 'Essential', price: 169, gets: ['Any standard IV each month', 'One injection or add-on, excluding NAD+'] },
+        { name: 'Premium', price: 249, gets: ['Any IV each month, including the Katie Cocktail®', 'Two injections or add-ons, including NAD+'] },
+        { name: 'Student', price: 139, gets: ['Any standard IV each month', 'One injection or add-on, excluding NAD+'] },
+        { name: 'Shot Pass', price: 50, gets: ['50% off all injections, all month', 'Month to month, no commitment'] },
+      ],
+      perks: 'Essential, Premium and Student members also get 30% off extra visits, add-ons and buddy passes, 10% off retail, NAD+ discounts and priority booking. These three plans have a six-month commitment.',
+      video: { id: 'BKd5ndVs7hQ', poster: A('img/team.webp') },
+    },
+    {
+      __component: 'sections.locations', id: 'locations',
+      title: 'Find your spa',
+      body: '31 spas across seven states, with more on the way.',
+      states: [
+        ['Colorado', [['Boulder', '(720) 410-2163'], ['Castle Rock', '(720) 940-0105'], ['Centennial, East', '(303) 263-3260'], ['Centennial, Southglenn', '(720) 902-0779'], ['Colorado Springs, Flying Horse', '(719) 698-3755'], ['Denver, Bonnie Brae', '(303) 209-0989'], ['Denver, Cherry Creek', '(303) 248-3281'], ['Denver, Highlands', '(720) 535-1919'], ['Denver, The Oxford Club & Spa', '(720) 672-0042'], ['Fort Collins', '(970) 672-8433'], ['Highlands Ranch', '(720) 450-2364'], ['Lakewood', '(303) 872-6837'], ['Westminster', '(720) 923-6158'], ['Aurora, Southlands', null]]],
+        ['Arizona', [['Chandler', '(480) 369-0139'], ['Flagstaff', '(928) 440-4573'], ['Glendale', '(623) 237-1278'], ['North Scottsdale', '(480) 245-4247'], ['Phoenix, Arcadia', '(602) 840-4477']]],
+        ['Texas', [['Austin, South Lamar', '(512) 893-4464'], ['Cypress', '(346) 587-2629'], ['Dallas, Mockingbird', '(469) 272-8393'], ['Dallas, Preston', ''], ['Fort Worth, Alliance', '(817) 527-1743'], ['Frisco', '(214) 308-9492'], ['The Colony', '(469) 606-9902']]],
+        ['Georgia', [['Atlanta, Chastain Park', '(404) 919-2867'], ['Atlanta, Glenwood Park', '(404) 855-5148'], ['Atlanta, Midtown', '(404) 549-9447']]],
+        ['Utah', [['South Jordan', '(801) 906-0540']]], ['Wisconsin', [['Madison', '(608) 230-6804']]], ['New Jersey', [['Wayne', '(973) 789-5374']]], ['Kansas', [['Overland Park', null]]],
+      ],
+      gallery: [['southlamar', 'Austin, South Lamar'], ['highlands', 'Denver, Highlands'], ['scottsdale', 'North Scottsdale'], ['boulder', 'Boulder'], ['highlands-in', 'Denver, Highlands, inside'], ['preston', 'Dallas, Preston'], ['fortcollins', 'Fort Collins'], ['flagstaff', 'Flagstaff'], ['oxford', 'The Oxford Club & Spa']],
+    },
+    {
+      __component: 'sections.mobile', id: 'mobile',
+      title: 'Or we’ll come to you',
+      body: 'The Hydrate IV Mini Bar® brings our nurses and full menu to your home, office, hotel or event, anywhere in the country.',
+      image: { src: A('img/mobile.webp'), alt: 'Friends relaxing on a sofa with IV drips' },
+      events: ['Corporate wellness', 'Weddings and bridal parties', 'Private parties', 'Bachelor and bachelorette', 'Athletic events'],
+    },
+    {
+      __component: 'sections.awards', title: 'Recognized by',
+      items: [['f500', 'Entrepreneur Franchise 500, Top New and Emerging Franchise 2023'], ['dbj', 'Denver Business Journal Fastest-Growing Private Companies 2023, ranked 10'], ['cctw', 'Colorado Companies to Watch, Winner 2023'], ['aiva', 'American IV Association member'], ['frandata', 'Franchise Registry verified member 2025'], ['frantastic', 'FranServe Fran-Tastic Brand 2026'], ['emerging', 'Top Emerging Franchises to Own in 2026']],
+    },
+    { __component: 'sections.booking', id: 'book', title: 'Save your recliner', body: 'Tell us where and what. Your spa will confirm the time.', services: ['Vitamin injection', 'NAD+ therapy', 'Peptide consultation', 'Mobile IV or event', 'Not sure yet'] },
+  ] },
+};
+
+/* ============================== Primitives ============================== */
+const ease = [0.16, 1, 0.3, 1];
+const ICONS = { arrow: 'M5 12h14M13 6l6 6-6 6', menu: 'M4 8h16M4 16h16', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7', plus: 'M12 5v14M5 12h14', play: 'M8 5.5v13l11-6.5z', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7' };
+const Icon = ({ n, c = 'w-5 h-5' }) => html`<svg className=${c} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${ICONS[n]} /></svg>`;
+const Wrap = ({ children, c = '' }) => html`<div className=${`mx-auto w-[90%] max-w-[1440px] ${c}`}>${children}</div>`;
+const BTN = { blue: 'bg-blue text-ink hover:bg-ink hover:text-white', ink: 'bg-ink text-white hover:bg-white hover:text-ink', white: 'bg-white text-ink hover:bg-ink hover:text-white', line: 'border-2 border-ink text-ink hover:bg-ink hover:text-white' };
+const Btn = ({ v = 'blue', c = '', children, ...p }) => html`<a ...${p} className=${`inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-7 font-semibold transition-colors duration-200 ${BTN[v]} ${c}`}>${children}</a>`;
+const Wave = ({ fill, slow, c = '' }) => html`<svg viewBox="0 0 2880 80" preserveAspectRatio="none" aria-hidden="true" className=${`wave ${slow ? 'slow' : ''} absolute left-0 h-[34px] w-[200%] max-w-none lg:h-[54px] ${c}`}><path d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0Z" fill=${fill} /></svg>`;
+const Money = ({ v }) => { const [n, set] = useState(v); const last = useRef(v); const still = useReducedMotion(); useEffect(() => { if (still) { last.current = v; return set(v); } const a = animate(last.current, v, { duration: 0.5, ease, onUpdate: (x) => { last.current = x; set(x); } }); return () => a.stop(); }, [v]); return html`<span className="tabular-nums">$${Math.round(n)}</span>`; };
+
+/* ================================ Header ================================ */
+const Header = ({ g, book }) => {
+  const [open, setOpen] = useState(false);
+  return html`
+  <div className="bg-ink text-white"><${Wrap} c="flex min-h-[44px] items-center justify-center gap-4 text-sm font-medium"><p><span className="hidden sm:inline">${g.offer.text}</span><span className="sm:hidden">${g.offer.short}</span></p><a href="#book" onClick=${() => book({ service: g.offer.service })} className="whitespace-nowrap py-2 font-semibold text-blue underline underline-offset-4 hover:text-white">${g.offer.link}</a></${Wrap}></div>
+  <header className="sticky top-0 z-50 bg-white"><${Wrap} c="flex h-[76px] items-center justify-between gap-3 sm:gap-6">
+    <a href="#top" className="shrink-0"><img src=${g.logo.src} alt=${g.logo.alt} width="894" height="360" className="h-[40px] w-auto sm:h-[56px]" /></a>
+    <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} className="py-2 text-[.95rem] font-medium hover:text-blue-deep transition-colors">${l}</a>`)}</nav>
+    <div className="flex items-center gap-2 sm:gap-3"><${Btn} href="#book" c="!min-h-[46px] !px-4 sm:!px-6 whitespace-nowrap">Book now</${Btn}>
+      <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="grid h-[46px] w-[46px] place-items-center rounded-full bg-blue-mist xl:hidden"><${Icon} n=${open ? 'x' : 'menu'} /></button></div>
+  </${Wrap}>
+  <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ height: 0 }} animate=${{ height: 'auto' }} exit=${{ height: 0 }} transition=${{ duration: 0.3, ease }} className="absolute inset-x-0 top-full overflow-hidden bg-white shadow-xl xl:hidden"><${Wrap} c="flex flex-col pb-5">${g.nav.map(([l, h]) => html`<a key=${l} href=${h} onClick=${() => setOpen(false)} className="py-3 text-h3">${l}</a>`)}</${Wrap}></${motion.nav}>`}</${AnimatePresence}>
+  </header>`;
+};
+
+/* ================================= Hero =================================
+   The photo sits above a waterline; the water becomes the IV menu.          */
+const Hero = ({ d }) => {
+  const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] }); const y = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  return html`
+  <section id="top" ref=${ref} className="on-blue relative flex min-h-[560px] flex-col overflow-hidden bg-blue lg:h-[calc(100svh-120px)] lg:max-h-[860px]">
+    <div className="relative h-[46svh] min-h-[280px] overflow-hidden lg:h-auto lg:flex-1"><${motion.img} src=${d.image.src} alt=${d.image.alt} width="1920" height="1280" fetchpriority="high" style=${still ? {} : { y }} className="absolute inset-0 h-full w-full object-cover object-[45%_32%]" />
+      <${Wave} slow fill="rgba(106,173,229,.55)" c="bottom-[10px] lg:bottom-[16px]" /><${Wave} fill="#6AADE5" c="-bottom-px" /></div>
+    <${Wrap} c="grid gap-6 pb-10 pt-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16 lg:pb-14 lg:pt-7">
+      <${motion.h1} initial=${{ y: 30, opacity: 0 }} animate=${{ y: 0, opacity: 1 }} transition=${{ duration: 0.8, ease }} className="text-hero">${d.title}</${motion.h1}>
+      <${motion.div} initial=${{ y: 30, opacity: 0 }} animate=${{ y: 0, opacity: 1 }} transition=${{ duration: 0.8, delay: 0.1, ease }}><p className="text-lead font-medium">${d.body}</p><div className="mt-5 flex flex-wrap gap-3"><${Btn} v="ink" href="#book">Book now</${Btn}><${Btn} v="white" href="#locations">Find your spa</${Btn}></div></${motion.div}>
+    </${Wrap}>
+  </section>`;
+};
+
+/* =============================== IV menu ================================
+   The bag shows the real recipe: one bubble per vitamin, labelled.          */
+const SPOT = { B: [104, 196], Mg: [182, 178], C: [260, 200], B6: [142, 262], B12: [222, 258], Zn: [92, 328], Glu: [180, 338], Ca: [264, 324], B5: [222, 404] };
+const Bag = ({ mix, extra }) => html`
+  <svg viewBox="0 0 360 640" role="img" aria-label=${`IV bag with saline and ${Object.keys(mix).length} added ingredients`} className="mx-auto block h-[440px] w-auto lg:h-[600px]">
+    <defs><clipPath id="bag"><path d="M58 44 H302 Q322 44 322 66 V404 Q322 452 276 468 L214 488 H146 L84 468 Q38 452 38 404 V66 Q38 44 58 44Z" /></clipPath></defs>
+    <path d="M180 0 V26" stroke="#242F34" strokeWidth="5" strokeLinecap="round" />
+    <path d="M58 44 H302 Q322 44 322 66 V404 Q322 452 276 468 L214 488 H146 L84 468 Q38 452 38 404 V66 Q38 44 58 44Z" fill="#fff" />
+    <g clipPath="url(#bag)"><g className="bagwave"><path d="M0 126 Q45 112 90 126 T180 126 T270 126 T360 126 T450 126 T540 126 V500 H0Z" fill="#CFE6F8" /></g><g className="bagwave" style=${{ animationDuration: '8s' }}><path d="M0 138 Q45 150 90 138 T180 138 T270 138 T360 138 T450 138 T540 138 V500 H0Z" fill="#A5CFF0" /></g></g>
+    <rect x="140" y="22" width="80" height="34" rx="10" fill="#242F34" /><rect x="158" y="31" width="44" height="10" rx="5" fill="#6AADE5" />
+    <text x="60" y="92" fontSize="17" fontWeight="600" fill="#242F34">Saline</text><text x="300" y="92" textAnchor="end" fontSize="17" fontWeight="600" fill="#242F34">1L</text>
+    <${AnimatePresence}>${Object.keys(mix).map((k, i) => html`<${motion.g} key=${k} initial=${{ opacity: 0, y: -120 }} animate=${{ opacity: 1, y: 0 }} exit=${{ opacity: 0, y: 40, transition: { duration: 0.18 } }} transition=${{ duration: 0.7, delay: i * 0.05, ease }}>
+      <g className="bob" style=${{ animationDelay: -i * 0.6 + 's' }}><circle cx=${SPOT[k][0]} cy=${SPOT[k][1]} r="34" fill=${extra.includes(k) ? '#242F34' : '#fff'} /><text x=${SPOT[k][0]} y=${SPOT[k][1] + 7} textAnchor="middle" fontSize="20" fontWeight="700" fill=${extra.includes(k) ? '#fff' : '#242F34'}>${k}</text></g></${motion.g}>`)}</${AnimatePresence}>
+    <path d="M168 488 H192 V516 H168Z" fill="#242F34" /><rect x="160" y="514" width="40" height="74" rx="14" fill="#fff" /><path d="M160 562 H200 V574 Q200 588 186 588 H174 Q160 588 160 574Z" fill="#A5CFF0" /><path className="fall" d="M180 520 Q188 532 180 536 Q172 532 180 520Z" fill="#1D659F" /><path d="M180 588 V640" stroke="#fff" strokeWidth="8" />
+  </svg>`;
+const Menu = ({ d, book }) => {
+  const [i, setI] = useState(0); const [extra, setExtra] = useState([]); const dr = d.drips[i];
+  const mix = { ...dr.mix }; extra.forEach((k) => (mix[k] = 'added')); const total = dr.price + extra.reduce((s, k) => s + d.vitamins[k][1], 0); const rest = Object.keys(d.vitamins).filter((k) => !dr.mix[k]);
+  const pick = (k) => { setI(k); setExtra([]); }; const flip = (k) => setExtra(extra.includes(k) ? extra.filter((x) => x !== k) : [...extra, k]);
+  return html`
+  <section id=${d.id} className="on-blue overflow-hidden bg-blue pt-12 lg:pt-16"><${Wrap}>
+    <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16"><h2 className="text-h2">${d.title}</h2><p className="text-lead font-medium">${d.body}</p></div>
+    <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1fr_350px_1fr] lg:gap-10">
+      <ul className="bar-none -mx-[5.5%] flex snap-x gap-2 overflow-x-auto px-[5.5%] pb-1 lg:mx-0 lg:block lg:overflow-visible lg:px-0">${d.drips.map((x, k) => html`<li key=${x.name} className="shrink-0 snap-start lg:border-t lg:border-ink/25"><button onClick=${() => pick(k)} aria-pressed=${i === k} className=${`flex min-h-[56px] w-full items-baseline justify-between gap-4 rounded-full px-5 py-3 text-left transition-all duration-200 lg:rounded-none lg:px-0 ${i === k ? 'bg-ink text-white lg:bg-transparent lg:text-ink' : 'bg-white/45 lg:bg-transparent lg:hover:pl-2'}`}>
+        <span className=${`flex items-center gap-3 whitespace-nowrap font-semibold lg:text-h3 ${i === k ? '' : 'lg:font-medium lg:text-ink/85'}`}><span aria-hidden="true" className=${`hidden h-3 rounded-full bg-ink transition-all duration-300 lg:block ${i === k ? 'w-8' : 'w-0'}`}></span>${x.need}</span><span className="hidden text-sm font-medium lg:block">${x.name.replace(/ IV.?$| Cocktail IV.?$/, '')}</span></button></li>`)}</ul>
+      <div className="order-3 lg:order-none lg:-mb-1"><${Bag} mix=${mix} extra=${extra} /></div>
+      <div className="lg:pb-14" aria-live="polite">
+        <h3 className="text-h2">${dr.name}</h3><p className="mt-3 font-medium lg:min-h-[78px]">${dr.text}</p>
+        <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-2"><p className="text-price"><${Money} v=${total} /></p><p className="font-semibold">Members pay $${dr.member}${extra.length ? ' plus add-ons' : ''}</p></div>
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 border-t border-ink/30">${Object.entries(dr.mix).map(([k, v]) => html`<div key=${k} className="flex justify-between gap-3 border-b border-ink/20 py-1.5 text-sm"><dt className="font-medium">${d.vitamins[k][0]}</dt><dd className="font-semibold tabular-nums">${v}</dd></div>`)}</dl>
+        ${rest.length > 0 && html`<div className="mt-5"><p className="text-sm font-semibold">Add a boost</p><div className="mt-2 flex flex-wrap gap-2">${rest.map((k) => html`<button key=${k} onClick=${() => flip(k)} aria-pressed=${extra.includes(k)} className=${`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${extra.includes(k) ? 'bg-ink text-white' : 'bg-white/55 hover:bg-white'}`}><${Icon} n=${extra.includes(k) ? 'check' : 'plus'} c="h-4 w-4" />${d.vitamins[k][0]} $${d.vitamins[k][1]}</button>`)}</div></div>`}
+        <${Btn} v="ink" c="mt-6" href="#book" onClick=${() => book({ service: dr.name })}>Book this drip<${Icon} n="arrow" c="h-4 w-4" /></${Btn}>
+      </div>
+    </div>
+  </${Wrap}></section>`;
+};
+
+/* ============================== Injections ============================== */
+const Injections = ({ d, book }) => html`
+  <section id=${d.id} className="bg-white py-16 lg:py-24"><${Wrap} c="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+    <div className="flex flex-col"><h2 className="text-h2">${d.title}</h2><p className="mt-4 max-w-[42ch] text-lead text-ink-soft">${d.body}</p><img src=${d.image.src} alt=${d.image.alt} loading="lazy" className="mt-8 h-[280px] w-full rounded-[28px] object-cover object-[60%_30%] lg:h-auto lg:min-h-0 lg:flex-1 lg:basis-0" /></div>
+    <div><div className="flex justify-end gap-6 pb-2 text-sm text-ink-soft"><span className="w-[60px] text-right">Price</span><span className="w-[72px] text-right">Member</span></div>
+      <ul>${d.items.map(([n, dose, why, p, m]) => html`<li key=${n} className="border-t border-line last:border-b"><a href="#book" onClick=${() => book({ service: 'Vitamin injection' })} className="group flex items-center gap-6 py-3 transition-colors hover:bg-blue-mist"><span className="min-w-0 flex-1"><span className="text-h4 group-hover:text-blue-deep">${n}</span><span className="ml-2 text-sm text-ink-soft">${dose}</span><span className="block text-sm text-ink-soft">${why}</span></span><span className="w-[60px] text-right font-medium tabular-nums">$${p}</span><span className="w-[72px] text-right font-semibold tabular-nums text-blue-deep">$${m}</span></a></li>`)}</ul></div>
+  </${Wrap}></section>`;
+
+/* ================================= NAD+ ================================= */
+const Advanced = ({ d, book }) => html`
+  <section id=${d.id} className="on-blue bg-blue-pale py-16 lg:py-20"><${Wrap}>
+    <h2 className="text-h2">${d.title}</h2>
+    <div className="mt-8 grid gap-12 lg:mt-10 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+      <div><p className="max-w-[62ch] text-lead">${d.nad.text}</p>
+        <table className="mt-6 w-full text-left"><thead><tr className="text-sm text-ink-soft"><th className="pb-2 font-medium">NAD+</th><th className="pb-2 text-right font-medium">Price</th><th className="pb-2 text-right font-medium">Member</th></tr></thead><tbody>${d.nad.rows.map((r) => html`<tr key=${r[0]} className="border-t border-ink/20"><th scope="row" className="py-3 pr-3 font-semibold">${r[0]}</th><td className="py-3 text-right tabular-nums">${r[1]}</td><td className="py-3 pl-3 text-right font-semibold tabular-nums text-blue-deep">${r[2]}</td></tr>`)}</tbody></table>
+        <${Btn} v="ink" c="mt-6" href="#book" onClick=${() => book({ service: 'NAD+ therapy' })}>Book NAD+</${Btn}></div>
+      <div className="space-y-9">${d.others.map((o) => html`<div key=${o.name}><h3 className="text-h3">${o.name}</h3><p className="mt-2 max-w-[48ch]">${o.text}</p><a href=${o.href} className="mt-2 inline-block py-1.5 font-semibold text-blue-deep underline underline-offset-4 hover:text-ink">${o.link}</a></div>`)}</div>
+    </div></${Wrap}></section>`;
+
+/* ================================= Care ================================= */
+const Care = ({ d }) => { const ref = useRef(null); const still = useReducedMotion(); const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] }); const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']); return html`
+  <section ref=${ref} className="bg-white"><div className="grid lg:grid-cols-[1.35fr_1fr]"><div className="relative h-[320px] overflow-hidden lg:h-[560px]"><${motion.img} src=${d.image.src} alt=${d.image.alt} loading="lazy" style=${still ? {} : { y }} className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover object-[60%_40%]" /></div>
+    <div className="flex items-center px-[5%] py-14 lg:px-16"><div className="max-w-[46ch]"><h2 className="text-h2">${d.title}</h2><p className="mt-5 text-lead text-ink-soft">${d.body}</p></div></div></div></section>`; };
+
+/* ============================== Membership ============================== */
+const Membership = ({ d }) => { const [play, setPlay] = useState(false); return html`
+  <section id=${d.id} className="on-blue relative bg-blue pb-16 pt-14 lg:pb-20 lg:pt-20"><${Wrap}>
+    <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16"><h2 className="text-h2">${d.title}</h2><p className="text-lead font-medium">${d.body}</p></div>
+    <div className="mt-10 grid overflow-hidden rounded-[28px] bg-white sm:grid-cols-2 lg:grid-cols-4">${d.plans.map((p, k) => html`<article key=${p.name} className=${`flex flex-col p-7 ${k === 1 ? 'bg-ink text-white' : ''} ${k === 3 ? 'bg-blue-mist' : ''}`}><h3 className="text-h3">${p.name}</h3><p className="mt-3"><span className="text-price">$${p.price}</span> <span className="text-sm">a month</span></p><ul className="mt-5 flex-1 space-y-2.5">${p.gets.map((x) => html`<li key=${x} className="flex gap-2.5 text-[.95rem] leading-snug"><${Icon} n="check" c=${`mt-0.5 h-4 w-4 shrink-0 ${k === 1 ? 'text-blue' : 'text-blue-deep'}`} />${x}</li>`)}</ul><a href=${SITE + 'membership/'} className=${`mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full px-5 text-center font-semibold transition-colors ${k === 1 ? 'bg-blue text-ink hover:bg-white' : 'border-2 border-ink hover:bg-ink hover:text-white'}`}>Join ${p.name}</a></article>`)}</div>
+    <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16"><p className="max-w-[68ch] font-medium">${d.perks}</p>
+      <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-ink">${play ? html`<iframe title="Inside Hydrate’s membership" src=${`https://www.youtube-nocookie.com/embed/${d.video.id}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full"></iframe>` : html`<button onClick=${() => setPlay(true)} className="group absolute inset-0 h-full w-full text-left"><img src=${d.video.poster} alt="" loading="lazy" className="h-full w-full object-cover" /><span className="absolute bottom-4 left-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors group-hover:bg-ink group-hover:text-white"><${Icon} n="play" c="h-4 w-4" />Watch how it works</span></button>`}</div></div>
+  </${Wrap}></section>`; };
+
+/* ============================== Locations =============================== */
+const Locations = ({ d, book }) => {
+  const [st, setSt] = useState(d.states[0][0]); const [q, setQ] = useState(''); const rail = useRef(null); const t = q.trim().toLowerCase();
+  const list = t ? d.states.flatMap(([s, l]) => l.filter(([n]) => (n + ' ' + s).toLowerCase().includes(t)).map((x) => [...x, s])) : d.states.find(([s]) => s === st)[1];
+  const move = (k) => rail.current.scrollBy({ left: k * rail.current.clientWidth * 0.6, behavior: 'smooth' });
+  return html`
+  <section id=${d.id} className="bg-white pt-16 lg:pt-24"><${Wrap}>
+    <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16"><div><h2 className="text-h2">${d.title}</h2><p className="mt-3 text-lead text-ink-soft">${d.body}</p></div><label className="font-semibold">Search by city or state<input type="search" value=${q} onChange=${(e) => setQ(e.target.value)} placeholder="Denver" className="mt-2 block h-[52px] w-full rounded-full border border-ink/40 bg-white px-6 font-normal placeholder:text-ink-soft" /></label></div>
+    ${!t && html`<div role="group" aria-label="State" className="mt-7 flex flex-wrap gap-2">${d.states.map(([s, l]) => html`<button key=${s} onClick=${() => setSt(s)} aria-pressed=${s === st} className=${`min-h-[44px] rounded-full px-5 font-semibold transition-colors ${s === st ? 'bg-ink text-white' : 'bg-blue-mist hover:bg-blue-pale'}`}>${s} <span className="ml-0.5 font-normal">${l.length}</span></button>`)}</div>`}
+    <ul aria-live="polite" className="mt-7 grid gap-x-12 sm:grid-cols-2 xl:grid-cols-3">${list.map(([n, ph, s]) => html`<li key=${n} className="flex min-h-[64px] items-center justify-between gap-4 border-t border-line py-2.5"><div><p className="font-semibold leading-snug">${n}${s ? html`<span className="font-normal text-ink-soft">, ${s}</span>` : ''}</p>${ph === null ? html`<p className="text-sm text-ink-soft">Coming soon</p>` : ph && html`<a href=${'tel:+1' + ph.replace(/\D/g, '')} className="inline-block py-0.5 text-sm text-ink-soft hover:text-blue-deep">${ph}</a>`}</div>${ph !== null && html`<a href="#book" onClick=${() => book({ spa: n })} aria-label=${'Book at ' + n} className="inline-flex min-h-[44px] items-center rounded-full bg-blue px-5 text-sm font-semibold transition-colors hover:bg-ink hover:text-white">Book</a>`}</li>`)}</ul>
+    ${list.length === 0 && html`<p className="border-t border-line py-6">No spa there yet. <a href="#mobile" className="font-semibold text-blue-deep underline underline-offset-4">Mobile IV can come to you.</a></p>`}
+  </${Wrap}>
+  <div className="relative mt-12"><div ref=${rail} tabIndex="0" role="region" aria-label="Photos of our spas" className="bar-none flex snap-x gap-4 overflow-x-auto px-[5%]">${d.gallery.map(([f, n]) => html`<figure key=${f} className="shrink-0 snap-center"><img src=${A('img/' + f + '.webp')} alt=${'Hydrate IV Bar, ' + n} loading="lazy" className="h-[260px] w-auto rounded-[24px] object-cover lg:h-[340px]" /><figcaption className="mt-2.5 text-sm font-medium">${n}</figcaption></figure>`)}</div>
+    <div className="mx-auto mt-3 flex w-[90%] max-w-[1440px] justify-end gap-2">${[['left', -1, 'Previous photos'], ['right', 1, 'More photos']].map(([i, k, l]) => html`<button key=${i} onClick=${() => move(k)} aria-label=${l} className="grid h-12 w-12 place-items-center rounded-full bg-blue-mist transition-colors hover:bg-ink hover:text-white"><${Icon} n=${i} /></button>`)}</div></div>
+  </section>`;
+};
+
+/* =============================== Mobile IV ============================== */
+const MobileIV = ({ d, book }) => html`
+  <section id=${d.id} className="bg-white py-16 lg:py-24"><${Wrap}><div className="on-blue grid overflow-hidden rounded-[28px] bg-blue-pale lg:grid-cols-[1.35fr_1fr]">
+    <div className="p-7 sm:p-10 lg:p-14"><h2 className="text-h2">${d.title}</h2><p className="mt-4 max-w-[52ch] text-lead">${d.body}</p><ul className="mt-7 grid gap-x-8 sm:grid-cols-2">${d.events.map((e) => html`<li key=${e} className="border-t border-ink/20 py-3 font-semibold">${e}</li>`)}</ul><${Btn} v="ink" c="mt-6" href="#book" onClick=${() => book({ service: 'Mobile IV or event' })}>Plan a visit</${Btn}></div>
+    <div className="relative min-h-[340px]"><img src=${d.image.src} alt=${d.image.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" /></div>
+  </div></${Wrap}></section>`;
+
+/* ================================ Awards ================================ */
+const Awards = ({ d }) => html`<section className="bg-white pb-16 lg:pb-20"><${Wrap}><h2 className="text-h3">${d.title}</h2><ul className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-6">${d.items.map(([f, n]) => html`<li key=${f}><img src=${A('awards/' + f + '.webp')} alt=${n} loading="lazy" className="h-[84px] w-auto max-w-[170px] object-contain lg:h-[104px]" /></li>`)}</ul></${Wrap}></section>`;
+
+/* ================================ Booking =============================== */
+const inp = 'mt-1.5 block h-[50px] w-full rounded-2xl border border-ink/40 bg-white px-4 font-normal text-ink';
+const Booking = ({ d, bk, book }) => {
+  const [sent, setSent] = useState(false); const loc = CMS.page.sections.find((s) => s.id === 'locations').states; const drips = CMS.page.sections.find((s) => s.id === 'menu').drips.map((x) => x.name); const offer = CMS.global.offer.service;
+  return html`
+  <section id=${d.id} className="on-blue relative bg-blue"><div aria-hidden="true" className="absolute inset-x-0 -top-[33px] h-[34px] overflow-hidden lg:-top-[53px] lg:h-[54px]"><${Wave} fill="#6AADE5" c="top-0" /></div>
+    <${Wrap} c="grid gap-8 pb-14 pt-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:pb-16 lg:pt-10"><div><h2 className="text-h2">${d.title}</h2><p className="mt-3 max-w-[34ch] text-lead font-medium">${d.body}</p></div>
+    ${sent ? html`<div role="status" className="flex min-h-[220px] items-center gap-5"><span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink text-white"><${Icon} n="check" c="h-7 w-7" /></span><div><p className="text-h3">Request received</p><p className="mt-1 font-medium">${bk.spa ? bk.spa + ' will' : 'Your spa will'} be in touch to confirm the time.</p></div></div>` : html`
+    <form onSubmit=${(e) => { e.preventDefault(); setSent(true); }} className="grid gap-4 sm:grid-cols-6">
+      <label className="font-semibold sm:col-span-3">Spa<select required name="spa" value=${bk.spa} onChange=${(e) => book({ spa: e.target.value })} className=${inp}><option value="" disabled>Choose a spa</option>${loc.map(([s, l]) => { const o = l.filter((x) => x[1] !== null); return o.length ? html`<optgroup key=${s} label=${s}>${o.map(([n]) => html`<option key=${n}>${n}</option>`)}</optgroup>` : null; })}</select></label>
+      <label className="font-semibold sm:col-span-3">Service<select required name="service" value=${bk.service} onChange=${(e) => book({ service: e.target.value })} className=${inp}><option value="" disabled>Choose a service</option>${[offer, ...drips, ...d.services].map((s) => html`<option key=${s}>${s}</option>`)}</select></label>
+      <label className="font-semibold sm:col-span-2">Name<input required name="name" autoComplete="name" className=${inp} /></label><label className="font-semibold sm:col-span-2">Phone<input required type="tel" name="phone" autoComplete="tel" className=${inp} /></label><label className="font-semibold sm:col-span-2">Email<input required type="email" name="email" autoComplete="email" className=${inp} /></label>
+      <button className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-ink px-8 font-semibold text-white transition-colors hover:bg-white hover:text-ink sm:col-span-6 sm:justify-self-start">Request appointment<${Icon} n="arrow" c="h-4 w-4" /></button>
+    </form>`}</${Wrap}></section>`;
+};
+
+/* ================================ Footer ================================ */
+const Footer = ({ g }) => html`
+  <footer className="bg-ink pb-6 pt-12 text-white"><${Wrap}>
+    <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.1fr_.8fr_.9fr_1.6fr]"><div className="col-span-2 lg:col-span-1"><img src=${A('logo-white.webp')} alt=${g.logo.alt} width="491" height="205" className="h-[76px] w-auto" /></div>
+      ${g.footer.map((c) => html`<div key=${c.title}><p className="text-h4">${c.title}</p><ul className="mt-2">${c.links.map(([l, h]) => html`<li key=${l}><a href=${h} className="inline-block py-1.5 text-[.95rem] text-white/85 hover:text-blue">${l}</a></li>`)}</ul></div>`)}
+      <div className="col-span-2 space-y-3 text-sm text-white/75 lg:col-span-1">${g.legal.map((p, k) => html`<p key=${k}>${p}</p>`)}</div></div>
+    <div className="mt-9 flex flex-col justify-between gap-2 border-t border-white/20 pt-5 text-sm text-white/75 sm:flex-row"><p>© ${new Date().getFullYear()} Hydrate IV Bar®. All rights reserved.</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-semibold text-white hover:text-blue">VOCSO</a></p></div>
+  </${Wrap}></footer>`;
+
+/* ================================= App ================================== */
+const REGISTRY = { 'sections.hero': Hero, 'sections.menu': Menu, 'sections.injections': Injections, 'sections.advanced': Advanced, 'sections.care': Care, 'sections.membership': Membership, 'sections.locations': Locations, 'sections.mobile': MobileIV, 'sections.awards': Awards, 'sections.booking': Booking };
+const App = () => {
+  const [bk, setBk] = useState({ spa: '', service: '' }); const book = (x) => setBk((b) => ({ ...b, ...x }));
+  return html`<${MotionConfig} reducedMotion="user">
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3">Skip to content</a>
+    <${Header} g=${CMS.global} book=${book} />
+    <main id="main">${CMS.page.sections.map((s, i) => { const C = REGISTRY[s.__component]; return C ? html`<${C} key=${i} d=${s} bk=${bk} book=${book} />` : null; })}</main>
+    <${Footer} g=${CMS.global} />
+  </${MotionConfig}>`;
+};
+createRoot(document.getElementById('root')).render(html`<${App} />`);
+requestAnimationFrame(() => document.getElementById('boot')?.remove());
+</script>
+</body>
+</html>
