@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hand &amp; Stone | Massage, Facials and Hair Removal</title>
+<meta name="description" content="Personalized massages, facials, toning, injectables and hair removal at 600+ Hand &amp; Stone spas. Find a spa near you and book." />
+<link rel="icon" href="assets/mark.svg" />
+<link rel="preload" as="image" href="assets/img/v-massage.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,200..400&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { future: { hoverOnlyWhenSupported: true }, theme: { extend: {
+    colors: { deep: '#0C2933', teal: '#123D4C', mid: '#406B7A', hazy: '#537F8F', sky: '#E0F5FC', mist: '#F0F7F7', gold: '#D6A24C', line: '#C3DAE2' },
+    fontFamily: { sans: ['Hanken Grotesk', 'Helvetica Neue', 'sans-serif'], serif: ['Newsreader', 'Georgia', 'serif'] },
+    fontSize: {
+      hero: ['clamp(2.75rem, 6.3vw, 6.4rem)', { lineHeight: '.98', letterSpacing: '-.035em', fontWeight: '300' }],
+      h2: ['clamp(2.6rem, 5vw, 4.6rem)', { lineHeight: '1.04', letterSpacing: '-.03em', fontWeight: '300' }],
+      h2sm: ['clamp(1.65rem, 2.7vw, 2.6rem)', { lineHeight: '1.16', letterSpacing: '-.025em', fontWeight: '300' }],
+      number: ['clamp(5rem, 9vw, 8.5rem)', { lineHeight: '.85', letterSpacing: '-.05em', fontWeight: '300' }],
+      cross: ['clamp(3.1rem, 8vw, 8.4rem)', { lineHeight: '1.02', letterSpacing: '-.045em', fontWeight: '300' }],
+      service: ['clamp(1.2rem, 1.9vw, 1.75rem)', { lineHeight: '1.2', letterSpacing: '-.02em', fontWeight: '400' }],
+      sentence: ['clamp(2.15rem, 5vw, 4.9rem)', { lineHeight: '1.22', letterSpacing: '-.03em', fontWeight: '300' }],
+      panel: ['clamp(1.9rem, 3.3vw, 3.2rem)', { lineHeight: '1.25', letterSpacing: '-.02em', fontWeight: '300' }],
+      h3: ['1.9rem', { lineHeight: '1.25', letterSpacing: '-.02em' }], big: ['clamp(1.2rem, 1.6vw, 1.5rem)', { lineHeight: '1.42' }],
+      lead: ['1.1875rem', { lineHeight: '1.5' }], body: ['1.0625rem', { lineHeight: '1.55' }], sm: ['.95rem', { lineHeight: '1.45' }],
+    },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 0px; } html, body { overflow-x: clip; }
+  body { font-family: 'Hanken Grotesk', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, .serif { font-family: Newsreader, Georgia, serif; font-optical-sizing: auto; font-variant-numeric: lining-nums; } p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #123D4C; outline-offset: 3px; } .on-dark :focus-visible { outline-color: #E0F5FC; }
+  ::selection { background: #123D4C; color: #fff; }
+  .scroller { scrollbar-width: thin; scrollbar-color: #537F8F transparent; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #0C2933; z-index: 99; }
+  /* hero film frame: one set of numbers drives the film and the white copy of the headline */
+  .hero { --l: 22vw; --r: 0px; --t: 84px; --b: 196px; --rad: 28px 0 0 28px; }
+  .hero-film { left: var(--l); right: var(--r); top: var(--t); bottom: var(--b); border-radius: var(--rad); }
+  .hero-clip { clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad)); }
+  .hero-pause { right: 20px; bottom: calc(var(--b) + 16px); }
+  @media (min-width: 1024px) {
+    .hero { --w: min(46vw, calc((max(100svh, 620px) - 88px) * .8)); --l: calc((100% - var(--w)) / 2); --r: var(--l); --t: 88px; --b: 0px; --rad: 28px 28px 0 0; }
+    .hero-pause { right: calc(var(--r) + 20px); bottom: 24px; }
+  }
+  @keyframes herobar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  .hero-bar { animation: herobar 10s linear both; }
+  @media (prefers-reduced-motion: reduce) { .hero-bar { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@18.3.1",
+  "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+  "react-dom": "https://esm.sh/react-dom@18.3.1",
+  "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+  "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react,react-dom",
+  "htm": "https://esm.sh/htm@3.1.1"
+} }
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hand & Stone","legalName":"Hand and Stone Franchise LLC","url":"https://handandstone.com/","sameAs":["https://www.instagram.com/handandstoneusa/","https://www.facebook.com/handandstoneusa/","https://www.linkedin.com/company/hand-and-stone-massage-and-facial-spa","https://www.youtube.com/user/handandstone","https://www.tiktok.com/@handandstoneusa"]}</script>
+</head>
+<body class="bg-white text-deep text-body">
+<div id="boot"><img src="assets/logo-sky.svg" alt="" width="220" /></div>
+<div id="root"></div>
+
+<script type="module">
+import React, { useState, useEffect, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { motion, AnimatePresence, MotionConfig, useMotionValue, useSpring, useTransform, useScroll, useMotionValueEvent, useReducedMotion, useMotionTemplate } from 'framer-motion';
+import htm from 'htm';
+const html = htm.bind(React.createElement);
+const IMG = (n) => 'assets/img/' + n + '.webp';
+
+/* ================================= CMS ==================================
+   Shaped like a Strapi response: global + page.sections (dynamic zone).    */
+const SITE = 'https://handandstone.com/';
+const CMS = {
+  global: {
+    brand: 'Hand & Stone',
+    nav: [['Treatments', '#favorites'], ['Membership', '#membership'], ['Our experts', '#experts'], ['Gift cards', '#gifts']],
+    footer: {
+      columns: [
+        [{ title: 'Massages', href: SITE + 'massage/', links: [['Classic Massage', SITE + 'massage/classic-massage/'], ['Hot Stone Massage', SITE + 'massage/hot-stone-massage/'], ['Himalayan Salt Stone Massage', SITE + 'massage/himalayan-salt-massage/'], ['Deep Tissue Massage', SITE + 'massage/deep-tissue-massage/'], ['Prenatal Massage', SITE + 'massage/prenatal-massage/'], ['Oncology Massage', SITE + 'massage/oncology-massage/']] },
+          { title: 'Toning', href: SITE + 'body-toning/', links: [['Tone by Neveskin', SITE + 'body-toning/tone-by-neveskin/']] }],
+        [{ title: 'Facials', href: SITE + 'facials/', links: [['Classic Facial', SITE + 'facials/classic-facial/'], ['GLP-1 Sculpting Facial', SITE + 'facials/4D-lifting-sculpting-facial/'], ['Hydrating Facial', SITE + 'facials/hydrating-facials/'], ['Soothing Facial', SITE + 'facials/relaxation-facials/'], ['Anti-Aging Facial', SITE + 'facials/anti-aging-facials/'], ['Brightening Facial', SITE + 'facials/brightening-facials/'], ['Clarifying Facial', SITE + 'facials/clarifying-facials/'], ['DiamondGlow Facial', SITE + 'facials/diamondglow-facial/'], ['Peel Facial', SITE + 'facials/peel-facial/'], ['Back Treatment', SITE + 'facials/back-treatment/']] }],
+        [{ title: 'Injectables', href: SITE + 'injectables/', links: [['Facial Filler', SITE + 'injectables/facial-filler/'], ['Lip Filler', SITE + 'injectables/lip-filler/'], ['Lip Flip', SITE + 'injectables/lip-flip/'], ['Wrinkle Relaxer', SITE + 'injectables/wrinkle-relaxer/']] },
+          { title: 'Hair Removal', href: SITE + 'hair-removal/', links: [['Face', SITE + 'hair-removal/face/'], ['Eyebrow', SITE + 'hair-removal/eyebrow/'], ['Bikini', SITE + 'hair-removal/bikini/'], ['Back', SITE + 'hair-removal/back/']] }],
+        [{ title: 'About us', href: SITE + 'our-story/', links: [['Our Story', SITE + 'our-story/'], ['Memberships', SITE + 'memberships/'], ['Gift Cards', SITE + 'giftcards/'], ['News & Blog', SITE + 'touchpoints/'], ['Health & Safety', SITE + 'health-safety/'], ['Join the Team', 'https://handandstonecareers.com/'], ['Own a Franchise', SITE + 'franchise/?SRC=consumer'], ['Hand & Stone Canada', 'https://handandstone.ca/'], ['Contact Us', 'https://handandstonefeedback.smg.com/?AspxAutoDetectCookieSupport=1']] }],
+      ],
+      spasTitle: 'Massage and facial spas near you', spasAll: SITE + 'locations/', open: 'CA',
+      /* spa pages whose address can't be worked out from the spa's name */
+      slugs: {"AZ":{"Avondale":"phoenix-avondale","Glendale":"glendale-phoenix","Scottsdale (101/Raintree)":"scottsdale"},"AR":{"Fayetteville":"fayetteville-2"},"CA":{"Brentwood":"brentwood-2","Dublin":"dublin-2","Riverside":"riverside-magnolia"},"CO":{"Arapahoe Crossings":"aurora-south"},"DE":{"Middletown":"middletown-2"},"FL":{"Apopka":"apopka-hunt-club-corners","Bloomingdale Square":"bloomingdale","Jacksonville St. Johns Town Center":"jacksonville-st-johns-tc","Naples":"naples-mercato","Rockledge - Viera":"rockledge-viera-2","Saint Johns":"saint-johns-durbin-park","University Park Bradenton":"university-park","W. Palm Beach":"w-palm-beach-shoppes-at-ibis"},"GA":{"Chamblee Brookhaven":"chamblee"},"HI":{"Honolulu":"honolulu-waikiki-ward-village"},"IL":{"Mount Prospect":"mt-prospect","Naperville":"naperville-75th-street"},"KS":{"Wichita":"wichita-west"},"KY":{"Lexington - Fritz Farm":"lexington"},"MA":{"Bedford":"bedford-2"},"MI":{"Canton":"canton-2","Clinton Twp":"clinton-township","Plymouth":"plymouth-2"},"NJ":{"Cherry Hill (Route 70)":"cherry-hill","Egg Harbor":"egg-harbor-township"},"NY":{"Monroe":"monroe-2","Staten Island Bricktown":"staten-island-bricktown-commons"},"NC":{"Cary Waverly Place":"cary-waverly","Greenville":"greenville-2","Raleigh Leesville Road":"raleigh-leesville","Wesley Chapel - Weddington Rd":"wesley-chapel-weddington-road"},"OH":{"Cincinnati Oakley":"cincinnati-oakley-station","New Albany":"columbus-new-albany","Solon Square":"solon"},"OR":{"Beaverton Cedar Hills":"beaverton"},"PA":{"Allentown Hamilton Crossings":"allentown","North Fayette":"pittsburgh-north-fayette","South Philadelphia-Quartermaster":"philadelphia-quartermaster","Wayne":"wayne-2"},"SC":{"Lexington":"lexington-2"},"TN":{"Smyrna":"tn-smyrna"},"TX":{"Arbor Trails - South Austin":"austin-south","Avery Ranch":"austin-avery-ranch","Dallas Lake Highlands/Medallion":"dallas-ne-lake-highlands","Euless - Glade Parks":"euless","Great Hills":"austin-great-hills","Richmond":"richmond-aliana","Vintage Marketplace":"houston-vintage-marketplace","Webster":"webster-clear-lake"},"VA":{"Falls Church Seven Corners":"falls-church","Woodbridge":"woodbridge-2"},"WA":{"Camas - East Vancouver":"camas","Vancouver-Hazel Dell":"vancouver"},"WI":{"Wauwatosa":"wauwatosa-one-mayfair"}},
+      social: [['Instagram', 'https://www.instagram.com/handandstoneusa/?hl=en', 'ig'], ['Facebook', 'https://www.facebook.com/handandstoneusa/', 'fb'], ['LinkedIn', 'https://www.linkedin.com/company/hand-and-stone-massage-and-facial-spa', 'li'], ['YouTube', 'https://www.youtube.com/user/handandstone', 'yt'], ['TikTok', 'https://www.tiktok.com/@handandstoneusa', 'tt']],
+      legal: [['Privacy Policy', SITE + 'legal/privacy-policy/'], ['Cookie Policy', SITE + 'legal/cookie-policy/'], ['Terms & Conditions', SITE + 'legal/membership-terms-and-conditions/'], ['Gift Card Terms', SITE + 'legal/gift-terms-and-conditions/'], ['Reward Points Terms', SITE + 'legal/rewards-terms-and-conditions/'], ['Customer Bill of Rights', SITE + 'legal/customer-bill-of-rights/'], ['Non-Discrimination Policy', SITE + 'legal/non-discrimination-policy/'], ['California Residents', SITE + 'legal/california-residents/']],
+      note: 'Each spa is independently owned and operated. Rates and services vary by location. Introductory offers are for first visits only and do not apply to gift cards. Some treatments are not suitable during pregnancy or with certain medical conditions, and guests under 18 need a parent or guardian.',
+    },
+  },
+  page: { sections: [
+    {
+      __component: 'sections.hero', id: 'top', lines: ['Time to relax', 'and renew'], body: 'Massage, facials and more, tailored to you.', cta: 'Book your visit',
+      services: [['massage', 'Massages'], ['facials', 'Facials'], ['toning', 'Toning'], ['inject', 'Injectables'], ['hair', 'Hair Removal']],
+    },
+    {
+      __component: 'sections.intro', id: 'intro',
+      /* a plain string is text, an object is a photo set inside the line */
+      parts: ['Personalized care,', { image: IMG('g-facial'), focus: '60% 50%' }, 'premium products and expert hands', { image: IMG('g-massage'), focus: '68% 50%' }, 'come together to quiet the mind, nourish the skin', { image: IMG('f-hydra'), focus: '50% 50%' }, 'and awaken your natural glow.'],
+    },
+    {
+      __component: 'sections.gallery', id: 'favorites', title: 'A few to start with', body: 'Every one is tailored to you.',
+      items: [
+        { name: 'Hot Stone Massage', text: 'Smooth, heated stones melt away tension and soothe sore muscles.', image: IMG('g-hot'), size: 'tall' },
+        { name: 'DiamondGlow Facial', text: 'A precision wand exfoliates while infusing targeted serums.', image: IMG('g-dia'), size: 'low' },
+        { name: 'Classic Facial', text: 'Five steps to cleanse, exfoliate and bring back your glow.', image: IMG('g-facial'), size: 'wide' },
+        { name: 'Himalayan Salt Stone Massage', text: 'The grounding pressure of warm salt stones calms your mind.', image: IMG('g-salt'), size: 'tall' },
+        { name: 'Tone by Neveskin', text: 'Thermal technology to firm arms, thighs, abdomen or neck.', image: IMG('g-tone'), size: 'wide' },
+      ],
+    },
+    {
+      __component: 'sections.booking', id: 'book', note: 'Services may vary by spa.',
+      names: { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' },
+      spas: {
+        AL: ["Athens","Gulf Shores","Huntsville","Madison","Mobile","Spanish Fort","Vestavia Hills"],
+        AZ: ["Ahwatukee","Anthem","Avondale","Chandler","Gilbert","Glendale","Goodyear","Mesa","North Scottsdale","Paradise Valley","Peoria - Lake Pleasant","Peoria Arrowhead","Phoenix Camelback","Phoenix Desert Ridge","Queen Creek","Scottsdale (101/Raintree)","Scottsdale Old Town","Surprise"],
+        AR: ["Bentonville","Fayetteville"],
+        CA: ["Alameda","Brea","Brentwood","Cerritos","Chino Hills","Clovis","Corona","Costa Mesa","Culver City","Danville","Dublin","Fresno Riverpark","Huntington Beach","Laguna Beach","Lake Forest","Pleasanton","Porter Ranch","Rancho Cucamonga","Rancho Santa Margarita","Riverside","Sacramento-The UV","San Diego-Scripps Ranch","San Marcos","Temecula","Thousand Oaks","Tustin","Visalia","Wildomar"],
+        CO: ["Arapahoe Crossings","Arvada","Aurora Southlands","Boulder","Castle Rock","Colorado Springs - Univ. Village","Colorado Springs North","Colorado Springs-South","Denver - Northfield","Denver Cherry Creek","Denver Downtown-LoDo","Denver South","Englewood","Fort Collins","Highlands Ranch","Lakewood Colorado Mills","Lakewood-Belmar","Littleton","North Westminster","Parker","Westminster"],
+        CT: ["Brookfield","Cheshire","Norwalk","Orange","Stamford"],
+        DE: ["Bear","Middletown","Newark","North Wilmington Brandywine","Wilmington Kirkwood Highway"],
+        FL: ["Apopka","Bloomingdale Square","Boca Raton - Del Mar","Boca Raton-East","Boynton Beach","Brandon","Cape Coral","Carrollwood","Clearwater","Clermont Landing","Coral Springs","Davenport","Davie","Daytona Beach","Deland","Delray Beach","Destin","Doral","Downtown Miami","Estero Corkscrew Village","Fleming Island","Fort Lauderdale - N Federal Hwy","Fort Lauderdale-17th St Causeway","Fort Myers","Gainesville","Gibsonton - Riverview","Hollywood","Jacksonville Atlantic","Jacksonville Beach","Jacksonville Mandarin","Jacksonville St. Johns Town Center","Jacksonville-Northpoint Village","Jupiter","Kendall","Kissimmee","Lake Mary","Lake Mary East","Lakeland","Longwood","Melbourne","Miami - West Kendall","Miami Lakes","Middleton","Mount Dora","Naples","Naples - Founders Square","New Smyrna Beach","North Miami Beach","Ocala","Orlando Downtown","Orlando Dr. Phillips","Orlando Waterford Lakes","Orlando of Lake Nona","Oviedo","Palm Beach Gardens","Palm City","Palm Coast","Palm Coast - Parkway","Palm Harbor Boot Ranch","Palmetto Bay","Panama City Beach","Pembroke Pines","Poinciana","Port Orange","Port St. Lucie","Port St. Lucie-East Port","Punta Gorda","Rockledge - Viera","Saint Johns","Sarasota","Seminole","South Miami","South Naples","Spring Hill","St Petersburg","St. Augustine","Sunrise-Sawgrass","Tallahassee","Tampa - Citrus Park","Tampa South Tampa","Temple Terrace","The Villages - Sarasota Plaza","The Villages - Southern Trace","Trinity","University Park Bradenton","Vero Beach","W. Palm Beach","Wellington","Wesley Chapel","West Melbourne","Weston","Windermere","Winter Garden-Colonial","Winter Garden-Horizon West","Winter Haven","Winter Park Village","Winter Springs"],
+        GA: ["Alpharetta","Alpharetta - Milton","Atlanta Sandy Springs","Canton","Cartersville","Chamblee Brookhaven","Cumming","Dallas","Decatur","Grayson","Johns Creek","Kennesaw","Lost Mountain","Marietta","McDonough","Peachtree City","Rome","Sandy Springs - Abernathy Square","Smyrna","Stonecrest","Sugar Hill"],
+        HI: ["Honolulu"],
+        ID: ["Meridian"],
+        IL: ["Algonquin","Burr Ridge","Carol Stream","Chicago Lakeview","Chicago South Loop","Crystal Lake","Elmhurst","Elmwood Park","Geneva","Hoffman Estates","Kildeer","Lockport","Lombard","Mount Prospect","Naperville","Naperville 95th Street","Northbrook","Orland Park","Oswego","Park Ridge","Plainfield","Shorewood","South Elgin","Wheaton"],
+        IN: ["Avon","Carmel","Greenwood","Indianapolis Keystone Crossing","Noblesville","Zionsville-West Carmel"],
+        KS: ["Leawood","Wichita"],
+        KY: ["Crescent Springs","Lexington - Fritz Farm"],
+        LA: ["Denham Springs"],
+        MD: ["Annapolis Harbour Center","Bowie","Brandywine","California","Clarksville","Dobbin Shopping Center","Frederick","Gaithersburg","Olney","Owings Mills","Prince Frederick","Rockville","Severna Park Plaza","Timonium"],
+        MA: ["Bedford","Hudson","Stoneham","Weymouth"],
+        MI: ["Ann Arbor","Ann Arbor - North","Battle Creek","Bloomfield Twp","Brighton","Canton","Chesterfield Township","Clarkston","Clinton Twp","Commerce","Dearborn","Farmington Hills","Ferndale","Grand Blanc","Grand Rapids","Lake Orion","Northville","Novi","Plymouth","Rochester Hills","Rochester Hills - Great Oaks","Saginaw","Shelby Township","St. Clair Shores","Sterling Heights","Troy","Washington Township","Waterford","Woodhaven"],
+        MN: ["Chanhassen","Coon Rapids","Maple Grove","Plymouth","St Louis Park"],
+        MO: ["Liberty"],
+        NE: ["Omaha One Pacific Place","Omaha-Maple"],
+        NV: ["Henderson","Las Vegas Silverado Ranch","Las Vegas Summerlin"],
+        NH: ["Bedford","Portsmouth"],
+        NJ: ["Aberdeen","Allendale","Bayonne","Bedminster","Bordentown","Brick Plaza","Bridgewater","Chatham","Cherry Hill (Route 70)","Cherry Hill Haddonfield Road","Clark","Clifton","Delran","Denville","Deptford","East Brunswick","East Windsor","Edgewater","Egg Harbor","Emerson","Flanders Mt. Olive Twp.","Flemington","Franklin Lakes","Glassboro","Hackensack","Hainesport","Hamilton","Hillsborough","Hoboken","Holmdel","Howell","Kearny","Lacey Township","Livingston","Manahawkin","Manalapan","Marlton","Mays Landing","Medford","Middletown","Millstone Jackson","Millville","Montclair","Montgomery","Morristown","Mullica Hill","North Brunswick","Ocean Township","Old Bridge","Pompton Lakes","Princeton","Somers Point","Spring Lake Heights","Toms River","Turnersville","Voorhees","Watchung","Wayne","West Long Branch","Woodbridge"],
+        NY: ["Albany","Babylon","Bay Shore","Bellmore","Brooklyn-Williamsburg","Carle Place","Commack","Holbrook-SunVet","Huntington","Jericho","Levittown","Mamaroneck","Melville","Monroe","New City","Port Washington","Poughkeepsie","Rockville Centre","Smithtown","Staten Island Bricktown","Stony Brook"],
+        NC: ["Apex","Asheville","Asheville North","Burlington","Cary Preston","Cary Waverly Place","Chapel Hill Meadowmont","Charlotte Ballantyne","Charlotte Rivergate","Charlotte SouthPark","Charlotte Waverly","Clemmons","Concord","Durham","Fayetteville","Fuquay-Varina","Garner","Greensboro","Greenville","High Point","Huntersville","Matthews","Monroe","Mooresville","New Bern","Raleigh","Raleigh Leesville Road","Raleigh Village District","Selma","Southern Pines","Wake Forest","Wesley Chapel - Weddington Rd","Wilmington Mayfaire","Winston-Salem"],
+        OH: ["Beachwood","Canton-Jackson Township","Centerville","Cincinnati Eastgate","Cincinnati Mason","Cincinnati Oakley","Cincinnati-Kenwood","Columbus Polaris","Dayton","Dublin","Fairlawn","Gahanna","Hilliard","Macedonia","New Albany","Parma","Perrysburg","Reynoldsburg","Rocky River","Solon Square","Strongsville","Toledo","Upper Arlington","West Chester","Westlake"],
+        OK: ["Tulsa - Tulsa Hills"],
+        OR: ["Beaverton Cedar Hills","Beaverton Progress Ridge","Happy Valley","Hillsboro","Lake Oswego","Portland NE","Portland NW","Sherwood"],
+        PA: ["Allentown Hamilton Crossings","Bala Cynwyd","Bethlehem","Blue Bell","BrookHaven","Broomall","Bryn Mawr Haverford","Camp Hill","Center Valley","Conshohocken","Cranberry","Dickson City","Easton","Exton","Feasterville","Flourtown","Glen Mills","Harleysville","Harrisburg","Huntingdon Valley","Kennett Square","King of Prussia","Lancaster","Langhorne","Malvern","McMurray","Montgomeryville","Newtown","Newtown Square Edgemont","North Fayette","Philadelphia Center City","Philadelphia Logan Square","Philadelphia Northeast","Philadelphia-Cottman Avenue","Philadelphia-Riverview Plaza","Phoenixville/Oaks","Pittsburgh Downtown","Pittsburgh East Liberty","Pottstown","Quakertown","Royersford Collegeville","South Philadelphia-Quartermaster","Stroudsburg","Upper St. Clair","Warrington","Wayne","Wexford","Wilkes-Barre","Willow Grove","Wyomissing"],
+        SC: ["Charleston - West Ashley","Columbia","Columbia Harbison","Fort Mill","Greenville","Greer","Indian Land","Lexington","Mount Pleasant","Murrells Inlet","Myrtle Beach - Carolina Forest","North Myrtle Beach","Summerville"],
+        TN: ["Brentwood","Franklin Cool Springs","Germantown","Knoxville","Murfreesboro","Nolensville","Smyrna"],
+        TX: ["Allen","Anna","Arbor Trails - South Austin","Arlington North","Arlington South","Avery Ranch","Bee Cave","Burleson","Cedar Hill","Conroe","Coppell","Cypress","Dallas Addison","Dallas Arboretum Village","Dallas Lake Highlands/Medallion","Dallas West Village","El Paso - Sunland","Euless - Glade Parks","Flower Mound","Forney","Fort Worth - North","Fort Worth Cultural District","Fort Worth Overton Park Plaza","Fort Worth Presidio","Frisco","Ft Worth Village at Camp Bowie","Fulshear","Georgetown","Great Hills","Houston - San Felipe","Houston Heights","Houston Memorial","Houston Oak Forest","Houston Rice Village","Houston Summerwood","Hutto-Pflugerville","Irving - Las Colinas","Katy","Kingwood","Leander","Mansfield","McKinney-Frisco","Missouri City-Sienna Village","Murphy","North Richland Hills","Northlake","Pearland-West","Plano","Prosper","Richmond","Rockwall","Rosenberg","Round Rock","San Antonio - The Quarry","San Antonio Alamo Ranch","San Antonio Stone Oak","San Antonio The Vineyard","Southlake","Spring","Sugar Land - First Colony","Sugar Land Riverstone","Temple","The Woodlands Black Forest","The Woodlands Creekside","Tyler","Vintage Marketplace","Waco","Weatherford","Webster"],
+        UT: ["Bountiful","Draper","Lehi","Midvale","Millcreek","Orem","Pleasant Grove","Pleasant View","South Jordan","South Ogden"],
+        VA: ["Alexandria Kingstowne","Chantilly","Charlottesville","Chesapeake","Chester","Chesterfield","Fairfax","Falls Church Seven Corners","Fredericksburg","Fredericksburg - Central Park","Glen Allen","Haymarket","Manassas","Mechanicsville","Midlothian","Reston","Richmond Carytown","Richmond West End","Short Pump","Sterling","Virginia Beach Landstown","Virginia Beach-Town Center","Williamsburg","Winchester","Woodbridge"],
+        WA: ["Bellevue","Camas - East Vancouver","Kent","Lacey","Mill Creek","Puyallup","Redmond","Tukwila","University Place","Vancouver-Hazel Dell","West Seattle"],
+        WI: ["Greenfield","Menomonee Falls","Oak Creek","Waukesha-Fox River","Wauwatosa"],
+      },
+    },
+    {
+      __component: 'sections.membership', id: 'membership', title: 'Make it a ritual', body: 'A one-hour massage or facial every month, at a member rate, at any of 600+ spas.',
+      cta: 'Join and get a free Classic Facial', note: 'New Year offer at participating spas.', terms: SITE + 'legal/gift-terms-and-conditions/',
+    },
+    {
+      __component: 'sections.perks', id: 'perks', title: 'What members get',
+      guest: { title: 'Bring a guest. They get member pricing too.', image: IMG('smile') },
+      retail: ['10%', 'off retail'], spas: ['600+', 'spas where your membership works'], points: 'Points for every dollar, toward free upgrades and services',
+    },
+    {
+      __component: 'sections.experts', id: 'experts', title: 'Licensed. Trusted. Exceptional.', image: { src: IMG('expert'), alt: 'A Hand & Stone massage therapist at work' },
+      people: [
+        ['Brooke L.', 'I am always giving my clients the best of both worlds—naps and glowing skin!'],
+        ['Ally V.', 'My goal for my clients is for everyone to feel comfortable in their own skin.'],
+        ['Aileen R.', 'My goal is to guide clients to reach their skincare goals to help them feel confident in themselves while also focusing on relaxation and self-care.'],
+        ['Veronyka C.', 'I pride myself on customized skincare regimens that cater to individual needs so that meaningful connections can build relationships to boost confidence and knowledge.'],
+      ],
+    },
+    { __component: 'sections.gifts', id: 'gifts', title: 'Give the gift of feeling good', href: SITE + 'giftcards/' },
+    {
+      __component: 'sections.journal', id: 'journal', title: 'Good to know', href: SITE + 'touchpoints/',
+      posts: [
+        ['Himalayan Salt Stone vs Hot Stone Massage: Which is Right for You?', 'Massage', IMG('g-salt')],
+        ['Extend the Glow: How to Care for Your Skin After a Facial', 'Facials', IMG('f-classic')],
+        ['Discover the Revolutionary Benefits of Neveskin™', 'Toning', IMG('g-tone')],
+      ],
+    },
+  ] },
+};
+const SERVICES = CMS.page.sections[0].services;
+
+/* =============================== Primitives ============================= */
+const ease = [0.16, 1, 0.3, 1];
+const PATHS = { arrow: 'M4 12h16m-6-6 6 6-6 6', back: 'M20 12H4m6 6-6-6 6-6', menu: 'M4 8h16M4 16h16', close: 'M6 6l12 12M18 6 6 18', check: 'M5 12.5l4.5 4.5L19 7.5', pause: 'M9 6v12M15 6v12', play: 'M8 5.5v13l10.5-6.5z' };
+const Icon = ({ n, c = 'h-5 w-5' }) => html`<svg viewBox="0 0 24 24" className=${c} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${PATHS[n]} /></svg>`;
+const useWide = () => { const q = matchMedia('(min-width: 1024px)'); const [w, setW] = useState(q.matches); useEffect(() => { const f = (e) => setW(e.matches); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []); return w; };
+const Words = ({ text, c }) => html`<span aria-label=${text} role="text">${text.split(' ').map((w, i) => html`<span key=${i} aria-hidden="true" className="-mb-[.16em] mr-[.24em] inline-block overflow-hidden pb-[.16em] align-top"><${motion.span} className="inline-block" variants=${{ out: { y: '110%' }, in: { y: 0, transition: { duration: 1, delay: 0.1 + i * 0.07, ease } } }}>${w}</${motion.span}></span>`)}</span>`;
+
+/* ================================ Header ================================
+   Floats over the hero, then turns white as soon as the page moves.              */
+const Header = ({ g }) => { const [open, setOpen] = useState(false), [solid, setSolid] = useState(false); const { scrollY } = useScroll(); useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 8));
+  useEffect(() => { const k = (e) => e.key === 'Escape' && setOpen(false); addEventListener('keydown', k); document.body.style.overflow = open ? 'hidden' : ''; return () => removeEventListener('keydown', k); }, [open]); const light = !open;
+  return html`<header className=${`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${!light ? 'text-white' : solid ? 'bg-white text-teal shadow-[0_1px_0_#C3DAE2]' : 'text-teal'}`}><div className="relative z-10 grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 lg:h-[88px] lg:px-10">
+    <nav aria-label="Main" className="hidden gap-7 xl:flex 2xl:gap-9">${g.nav.map(([l, h]) => html`<a key=${h} href=${h} className="group relative py-3 font-medium">${l}<span className="absolute inset-x-0 bottom-2 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-out group-hover:origin-left group-hover:scale-x-100"></span></a>`)}</nav>
+    <button onClick=${() => setOpen(!open)} aria-expanded=${open} aria-label=${open ? 'Close menu' : 'Open menu'} className="-ml-3 grid h-12 w-12 place-items-center xl:hidden"><${Icon} n=${open ? 'close' : 'menu'} c="h-7 w-7" /></button>
+    <a href="#top" onClick=${() => setOpen(false)} className="py-2"><img src=${light ? 'assets/logo.svg' : 'assets/logo-sky.svg'} alt=${g.brand} width="235" height="31" className="h-auto w-[126px] min-[360px]:w-[142px] sm:w-[190px] lg:w-[235px]" /></a>
+    <a href="#book" onClick=${() => setOpen(false)} className=${`inline-flex min-h-[46px] items-center justify-self-end rounded-full px-6 font-medium transition-colors duration-300 ${light ? 'bg-teal text-white hover:bg-deep' : 'bg-gold text-deep hover:bg-white'}`}>Book</a></div>
+    <${AnimatePresence}>${open && html`<${motion.nav} aria-label="Mobile" initial=${{ clipPath: 'inset(0 0 100% 0)' }} animate=${{ clipPath: 'inset(0 0 0% 0)' }} exit=${{ clipPath: 'inset(0 0 100% 0)' }} transition=${{ duration: 0.55, ease }} className="fixed inset-0 flex flex-col justify-center gap-3 bg-deep px-6 xl:hidden">${g.nav.map(([l, h]) => html`<a key=${h} href=${h} onClick=${() => setOpen(false)} className="serif py-2 text-h2 text-sky">${l}</a>`)}</${motion.nav}>`}</${AnimatePresence}></header>`; };
+
+/* ================================= Hero =================================
+   One film in the middle of the page. The headline runs across it and its
+   letters change colour at the film's edge: a white copy of the same lines
+   is clipped to the film's frame (--l --r --t --b), so both always line up. */
+const Lines = ({ d, a, b }) => html`<div className="absolute inset-x-5 top-[104px] text-cross lg:inset-x-[5vw] lg:top-[calc(88px+11svh)]">${d.lines.map((t, i) => html`<${motion.span} key=${t} style=${{ x: i ? b : a }} className=${`serif block whitespace-nowrap ${i ? 'text-right' : ''}`}><${motion.span} initial=${{ opacity: 0, y: 46 }} animate=${{ opacity: 1, y: 0 }} transition=${{ duration: 1.1, delay: 0.35 + i * 0.14, ease }} className="inline-block">${t}</${motion.span}></${motion.span}>`)}</div>`;
+const Film = ({ k, play, next, intro }) => { const ref = useRef(null); useEffect(() => { const v = ref.current; if (!v) return; if (play) v.play().catch(() => {}); else v.pause(); }, [play]);
+  return html`<${motion.div} initial=${{ clipPath: 'inset(100% 0% 0% 0%)' }} animate=${{ clipPath: 'inset(0% 0% 0% 0%)' }} transition=${{ duration: intro ? 1.3 : 1, ease }} className="absolute inset-0"><${motion.video} ref=${ref} src=${'assets/video/v-' + k + '.mp4'} poster=${IMG('v-' + k)} muted playsInline preload="auto" onEnded=${next} aria-hidden="true" tabIndex="-1" initial=${{ scale: 1.18 }} animate=${{ scale: 1 }} transition=${{ duration: 1.6, ease }} className="h-full w-full object-cover"></${motion.video}></${motion.div}>`; };
+const Hero = ({ d }) => { const still = useReducedMotion(), ref = useRef(null); const [{ at, was, n }, setAt] = useState({ at: 0, was: null, n: 0 }), [play, setPlay] = useState(!still);
+  const go = (i) => setAt((s) => (s.at === i ? s : { at: i, was: s.at, n: s.n + 1 })); const next = () => go((at + 1) % d.services.length);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end start'] }); const zero = useMotionValue(0); const l = useTransform(p, [0, 1], [0, 190]), r = useTransform(p, [0, 1], [0, -190]); const a = still ? zero : l, b = still ? zero : r;
+  return html`<section id=${d.id} ref=${ref} className="hero relative h-[100svh] min-h-[640px] overflow-hidden bg-sky text-teal lg:min-h-[620px]">
+    <h1 className="sr-only">${d.lines.join(' ')}</h1>
+    <div aria-hidden="true"><${Lines} d=${d} a=${a} b=${b} /></div>
+    <div className="hero-film absolute overflow-hidden bg-hazy">${was !== null && html`<img key=${'p' + was} src=${IMG('v-' + d.services[was][0])} alt="" className="absolute inset-0 h-full w-full object-cover" />`}<${Film} key=${n} k=${d.services[at][0]} play=${play} next=${next} intro=${n === 0} /><div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,41,51,.5),rgba(12,41,51,.34)_45%,rgba(12,41,51,0)_72%)]"></div></div>
+    <div aria-hidden="true" className="hero-clip pointer-events-none absolute inset-0 text-white"><${Lines} d=${d} a=${a} b=${b} /></div>
+    <button onClick=${() => setPlay(!play)} aria-label=${play ? 'Pause video' : 'Play video'} className="hero-pause absolute z-10 grid h-11 w-11 place-items-center rounded-full bg-white text-teal transition-colors hover:bg-gold hover:text-deep"><${Icon} n=${play ? 'pause' : 'play'} /></button>
+    <div className="absolute inset-x-5 bottom-6 flex flex-col gap-4 lg:inset-x-[5vw] lg:bottom-12 lg:flex-row lg:items-end lg:justify-between">
+      <ul aria-label="Services" className="order-first flex flex-wrap gap-x-5 lg:order-last lg:block">${d.services.map(([k, t], i) => html`<li key=${k}><button onClick=${() => go(i)} onPointerEnter=${(e) => e.pointerType === 'mouse' && go(i)} aria-pressed=${at === i} className=${`serif relative block min-h-[44px] text-left text-service transition-[color,transform] duration-500 lg:ml-auto lg:min-h-[48px] lg:text-right ${at === i ? 'text-teal' : 'text-mid hover:text-teal'}`}>${t}<span aria-hidden="true" className="absolute inset-x-0 bottom-1.5 h-px overflow-hidden">${at === i && html`<span key=${n} className="hero-bar block h-full w-full origin-left bg-teal" style=${{ animationPlayState: play ? 'running' : 'paused' }}></span>`}</span></button></li>`)}</ul>
+      <div className="flex items-center justify-between gap-4 lg:block"><p className="max-w-[20ch] text-big max-lg:hidden">${d.body}</p><a href="#book" className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-gold px-7 font-medium text-deep transition-colors duration-300 hover:bg-teal hover:text-white max-lg:w-full lg:mt-7">${d.cta}<${Icon} n="arrow" /></a></div>
+    </div></section>`; };
+
+/* ================================ Booking ===============================
+   The form is one sentence. Each blank opens its choices right below.      */
+const DAYS = Array.from({ length: 14 }, (_, i) => { const t = new Date(); t.setDate(t.getDate() + i + 1); return t; });
+const fmt = (t) => t.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const pill = 'inline-flex min-h-[44px] items-center rounded-full border px-5 transition-colors duration-200 ';
+const pillOn = (a) => pill + (a ? 'border-teal bg-teal text-white' : 'border-line text-deep hover:border-teal hover:bg-sky');
+const Booking = ({ d, bk, book }) => { const [at, setAt] = useState('spa'), [st, setSt] = useState(''), [q, setQ] = useState(''), [sent, setSent] = useState(false); const sec = useRef(null);
+  const next = (x) => { const n = { ...bk, ...x }; book(x); setAt(!n.care ? 'care' : !n.spa ? 'spa' : !n.day ? 'day' : 'you'); };
+  useEffect(() => { if (bk.care && at === 'care') setAt(!bk.spa ? 'spa' : !bk.day ? 'day' : 'you'); }, [bk.care]);
+  const t = q.trim().toLowerCase(); const hits = t ? Object.entries(d.spas).flatMap(([s, l]) => l.filter((x) => x.toLowerCase().includes(t) || d.names[s].toLowerCase().startsWith(t)).map((x) => [x, s])) : st ? d.spas[st].map((x) => [x, st]) : null;
+  const blank = (k, v, ph) => html`<button onClick=${() => setAt(k)} aria-expanded=${at === k} aria-controls="picker" className=${`relative text-left transition-colors duration-300 ${v ? 'text-teal' : 'text-hazy'} hover:text-teal`}>${v || ph}<span aria-hidden="true" className="absolute inset-x-0 -bottom-[.02em] h-px bg-line"></span><${motion.span} aria-hidden="true" initial=${false} animate=${{ scaleX: at === k ? 1 : 0 }} transition=${{ duration: 0.6, ease }} className="absolute inset-x-0 -bottom-[.03em] h-[3px] origin-left bg-gold"></${motion.span}></button>`;
+  const ready = bk.care && bk.spa && bk.day;
+  return html`<section id=${d.id} ref=${sec} className="bg-white pb-20 pt-28 lg:pb-24 lg:pt-40"><div className="mx-auto w-[90%] max-w-[1240px]">
+    ${sent ? html`<${motion.div} role="status" initial=${{ opacity: 0, y: 20 }} animate=${{ opacity: 1, y: 0 }} transition=${{ duration: 0.8, ease }}><span className="grid h-16 w-16 place-items-center rounded-full bg-gold text-deep"><${Icon} n="check" c="h-8 w-8" /></span><h2 className="mt-7 max-w-[20ch] text-sentence text-teal">See you soon at ${bk.spa.replace(/, [A-Z]{2}$/, '')}</h2><p className="mt-5 text-lead">${bk.care}, ${bk.day}. The spa will call to confirm your time.</p></${motion.div}>` : html`<${React.Fragment}>
+    <h2 className="sr-only">Book a treatment</h2><div className="serif text-sentence text-deep">Book ${blank('care', bk.care, 'a treatment')} at ${blank('spa', bk.spa, 'a spa near me')} on ${blank('day', bk.day, 'a good day')}.</div>
+    <div id="picker" className="mt-10 min-h-[250px] lg:mt-14"><${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${at} initial=${{ opacity: 0, y: 16 }} animate=${{ opacity: 1, y: 0, transition: { duration: 0.45, ease } }} exit=${{ opacity: 0, transition: { duration: 0.12 } }}>
+      ${at === 'care' && html`<div className="grid gap-x-10 gap-y-7 md:grid-cols-2">${SERVICES.map((s) => html`<fieldset key=${s.key}><legend className="mb-3 font-medium">${s.name}</legend><div className="flex flex-wrap gap-2">${s.items.map((x) => html`<button key=${x} onClick=${() => next({ care: x })} aria-pressed=${bk.care === x} className=${pillOn(bk.care === x)}>${x.replace(/ (Massage|Facial|Hair Removal)$/, '')}</button>`)}</div></fieldset>`)}</div>`}
+      ${at === 'spa' && html`<div><label className="block max-w-[460px] font-medium">City or state<input type="search" value=${q} onChange=${(e) => setQ(e.target.value)} placeholder="Princeton" className="mt-2 block h-14 w-full rounded-full border border-hazy bg-white px-6 text-lead placeholder:text-mid" /></label>
+        <div className="mt-6" aria-live="polite">${hits ? html`<div>${!t && html`<button onClick=${() => setSt('')} className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-medium text-teal hover:underline"><${Icon} n="back" />${d.names[st]}</button>`}<div tabIndex="0" role="group" aria-label="Spas" className="scroller flex max-h-[290px] flex-wrap gap-2 overflow-y-auto pb-1">${hits.length ? hits.map(([x, s]) => { const v = x + ', ' + s; return html`<button key=${v} onClick=${() => next({ spa: v })} aria-pressed=${bk.spa === v} className=${pillOn(bk.spa === v)}>${x}${t ? ', ' + s : ''}</button>`; }) : html`<p>No spa by that name. Try a nearby city.</p>`}</div></div>` : html`<div className="flex flex-wrap gap-x-6 gap-y-0.5">${Object.keys(d.spas).sort((a, b) => d.names[a].localeCompare(d.names[b])).map((s) => html`<button key=${s} onClick=${() => setSt(s)} className="min-h-[40px] text-deep/85 underline-offset-4 hover:text-teal hover:underline">${d.names[s]} <span className="text-sm text-mid">${d.spas[s].length}</span></button>`)}</div>`}</div></div>`}
+      ${at === 'day' && html`<div className="grid grid-cols-4 gap-2 sm:grid-cols-7">${DAYS.map((x) => { const v = fmt(x); return html`<button key=${v} onClick=${() => next({ day: v })} aria-label=${v} aria-pressed=${bk.day === v} className=${`rounded-2xl border py-4 text-center transition-colors duration-200 ${bk.day === v ? 'border-teal bg-teal text-white' : 'border-line hover:border-teal hover:bg-sky'}`}><span className="block text-sm">${x.toLocaleDateString('en-US', { weekday: 'short' })}</span><span className="serif block text-h3">${x.getDate()}</span><span className="block text-sm">${x.toLocaleDateString('en-US', { month: 'short' })}</span></button>`; })}</div>`}
+      ${at === 'you' && html`<form onSubmit=${(e) => { e.preventDefault(); if (ready) setSent(true); }} className="grid max-w-[900px] items-end gap-5 sm:grid-cols-[1fr_1fr_auto]">${[['Your name', 'name', 'text', 'name'], ['Phone', 'phone', 'tel', 'tel']].map(([l, n, ty, a]) => html`<label key=${n} className="font-medium">${l}<input required name=${n} type=${ty} autoComplete=${a} className="mt-2 block h-14 w-full rounded-full border border-hazy bg-white px-6 text-lead" /></label>`)}<button className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-teal px-8 font-medium text-white transition-colors hover:bg-deep">Request it<${Icon} n="arrow" /></button></form>`}
+    </${motion.div}></${AnimatePresence}></div><p className="mt-8 text-sm text-mid">${d.note}</p></${React.Fragment}>`}</div></section>`; };
+
+/* ============================== Membership ==============================
+   A river-stone window that opens to the full screen as you scroll.        */
+const Membership = ({ d, book }) => { const ref = useRef(null), still = useReducedMotion(), wide = useWide(); const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const end = wide ? 0.62 : 0.55; const x = useTransform(p, [0.2, end], [wide ? 33 : 12, 0]), y = useTransform(p, [0.2, end], [wide ? 16 : 24, 0]), r = useTransform(p, [0.2, end], [50, 0]); const clip = useMotionTemplate`inset(${y}% ${x}% ${y}% ${x}% round ${r}% ${r}% ${r}% ${r}%)`; const scale = useTransform(p, [0.2, 1], [1.18, 1]), o = useTransform(p, [end, end + 0.14], [0, 1]), ty = useTransform(p, [end, end + 0.16], [34, 0]);
+  return html`<section id=${d.id} ref=${ref} className=${`on-dark relative bg-white text-white ${still ? '' : 'h-[185svh]'}`}><div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden"><${motion.div} style=${still ? {} : { clipPath: clip }} className="absolute inset-0 bg-teal"><${motion.div} style=${still ? {} : { scale }} className="absolute inset-0"><picture><source media="(max-width: 1023px)" srcSet=${IMG('ritual-m')} /><img src=${IMG('ritual')} alt="A man resting with his eyes closed during a shoulder massage" loading="lazy" className="h-full w-full object-cover lg:object-[70%_50%]" /></picture></${motion.div}><div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(12,41,51,.8),rgba(12,41,51,.25)_65%,rgba(12,41,51,0))] lg:bg-[linear-gradient(90deg,rgba(12,41,51,.86),rgba(12,41,51,.5)_38%,rgba(12,41,51,0)_66%)]"></div></${motion.div}>
+    <${motion.div} style=${still ? {} : { opacity: o, y: ty }} className="absolute inset-x-5 bottom-12 lg:inset-x-auto lg:bottom-auto lg:left-10 lg:top-1/2 lg:w-[46vw] lg:max-w-[640px] lg:-translate-y-1/2 xl:left-[5vw]"><h2 className="text-hero text-sky">${d.title}</h2><p className="mt-5 max-w-[32ch] text-big">${d.body}</p><a href="#book" onClick=${() => book({ care: 'Membership' })} className="mt-8 inline-flex min-h-[58px] items-center gap-3 rounded-full bg-gold px-8 font-medium text-deep transition-colors hover:bg-white">${d.cta}<${Icon} n="arrow" /></a><p className="mt-4 text-sm">${d.note} <a href=${d.terms} className="underline decoration-1 underline-offset-4">Terms</a></p></${motion.div}></div></section>`; };
+
+/* ================================= Intro ================================
+   One sentence with photos set into the line. Scrolling inks it in.        */
+const Ink = ({ p, at, n, children }) => { const o = useTransform(p, [at / n, (at + 2.5) / n], [0.16, 1]); return html`<${motion.span} style=${{ opacity: o }}>${children} </${motion.span}>`; };
+const Inset = ({ p, at, n, d }) => { const w = useTransform(p, [(at - 1) / n, (at + 3) / n], ['.5em', '2.1em']); return html`<${motion.span} aria-hidden="true" style=${{ width: w }} className="mx-[.08em] inline-block h-[.86em] overflow-hidden rounded-full align-[-.1em]"><img src=${d.image} alt="" loading="lazy" style=${{ objectPosition: d.focus }} className="h-full w-full object-cover" /></${motion.span}> `; };
+const Intro = ({ d }) => { const ref = useRef(null), still = useReducedMotion(); const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.82', 'end 0.6'] }); const one = useMotionValue(1); const p = still ? one : scrollYProgress; const bits = d.parts.flatMap((x) => (typeof x === 'string' ? x.split(' ') : [x])), n = bits.length + 3;
+  return html`<section id=${d.id} className="bg-white py-24 lg:py-40"><p ref=${ref} className="serif mx-auto w-[90%] max-w-[1240px] text-sentence text-teal">${bits.map((x, i) => typeof x === 'string' ? html`<${Ink} key=${i} p=${p} at=${i} n=${n}>${x}</${Ink}>` : html`<${Inset} key=${i} p=${p} at=${i} n=${n} d=${x} />`)}</p></section>`; };
+
+/* ================================ Gallery ===============================
+   Pinned on large screens: scrolling down walks sideways past the photos.  */
+const SIZE = { tall: 'w-[76vw] sm:w-[46vw] lg:w-[calc(62svh*.86)] [--h:62svh] self-start', low: 'w-[66vw] sm:w-[38vw] lg:w-[calc(44svh*.84)] [--h:44svh] self-end', wide: 'w-[82vw] sm:w-[60vw] lg:w-[calc(52svh*1.42)] [--h:52svh] self-center' };
+const Gallery = ({ d, book }) => { const ref = useRef(null), row = useRef(null), still = useReducedMotion(), wide = useWide(); const pin = wide && !still; const [run, setRun] = useState(0);
+  useEffect(() => { const f = () => setRun(pin && row.current ? Math.max(0, row.current.scrollWidth - innerWidth) : 0); f(); const o = new ResizeObserver(f); if (row.current) o.observe(row.current); addEventListener('resize', f); return () => { o.disconnect(); removeEventListener('resize', f); }; }, [pin]);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] }); const x = useTransform(p, (v) => -v * run);
+  return html`<section id=${d.id} ref=${ref} style=${pin ? { height: `calc(100svh + ${run}px)` } : {}} className="relative bg-sky"><div className=${pin ? 'sticky top-0 h-[100svh] min-h-[640px] overflow-hidden' : 'overflow-x-auto py-20 snap-x snap-mandatory scroll-px-[5vw] scroller'}>
+    <${motion.div} ref=${row} style=${pin ? { x } : {}} className="flex w-max gap-6 px-[5vw] lg:h-full lg:gap-[5vw] lg:pb-12 lg:pt-[124px]">
+      <div className="flex w-[74vw] shrink-0 snap-start flex-col justify-center sm:w-[40vw] lg:w-[29vw]"><h2 className="text-hero text-teal">${d.title}</h2><p className="mt-5 text-big">${d.body}</p><span aria-hidden="true" className="mt-9 text-teal"><${Icon} n="arrow" c="h-12 w-12" /></span></div>
+      ${d.items.map((t) => html`<a key=${t.name} href="#book" onClick=${() => book({ care: t.name })} className=${`group block shrink-0 snap-start ${SIZE[t.size]}`}><span className="block aspect-[.9] overflow-hidden rounded-[28px] lg:aspect-auto lg:h-[var(--h)]"><img src=${t.image} alt="" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.06]" /></span><span className="serif mt-4 block text-h3 text-teal group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">${t.name}</span><span className="mt-1 block max-w-[36ch] text-deep/80">${t.text}</span></a>`)}
+    </${motion.div}></div></section>`; };
+
+/* ================================= Perks ================================ */
+const rise = (i) => ({ initial: { opacity: 0, y: 40 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.25 }, transition: { duration: 0.9, delay: i * 0.08, ease } });
+const Perks = ({ d }) => html`<section id=${d.id} className="bg-white py-20 lg:py-32"><div className="mx-auto w-[90%] max-w-[1320px]"><h2 className="text-hero text-teal">${d.title}</h2>
+  <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12 lg:grid-rows-[300px_300px] lg:gap-5">
+    <${motion.div} ...${rise(0)} className="on-dark relative flex min-h-[460px] items-end overflow-hidden rounded-[28px] text-white lg:col-span-5 lg:row-span-2"><img src=${d.guest.image} alt="A smiling woman in warm light" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[60%_30%]" /><div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(12,41,51,.85),rgba(12,41,51,0)_58%)]"></div><p className="serif relative p-7 text-panel leading-[1.1] lg:p-9">${d.guest.title}</p></${motion.div}>
+    <${motion.div} ...${rise(1)} className="flex flex-col justify-between rounded-[28px] bg-gold p-7 text-deep lg:col-span-4 lg:p-9"><p className="serif text-number">${d.retail[0]}</p><p className="mt-5 text-big">${d.retail[1]}</p></${motion.div}>
+    <${motion.div} ...${rise(2)} className="flex flex-col justify-between rounded-[28px] bg-sky p-7 text-teal lg:col-span-3 lg:p-9"><p className="serif text-number lg:text-[clamp(3.6rem,5.6vw,5.6rem)]">${d.spas[0]}</p><p className="mt-5 text-big">${d.spas[1]}</p></${motion.div}>
+    <${motion.div} initial="out" whileInView="in" viewport=${{ once: true, amount: 0.5 }} className="flex flex-col justify-between gap-10 rounded-[28px] bg-teal p-7 text-white lg:col-span-7 lg:p-9"><div aria-hidden="true" className="flex items-center gap-[2.2%]">${Array.from({ length: 12 }, (_, i) => html`<${motion.span} key=${i} variants=${{ out: { backgroundColor: '#406B7A', scale: 0.55 }, in: { backgroundColor: i < 9 ? '#D6A24C' : '#406B7A', scale: 1, transition: { delay: 0.3 + i * 0.09, type: 'spring', stiffness: 260, damping: 15 } } }} className="aspect-square flex-1 rounded-full"></${motion.span}>`)}</div><p className="serif max-w-[24ch] text-panel leading-[1.1] text-sky">${d.points}</p></${motion.div}>
+  </div></div></section>`;
+
+/* ================================ Experts ===============================
+   Photo runs to the screen edge; picking a name changes the quote.         */
+const Experts = ({ d }) => { const [at, setAt] = useState(0); return html`<section id=${d.id} className="on-dark grid bg-deep text-white lg:min-h-[100svh] lg:grid-cols-[1fr_1.25fr]">
+  <div className="relative min-h-[420px] overflow-hidden"><${motion.img} src=${d.image.src} alt=${d.image.alt} loading="lazy" initial=${{ scale: 1.2 }} whileInView=${{ scale: 1 }} viewport=${{ once: true }} transition=${{ duration: 1.8, ease }} className="absolute inset-0 h-full w-full object-cover object-[50%_20%]" /></div>
+  <div className="flex flex-col justify-between gap-12 px-5 py-14 lg:px-[5vw] lg:pb-16 lg:pt-32"><h2 className="text-big font-medium text-gold">${d.title}</h2>
+    <div aria-live="polite" className="min-h-[15rem] lg:min-h-[19rem]"><${AnimatePresence} mode="wait" initial=${false}><${motion.blockquote} key=${at} initial=${{ opacity: 0, y: 26 }} animate=${{ opacity: 1, y: 0 }} exit=${{ opacity: 0, transition: { duration: 0.12 } }} transition=${{ duration: 0.6, ease }} className=${`serif text-sky ${d.people[at][1].length > 110 ? 'text-h2sm' : 'text-h2'}`}>“${d.people[at][1]}”</${motion.blockquote}></${AnimatePresence}></div>
+    <ul className="grid grid-cols-2 gap-x-5 sm:grid-cols-4">${d.people.map(([n], i) => html`<li key=${n}><button onClick=${() => setAt(i)} aria-pressed=${at === i} className=${`relative block min-h-[52px] w-full border-t border-white/25 pt-3.5 text-left font-medium transition-colors ${at === i ? 'text-white' : 'text-white/70 hover:text-white'}`}>${n}${at === i && html`<${motion.span} layoutId="who" aria-hidden="true" className="absolute inset-x-0 -top-px h-[3px] bg-gold"></${motion.span}>`}</button></li>`)}</ul></div></section>`; };
+
+/* ================================ Journal ===============================
+   Headlines as wide rows; the one under the pointer opens its photo.       */
+const Journal = ({ d }) => { const [at, setAt] = useState(0); return html`<section id=${d.id} className="bg-white py-20 lg:py-32"><div className="mx-auto w-[90%] max-w-[1320px]"><div className="flex items-end justify-between gap-6"><h2 className="text-hero text-teal">${d.title}</h2><a href=${d.href} className="shrink-0 py-2 font-medium text-teal underline decoration-1 underline-offset-4 hover:text-deep">All articles</a></div>
+  <ul className="mt-10 border-b border-line lg:mt-14">${d.posts.map(([t, c, im], i) => html`<li key=${t} className="border-t border-line"><a href=${d.href} onPointerEnter=${() => setAt(i)} onFocus=${() => setAt(i)} className="group flex items-center gap-5 py-6 lg:gap-10"><span className="hidden w-[9%] shrink-0 text-mid lg:block">${c}</span><span className=${`serif flex-1 text-h2sm transition-colors duration-300 ${at === i ? 'text-teal' : 'text-deep lg:text-mid'}`}>${t}</span>
+    <span className=${`h-24 w-24 shrink-0 overflow-hidden rounded-[18px] transition-[width,height] duration-700 ease-[cubic-bezier(.16,1,.3,1)] lg:rounded-[28px] ${at === i ? 'lg:h-[200px] lg:w-[330px]' : 'lg:h-[76px] lg:w-[110px]'}`}><img src=${im} alt="" loading="lazy" className="h-full w-full object-cover" /></span></a></li>`)}</ul></div></section>`; };
+
+/* =============================== Gift cards =============================
+   Three cards fan out on arrival and tilt toward the pointer.              */
+const HS = ["M3.00901 5.21561C3.00901 1.33229 2.17254 0.760771 0 0.760771V0H10.8476V0.760771C8.6788 0.760771 7.83855 1.33229 7.83855 5.21561V12.142H20.8965V5.21561C20.8965 1.33229 20.06 0.760771 17.8875 0.760771V0H28.7351V0.760771C26.5663 0.760771 25.726 1.33229 25.726 5.21561V21.4302C25.726 25.3135 26.5625 25.885 28.7351 25.885V26.6458H17.8875V25.885C20.0562 25.885 20.8965 25.3135 20.8965 21.4302V13.1715H7.83855V21.4302C7.83855 25.3135 8.67502 25.885 10.8476 25.885V26.6458H0V25.885C2.16875 25.885 3.00901 25.3135 3.00901 21.4302V5.21561Z","M19.5226 27.5617C17.8459 27.5617 16.3622 26.9145 15.3743 26.0023L15.8323 25.4308C16.7823 26.078 17.6983 26.3051 18.4212 26.3051C20.0979 26.3051 20.8208 25.1621 20.8208 23.9434C20.8208 21.8881 18.7656 19.7194 16.1389 17.5885C15.416 22.6905 13.1715 27.8267 7.15727 27.8267C2.85761 27.8267 0 25.1999 0 21.1652C0 17.1305 3.16041 13.3986 8.79236 12.0663C6.46842 10.0868 4.79549 7.91803 4.79549 5.367C4.79549 2.39963 7.07779 0 10.4274 0C12.7514 0 14.7271 1.25659 16.0972 3.65244L15.5257 4.03472C13.9285 1.97951 12.634 1.48368 11.491 1.48368C9.96947 1.48368 9.01566 2.47533 9.01566 3.80384C9.01566 6.12777 11.8695 8.75071 15.45 11.3396C15.715 7.76285 16.8958 6.23753 19.0646 6.23753C19.409 6.23753 20.0941 6.27539 20.9684 6.46463C21.6913 6.61603 22.3007 6.61603 22.8344 6.54033L22.9479 7.1497C22.6035 7.3011 22.1493 7.41464 21.5021 7.41464C20.7035 7.41464 20.2833 7.30109 19.8254 7.30109C19.2917 7.30109 19.1025 7.52819 19.1025 7.83477C19.1025 8.36844 19.674 8.78478 21.1577 8.78478C23.175 8.78478 24.4695 8.06186 25.4195 6.1959L25.991 6.423C25.2302 8.86048 23.4021 10.7227 20.8132 10.7227C19.216 10.7227 18.4136 10.0376 17.7702 10.0376C17.2365 10.0376 16.9337 10.5713 16.7823 12.282C20.7792 15.098 25.041 18.4098 25.041 22.3688C25.041 25.4535 22.49 27.5466 19.5226 27.5466M8.90211 24.742C12.2518 24.742 14.2691 21.3166 14.8406 16.5968C14.4205 16.294 14.0042 15.9875 13.5841 15.6847C12.1761 14.693 10.7302 13.7052 9.43578 12.6378C6.46841 13.743 4.52675 16.6725 4.5646 19.9086C4.5646 23.1447 6.65766 24.742 8.90211 24.742ZM18.7202 3.0847C18.7202 2.05899 19.6323 1.21874 21.6119 1.21874C23.5914 1.21874 24.5035 2.05521 24.5035 3.0847C24.5035 4.1142 23.5914 4.95067 21.6119 4.95067C19.6323 4.95067 18.7202 4.1142 18.7202 3.0847Z","M2.0552 26.3051C1.37014 26.3051 0.91217 26.7253 0.798622 27.5617H0.0757029V18.3493H0.798622C1.67294 24.2121 4.90903 26.6836 9.40172 26.6836C13.8944 26.6836 15.9496 24.5149 15.9496 21.8881C15.9496 14.9239 0 16.1389 0 7.11942C0 2.43748 5.02637 0 9.47742 0C12.7514 0 15.1094 1.25659 16.2146 1.25659C16.8996 1.25659 17.3576 0.836466 17.4712 0H18.1941V8.45171H17.4712C16.5968 3.34965 13.55 0.840251 9.55311 0.840251C5.93852 0.840251 3.72814 2.81976 3.72814 5.18155C3.72814 11.5364 20.1357 10.5486 20.1357 19.9124C20.1357 24.9388 15.2267 27.5655 9.47742 27.5655C5.5184 27.5655 3.1604 26.3089 2.0552 26.3089"];
+const CARDS = [['linear-gradient(150deg,#5C7350,#2C3D2B)', -17, '-54%', 6], ['linear-gradient(150deg,#C98A55,#70401F)', 15, '54%', 8], ['linear-gradient(150deg,#6E9FB0,#123D4C)', -2, '0%', 0]];
+const Gifts = ({ d }) => { const still = useReducedMotion(); const mx = useMotionValue(0), my = useMotionValue(0); const rx = useSpring(useTransform(my, [-0.5, 0.5], [16, -16]), { stiffness: 90, damping: 14 }), ry = useSpring(useTransform(mx, [-0.5, 0.5], [-22, 22]), { stiffness: 90, damping: 14 });
+  const move = (e) => { if (still || e.pointerType !== 'mouse') return; const b = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - b.left) / b.width - 0.5); my.set((e.clientY - b.top) / b.height - 0.5); };
+  return html`<section id=${d.id} onPointerMove=${move} className="overflow-hidden bg-gold py-20 text-deep lg:py-24"><div className="mx-auto grid w-[90%] max-w-[1320px] items-center gap-16 lg:grid-cols-[1fr_1.25fr]">
+    <div><${motion.h2} initial="out" whileInView="in" viewport=${{ once: true, amount: 0.4 }} className="text-hero"><${Words} text=${d.title} /></${motion.h2}><a href=${d.href} className="mt-9 inline-flex min-h-[58px] items-center gap-3 rounded-full bg-teal px-8 font-medium text-white transition-colors hover:bg-deep">Buy a gift card<${Icon} n="arrow" /></a></div>
+    <div aria-hidden="true" className="[perspective:1300px]"><${motion.div} style=${{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="relative mx-auto h-[330px] w-full max-w-[600px] lg:h-[480px]">${CARDS.map(([bg, rot, x, y], i) => html`<${motion.div} key=${i} initial=${{ rotate: 0, x: '0%', y: 90, opacity: 0 }} whileInView=${{ rotate: rot, x, y: y + '%', opacity: 1 }} viewport=${{ once: true, amount: 0.35 }} transition=${{ type: 'spring', stiffness: 70, damping: 13, delay: 0.1 + i * 0.09 }} style=${{ background: bg, z: i * 46 }} className="absolute left-1/2 top-1/2 -ml-[85px] -mt-[134px] grid h-[268px] w-[170px] place-items-center rounded-[18px] shadow-[0_34px_60px_-24px_rgba(12,41,51,.75),inset_0_1px_0_rgba(255,255,255,.4)] lg:-ml-[128px] lg:-mt-[202px] lg:h-[404px] lg:w-[256px] lg:rounded-[24px]"><svg viewBox="0 0 54 62" className="w-[62%] fill-sky"><path d=${HS[0]} transform="translate(12.5 0)" /><path d=${HS[1]} transform="translate(0 32)" /><path d=${HS[2]} transform="translate(31 32)" /></svg></${motion.div}>`)}</${motion.div}></div></div></section>`; };
+
+/* ================================ Footer ================================
+   Real links to every treatment page and every spa page. All states' lists
+   stay in the page; picking a state only changes which one is shown.       */
+const SOC = {
+  ig: 'M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17 7h.01', fb: 'M14.5 21v-8h3l.5-3.5h-3.5V7.6c0-1 .4-1.7 1.8-1.7H18V3h-2.4C12.7 3 11 4.7 11 7.3v2.2H8V13h3v8',
+  li: 'M5 9.5V19M5 5.5h.01M10 19V9.5M10 13.5c0-2.5 1.5-4 4-4s4 1.5 4 4V19', yt: 'M5 6h14a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 19 18H5a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 5 6ZM10 9.2v5.6l5-2.8Z', tt: 'M14 3v12.2a3.8 3.8 0 1 1-3.8-3.8M14 3c.3 2.8 2.2 4.7 5 5',
+};
+const slug = (n) => n.toLowerCase().replace(/&/g, 'and').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const Footer = ({ g, map }) => { const f = g.footer; const [st, setSt] = useState(f.open); const row = useRef(null); useEffect(() => { const e = row.current, t = e.querySelector('[aria-pressed=true]'); e.scrollLeft += t.getBoundingClientRect().left - e.getBoundingClientRect().left - (e.clientWidth - t.offsetWidth) / 2; }, [st]); const a = 'inline-block py-[5px] text-white/85 decoration-1 underline-offset-4 transition-colors hover:text-gold hover:underline';
+  return html`<footer className="on-dark bg-deep text-white"><div className="mx-auto w-[90%] max-w-[1320px] pb-8 pt-14 lg:pt-20">
+    <div className="grid gap-12 lg:grid-cols-[1.15fr_3fr] lg:gap-16"><div className="flex flex-col items-start justify-between gap-8"><a href="#top"><img src="assets/logo-sky.svg" alt=${g.brand} width="235" height="31" className="h-auto w-[235px]" /></a>
+        <ul className="-ml-3 flex lg:mb-1">${f.social.map(([n, h, k]) => html`<li key=${k}><a href=${h} aria-label=${n} className="grid h-11 w-11 place-items-center text-sky transition-colors hover:text-gold"><svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${SOC[k]} /></svg></a></li>`)}</ul></div>
+      <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8">${f.columns.map((c, i) => html`<div key=${i} className="space-y-9">${c.map((x) => html`<div key=${x.title}><h2 className="serif text-h3 text-sky"><a href=${x.href} className="hover:text-gold">${x.title}</a></h2><ul className="mt-3">${x.links.map(([l, h]) => html`<li key=${l}><a href=${h} className=${a}>${l}</a></li>`)}</ul></div>`)}</div>`)}</nav></div>
+    <section aria-labelledby="spas-title" className="mt-12 border-t border-white/20 pt-9 lg:mt-14 lg:pt-10"><div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2"><h2 id="spas-title" className="serif text-h2sm text-sky">${f.spasTitle}</h2><a href=${f.spasAll} className="py-2 font-medium underline decoration-1 underline-offset-4 hover:text-gold">All locations</a></div>
+      <div ref=${row} role="group" aria-label="State" className="scroller -mx-[5.5vw] mt-5 flex gap-x-1 overflow-x-auto px-[5.5vw] pb-2 lg:-mx-3.5 lg:flex-wrap lg:px-0">${Object.keys(map.spas).map((k) => html`<button key=${k} onClick=${() => setSt(k)} aria-pressed=${st === k} className=${`min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-4 transition-colors duration-300 lg:min-h-[38px] lg:px-3.5 ${st === k ? 'bg-gold font-medium text-deep' : 'text-white/85 hover:bg-teal hover:text-white'}`}>${map.names[k]}</button>`)}</div>
+      ${Object.entries(map.spas).map(([k, v]) => html`<ul key=${k} hidden=${k !== st} aria-label=${'Spas in ' + map.names[k]} className="mt-6 columns-2 gap-x-5 md:columns-3 lg:columns-5 lg:gap-x-8">${v.map((n) => html`<li key=${n} className="break-inside-avoid"><a href=${SITE + 'locations/' + ((f.slugs[k] || {})[n] || slug(n)) + '/'} className=${a}>${n}</a></li>`)}</ul>`)}</section>
+    <div className="mt-12 border-t border-white/20 pt-7 text-sm text-white/80"><ul className="flex flex-wrap gap-x-7">${f.legal.map(([l, h]) => html`<li key=${l}><a href=${h} className=${a}>${l}</a></li>`)}</ul><p className="mt-5 max-w-[110ch]">${f.note}</p>
+      <div className="mt-7 flex flex-col justify-between gap-2 md:flex-row"><p>© ${new Date().getFullYear()} Hand and Stone Franchise LLC</p><p>Free design preview by <a href="https://www.vocso.com" target="_blank" rel="noopener" className="font-medium text-white underline decoration-1 underline-offset-4">VOCSO</a></p></div></div>
+  </div></footer>`; };
+
+/* ================================= App ================================== */
+const REGISTRY = { 'sections.intro': Intro, 'sections.gallery': Gallery, 'sections.perks': Perks, 'sections.experts': Experts, 'sections.journal': Journal, 'sections.hero': Hero, 'sections.booking': Booking, 'sections.membership': Membership, 'sections.gifts': Gifts };
+const App = () => { const [bk, setBk] = useState({ care: '', spa: '', day: '' }); const book = (x) => setBk((b) => ({ ...b, ...x }));
+  return html`<${MotionConfig} reducedMotion="user"><a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-5 focus:py-3 focus:text-deep">Skip to content</a><${Header} g=${CMS.global} />
+    <main id="main">${CMS.page.sections.map((s) => { const C = REGISTRY[s.__component]; return C ? html`<${C} key=${s.__component} d=${s} bk=${bk} book=${book} />` : null; })}</main><${Footer} g=${CMS.global} map=${CMS.page.sections.find((s) => s.__component === 'sections.booking')} /></${MotionConfig}>`; };
+createRoot(document.getElementById('root')).render(html`<${App} />`);
+requestAnimationFrame(() => document.getElementById('boot')?.remove());
+</script>
+</body>
+</html>
