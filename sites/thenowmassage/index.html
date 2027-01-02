@@ -16,7 +16,7 @@
     colors: { navy: { DEFAULT: '#404D6A', deep: '#262F45', soft: '#5A6580' }, mist: '#E9ECF3', line: '#C6CDDB', glow: '#F4C98E' },
     fontFamily: { sans: ['Jost', 'Century Gothic', 'sans-serif'], serif: ['Playfair', 'Georgia', 'serif'] },
     fontSize: {
-      hero: ['clamp(2.1rem, 5vw, 4.9rem)', { lineHeight: '1.02', letterSpacing: '-.025em', fontWeight: '300' }],
+      hero: ['clamp(2rem, 5vw, 4.9rem)', { lineHeight: '1.02', letterSpacing: '-.025em', fontWeight: '300' }],
       h2: ['clamp(2.1rem, 3.7vw, 3.5rem)', { lineHeight: '1.06', letterSpacing: '-.02em', fontWeight: '300' }],
       h3: ['clamp(1.45rem, 1.9vw, 1.8rem)', { lineHeight: '1.18', letterSpacing: '-.01em', fontWeight: '350' }],
       quote: ['clamp(1.35rem, 1.75vw, 1.65rem)', { lineHeight: '1.35', letterSpacing: '-.005em', fontWeight: '350' }],
@@ -205,7 +205,7 @@ const Hero = ({ d }) => {
   return html`<section id=${d.id} ref=${ref} className="relative h-[230svh] bg-white"><div ref=${box} className="sticky top-0 h-[100svh] min-h-[560px] overflow-hidden">
     <${motion.div} style=${{ rotate: rot, opacity: o2, left: cx - R1 * 1.2, top: cy - R1 * 1.2, width: R1 * 2.4, height: R1 * 2.4 }} className="moon absolute text-navy"></${motion.div}>
     <${motion.div} style=${{ clipPath: clip }} className="absolute inset-0 bg-navy-deep"><${motion.div} style=${{ x: vx, y: vy }} className="h-full w-full">${film}</${motion.div}><${motion.div} style=${{ opacity: o1 }} className=${shade}></${motion.div}></${motion.div}>
-    <${motion.div} style=${{ opacity: o1, y: y1, pointerEvents: hide }} className="on-dark absolute inset-x-0 bottom-10 text-white lg:bottom-16"><${Wrap} c="flex items-end justify-between gap-4"><div>${copy}</div>${ctl}</${Wrap}></${motion.div}>
+    <${motion.div} style=${{ opacity: o1, y: y1, pointerEvents: hide }} className="on-dark absolute inset-x-0 bottom-10 text-white lg:bottom-16"><${Wrap} c="relative">${copy}<div className="absolute bottom-0 right-0">${ctl}</div></${Wrap}></${motion.div}>
     <${motion.div} style=${{ opacity: o2, y: y2 }} className="pointer-events-none absolute inset-x-0 bottom-[9%] lg:bottom-auto lg:top-[54%] lg:-mt-[90px]"><${Wrap}><div className="lg:max-w-[46%]">${say}</div></${Wrap}></${motion.div}>
   </div></section>`;
 };
